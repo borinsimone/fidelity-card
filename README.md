@@ -2,6 +2,13 @@
 
 Una demo interattiva, neutra e senza riferimenti a settori specifici, da mostrare ai potenziali clienti. Il negoziante gestisce clienti, timbri e premi; il cliente ritrova la carta tramite QR e un percorso dimostrativo di accesso via email. La grafica è configurata nel progetto, senza editor nel pannello del negoziante.
 
+## Demo pubblica
+
+- [Pannello negoziante](https://borinsimone.github.io/fidelity-card/)
+- [Accesso cliente](https://borinsimone.github.io/fidelity-card/?view=access)
+
+Per provare l'accesso usa `sofia@example.com`, quindi apri il link dimostrativo. La pubblicazione non aggiunge un backend: i dati restano locali al browser e non vengono inviate email reali.
+
 ## Avvio
 
 Richiede Node.js 22.18 o successivo e npm.
@@ -50,6 +57,8 @@ npm run test:browser
 I test del dominio verificano limiti dei timbri, correzioni, doppio riscatto, conservazione dei premi delle raccolte iniziate, duplicati e validazione del salvataggio. I test nel browser coprono i flussi principali e layout da 320 a 1440 pixel. Gli screenshot generati sono in `test-results/` (ignorata da Git).
 
 ## Pubblicazione
+
+La GitHub Action **Check and publish demo** esegue test, build e controlli nel browser. Su `main`, se tutti i controlli passano, pubblica `dist` su GitHub Pages. Le pull request eseguono soltanto i controlli. È disponibile anche l'avvio manuale dalla scheda Actions. La sorgente Pages della repo deve essere impostata su GitHub Actions (`build_type: workflow`).
 
 Il progetto è React + TypeScript + Vite, senza servizi a pagamento o variabili d'ambiente richieste per la demo. I font sono distribuiti con l'app: nessuna chiamata a Google Fonts.
 
