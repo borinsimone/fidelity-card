@@ -1,0 +1,236 @@
+/** @typedef {{id:string,name:string,email:string,stamps:number,target:number,reward:string,joined:string}} Customer */
+/** @typedef {{id:string,customer:string,type:string,label:string,at:string,reason:string}} Movement */
+/** @typedef {{name:string,initials:string,accent:string,style:string,reward:string,target:number}} Settings */
+/** @typedef {{version:1,settings:Settings,customers:Customer[],movements:Movement[]}} State */
+
+export const STORAGE_KEY = "fidelity-demo-v1";
+export const accents = ["#d3ed9c", "#aac9ff", "#e7b6f3", "#ffc49e"];
+const uid = () => globalThis.crypto.randomUUID();
+const now = () => new Date().toISOString();
+
+/** @returns {State} */
+export function createDemo() {
+  const settings = {
+    name: "La tua attività",
+    initials: "A",
+    accent: accents[0],
+    style: "dark",
+    reward: "Un regalo speciale",
+    target: 9,
+  };
+  const rows = [
+    ["sofia", "Sofia Bianchi", "sofia@example.com", 7],
+    ["luca", "Luca Rossi", "luca@example.com", 4],
+    ["elena", "Elena Costa", "elena@example.com", 9],
+    ["marco", "Marco Ferrari", "marco@example.com", 2],
+    ["anna", "Anna Moretti", "anna@example.com", 6],
+    ["davide", "Davide Ricci", "davide@example.com", 0],
+  ];
+  const customers = rows.map(([id, name, email, stamps], i) => ({
+    id: String(id),
+    name: String(name),
+    email: String(email),
+    stamps: Number(stamps),
+    target: 9,
+    reward: settings.reward,
+    joined: new Date(Date.now() - (8 - i) * 86400000).toISOString(),
+  }));
+  return {
+    version: 1,
+    settings,
+    customers,
+    movements: [
+      {
+        id: "seed-1",
+        customer: "Elena Costa",
+        type: "stamp",
+        label: "Timbro aggiunto · premio disponibile",
+        at: now(),
+        reason: "",
+      },
+      {
+        id: "seed-2",
+        customer: "Sofia Bianchi",
+        type: "stamp",
+        label: "Timbro aggiunto",
+        at: new Date(Date.now() - 1800000).toISOString(),
+        reason: "",
+      },
+      {
+        id: "seed-3",
+        customer: "Davide Ricci",
+        type: "customer",
+        label: "Carta attivata",
+        at: new Date(Date.now() - 3600000).toISOString(),
+        reason: "",
+      },
+    ],
+  };
+}
+
+/** @param {State} state @param {string} customer @param {string} type @param {string} label @param {string} [reason] */
+function record(state, customer, type, label, reason = "") {
+  state.movements.unshift({
+    id: uid(),
+    customer,
+    type,
+    label,
+    at: now(),
+    reason,
+  });
+  return state;
+}
+
+/** @param {State} state @param {string} id @param {number} delta @param {string} [reason] @returns {State} */
+export function changeStamp(state, id, delta, reason = "") {
+  if (delta !== 1 && delta !== -1) throw new Error("Operazione non valida.");
+  const next = structuredClone(state);
+  const customer = next.customers.find((c) => c.id === id);
+  if (!customer) throw new Error("Carta non trovata.");
+  if (delta < 0 && !reason.trim())
+    throw new Error("Indica il motivo della correzione.");
+  if (customer.stamps + delta < 0)
+    throw new Error("Non ci sono timbri da rimuovere.");
+  if (customer.stamps + delta > customer.target)
+    throw new Error("Riscatta il premio prima di aggiungere altri timbri.");
+  customer.stamps += delta;
+  return record(
+    next,
+    customer.name,
+    delta > 0 ? "stamp" : "correction",
+    delta > 0 ? "Timbro aggiunto" : "Timbro rimosso",
+    reason.trim(),
+  );
+}
+
+/** @param {State} state @param {string} id @returns {State} */
+export function redeemReward(state, id) {
+  const next = structuredClone(state);
+  const customer = next.customers.find((c) => c.id === id);
+  if (!customer || customer.stamps < customer.target)
+    throw new Error("La raccolta non è ancora completa.");
+  const reward = customer.reward;
+  customer.stamps = 0;
+  customer.target = next.settings.target;
+  customer.reward = next.settings.reward;
+  return record(next, customer.name, "reward", `Premio riscattato: ${reward}`);
+}
+
+/** @param {State} state @param {string} name @param {string} email @returns {State} */
+export function addCustomer(state, name, email) {
+  const cleanName = name.trim().replace(/\s+/g, " ");
+  const cleanEmail = email.trim().toLowerCase();
+  if (cleanName.length < 2 || cleanName.length > 70)
+    throw new Error("Inserisci un nome tra 2 e 70 caratteri.");
+  if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail))
+    throw new Error("Controlla l’indirizzo email.");
+  if (
+    cleanEmail &&
+    state.customers.some((c) => c.email.toLowerCase() === cleanEmail)
+  )
+    throw new Error(
+      "Questa email ha già una carta. Cerca il cliente nella lista.",
+    );
+  const next = structuredClone(state);
+  next.customers.unshift({
+    id: uid(),
+    name: cleanName,
+    email: cleanEmail,
+    stamps: 0,
+    target: state.settings.target,
+    reward: state.settings.reward,
+    joined: now(),
+  });
+  return record(next, cleanName, "customer", "Carta attivata");
+}
+
+/** @param {State} state @param {Settings} settings @returns {State} */
+export function updateSettings(state, settings) {
+  if (!settings.name.trim() || settings.name.trim().length > 32)
+    throw new Error("Inserisci il nome dell’attività (massimo 32 caratteri).");
+  if (!settings.reward.trim() || settings.reward.trim().length > 60)
+    throw new Error("Descrivi il premio (massimo 60 caratteri).");
+  if (
+    !Number.isInteger(settings.target) ||
+    settings.target < 3 ||
+    settings.target > 12
+  )
+    throw new Error("Scegli da 3 a 12 timbri.");
+  if (
+    !accents.includes(settings.accent) ||
+    !["dark", "light"].includes(settings.style)
+  )
+    throw new Error("Stile della carta non valido.");
+  const next = structuredClone(state);
+  const changedReward =
+    state.settings.reward !== settings.reward.trim() ||
+    state.settings.target !== settings.target;
+  next.settings = {
+    ...settings,
+    name: settings.name.trim(),
+    initials: settings.initials.trim().slice(0, 2).toUpperCase() || "A",
+    reward: settings.reward.trim(),
+  };
+  // An active collection retains the terms under which it was started.
+  if (changedReward)
+    next.customers.forEach((c) => {
+      if (c.stamps === 0) {
+        c.reward = next.settings.reward;
+        c.target = next.settings.target;
+      }
+    });
+  return record(
+    next,
+    "La tua attività",
+    "settings",
+    changedReward
+      ? "Premio aggiornato per le nuove raccolte"
+      : "Aspetto della carta aggiornato",
+  );
+}
+
+/** Validate untrusted local storage before using it. @param {unknown} value @returns {value is State} */
+export function isValidState(value) {
+  if (!value || typeof value !== "object") return false;
+  const s = /** @type {State} */ (value);
+  const text = (v) => typeof v === "string";
+  const date = (v) => text(v) && Number.isFinite(Date.parse(v));
+  const target = (v) => Number.isInteger(v) && v >= 3 && v <= 12;
+  return (
+    s.version === 1 &&
+    !!s.settings &&
+    text(s.settings.name) &&
+    text(s.settings.initials) &&
+    text(s.settings.reward) &&
+    target(s.settings.target) &&
+    accents.includes(s.settings.accent) &&
+    ["dark", "light"].includes(s.settings.style) &&
+    Array.isArray(s.customers) &&
+    s.customers.length > 0 &&
+    s.customers.every(
+      (c) =>
+        c &&
+        text(c.id) &&
+        text(c.name) &&
+        text(c.email) &&
+        text(c.reward) &&
+        target(c.target) &&
+        Number.isInteger(c.stamps) &&
+        c.stamps >= 0 &&
+        c.stamps <= c.target &&
+        date(c.joined),
+    ) &&
+    new Set(s.customers.map((c) => c.id)).size === s.customers.length &&
+    Array.isArray(s.movements) &&
+    s.movements.every(
+      (m) =>
+        m &&
+        text(m.id) &&
+        text(m.customer) &&
+        text(m.type) &&
+        text(m.label) &&
+        text(m.reason) &&
+        date(m.at),
+    )
+  );
+}
