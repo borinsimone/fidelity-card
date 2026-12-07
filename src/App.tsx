@@ -707,11 +707,6 @@ export default function App() {
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="demo-note">
-            <Sparkles size={21} />
-            <strong>Semplice, ogni giorno.</strong>
-            <p>Clienti, timbri e premi. Tutto in un unico pannello.</p>
-          </div>
           <button
             className="sidebar-help"
             onClick={() => openModal({ type: "help" })}
@@ -771,60 +766,7 @@ export default function App() {
           )}
           <div className="page-heading">
             <div>
-              <div className="eyebrow">
-                {page === "overview"
-                  ? "PICCOLI GESTI, RELAZIONI CHE RESTANO"
-                  : "TUTTO SOTTO CONTROLLO"}
-              </div>
-              <h1>
-                {
-                  {
-                    overview: (
-                      <>
-                        La prossima visita
-                        <br className="heading-break" /> inizia qui
-                        <span>.</span>
-                      </>
-                    ),
-                    customers: (
-                      <>
-                        Le persone, prima di tutto<span>.</span>
-                      </>
-                    ),
-                    rewards: (
-                      <>
-                        Un motivo in più per tornare<span>.</span>
-                      </>
-                    ),
-                    access: (
-                      <>
-                        La tua raccolta, a portata di QR<span>.</span>
-                      </>
-                    ),
-                    activity: (
-                      <>
-                        Ogni gesto, al posto giusto<span>.</span>
-                      </>
-                    ),
-                  }[page]
-                }
-              </h1>
-              <p>
-                {
-                  {
-                    overview:
-                      "Accogli i tuoi clienti. Al resto pensa la tua carta fedeltà.",
-                    customers:
-                      "Una carta per ciascuno, una relazione da coltivare.",
-                    rewards:
-                      "Scegli cosa regalare e rendi speciale ogni traguardo.",
-                    access:
-                      "Un solo QR per ritrovare la carta e controllare i timbri.",
-                    activity:
-                      "Timbri, premi e correzioni: lo storico della tua attività.",
-                  }[page]
-                }
-              </p>
+              <h1>{navigation.find((item) => item.id === page)?.label}</h1>
             </div>
             {(page === "overview" || page === "customers") && (
               <button
@@ -851,7 +793,6 @@ export default function App() {
                       <strong>
                         {state.customers.length.toString().padStart(2, "0")}
                       </strong>
-                      <small>La tua community cresce</small>
                     </div>
                     <div className="stat-card">
                       <span className="stat-icon">
@@ -859,7 +800,6 @@ export default function App() {
                       </span>
                       <span>Timbri sulle carte</span>
                       <strong>{totalStamps}</strong>
-                      <small>Nelle raccolte in corso</small>
                     </div>
                     <div className="stat-card">
                       <span className="stat-icon">
@@ -878,8 +818,7 @@ export default function App() {
                   <section className="panel customer-panel">
                     <div className="section-heading">
                       <div>
-                        <h2>I tuoi clienti</h2>
-                        <p>Un timbro oggi. Una visita domani.</p>
+                        <h2>Clienti</h2>
                       </div>
                       <button
                         className="text-btn"
@@ -912,36 +851,18 @@ export default function App() {
                   </section>
                   <div className="overview-bottom">
                     <section className="campaign-panel">
-                      <span className="campaign-icon">
-                        <Gift size={24} strokeWidth={1.5} />
-                      </span>
-                      <div className="eyebrow">IL TUO PREMIO ATTIVO</div>
+                      <div className="eyebrow">PREMIO ATTIVO</div>
                       <h2>{state.settings.reward}</h2>
-                      <p>
-                        {state.settings.target} timbri. Un piccolo grazie che
-                        conta.
-                      </p>
+                      <p>{state.settings.target} timbri necessari</p>
                       <button
                         className="outline-btn"
                         onClick={() => navigate("rewards")}
                       >
                         Gestisci il premio <Settings2 size={15} />
                       </button>
-                      <div className="campaign-decoration" aria-hidden="true">
-                        <Sparkles />
-                      </div>
                     </section>
                     <section className="access-promotion">
-                      <span className="eyebrow">ANCHE DAL TELEFONO</span>
-                      <h2>
-                        Un QR.
-                        <br />
-                        La loro carta.
-                      </h2>
-                      <p>
-                        I clienti ritrovano timbri e premio usando la propria
-                        email.
-                      </p>
+                      <h2>Accesso clienti</h2>
                       <button
                         className="text-btn"
                         onClick={() => navigate("access")}
@@ -991,7 +912,6 @@ export default function App() {
                           {state.customers.length}
                         </span>
                       </h2>
-                      <p>Gestisci timbri e premi dei tuoi clienti.</p>
                     </div>
                   </div>
                   <div className="table-toolbar">
@@ -1043,13 +963,7 @@ export default function App() {
                 <form className="panel settings-panel" onSubmit={saveSettings}>
                   <div className="section-heading">
                     <div>
-                      <span className="form-icon">
-                        <Gift size={23} />
-                      </span>
-                      <h2>Il traguardo della raccolta</h2>
-                      <p>
-                        Qualcosa che i tuoi clienti avranno piacere di ricevere.
-                      </p>
+                      <h2>Impostazioni premio</h2>
                     </div>
                   </div>
                   <label className="field-label">
@@ -1082,12 +996,11 @@ export default function App() {
                         </button>
                       ))}
                     </div>
-                    <span>Ogni timbro è un passo verso il premio.</span>
                   </div>
                   <div className="rules-note">
                     <ShieldCheck size={20} />
                     <div>
-                      <strong>Le promesse fatte restano valide.</strong>
+                      <strong>Applicazione delle modifiche</strong>
                       <p>
                         Le carte con almeno un timbro mantengono il premio e il
                         traguardo precedenti. Le nuove regole valgono per le
@@ -1116,10 +1029,7 @@ export default function App() {
                 <section className="panel history-panel">
                   <div className="section-heading">
                     <div>
-                      <h2>Lo storico della demo</h2>
-                      <p>
-                        Ogni operazione resta visibile, anche le correzioni.
-                      </p>
+                      <h2>Registro operazioni</h2>
                     </div>
                     <span className="count-pill">{state.movements.length}</span>
                   </div>
@@ -1186,18 +1096,9 @@ export default function App() {
                   settings={previewSettings}
                 />
               </div>
-              <div className="preview-caption">
-                <Smartphone size={16} />
-                <span>
-                  Nessuna app da installare.
-                  <br />
-                  <strong>Solo un motivo in più per tornare.</strong>
-                </span>
-              </div>
             </aside>
           </div>
           <footer className="page-footer">
-            <span>Fatto per le relazioni, non solo per i punti.</span>
             <span>
               fidelity. <span className="footer-separator">/</span> Demo · dati
               salvati in questo browser
@@ -1222,11 +1123,11 @@ export default function App() {
         <Dialog
           title={
             {
-              add: "Una nuova relazione.",
+              add: "Nuovo cliente",
               remove: "Correggi un timbro",
-              redeem: "Un traguardo da festeggiare.",
-              reset: "Ripartiamo dall’inizio?",
-              help: "La fedeltà, fatta semplice.",
+              redeem: "Riscatta premio",
+              reset: "Ripristina demo",
+              help: "Guida al pannello",
               customer: "La carta del cliente",
             }[modal.type]
           }
@@ -1402,10 +1303,6 @@ export default function App() {
           )}
           {modal.type === "help" && (
             <>
-              <p className="dialog-intro">
-                Un’esperienza semplice per il negozio e per chi lo sceglie, ogni
-                giorno.
-              </p>
               <div className="help-step">
                 <Users />
                 <div>
@@ -1429,7 +1326,7 @@ export default function App() {
               <div className="help-step">
                 <Gift />
                 <div>
-                  <strong>Festeggia il traguardo</strong>
+                  <strong>Riscatta il premio</strong>
                   <p>
                     Consegna il premio, conferma il riscatto e avvia una nuova
                     raccolta.

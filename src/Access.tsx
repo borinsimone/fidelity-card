@@ -249,8 +249,7 @@ export function MerchantQr({
     <section className="panel merchant-qr-panel">
       <div className="section-heading">
         <div>
-          <h2>Un QR da esporre in negozio</h2>
-          <p>I clienti controllano la raccolta dal proprio telefono.</p>
+          <h2>QR del negozio</h2>
         </div>
       </div>
       <div className="merchant-qr-body">
@@ -270,10 +269,6 @@ export function MerchantQr({
             </p>
           )}
         </div>
-        <h3>Scansiona. Accedi. Ritrova la tua carta.</h3>
-        <p className="qr-subtitle">
-          Dal QR alla raccolta, senza installare nulla.
-        </p>
         <div className="qr-actions">
           {qr && (
             <a
