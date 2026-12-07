@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Apri l'indirizzo stampato nel terminale, normalmente http://127.0.0.1:5173.
+Apri http://127.0.0.1:5187. La demo usa una porta dedicata e si ferma con un errore se è già occupata, evitando cambi di indirizzo automatici.
 
 ## Cosa provare durante una presentazione
 
