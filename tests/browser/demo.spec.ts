@@ -55,20 +55,16 @@ test("reward redemption starts a fresh card and cannot be repeated", async ({
   await expect(page.getByLabel("0 timbri su 9")).toBeVisible();
 });
 
-test("brand preview updates live, saves, and reward changes preserve started cards", async ({
+test("reward changes preserve started cards and the card editor is removed", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "La tua carta", exact: true }).click();
-  await page
-    .getByLabel("Nome dell’attività", { exact: true })
-    .fill("Studio Demo");
-  await page.getByLabel(/^Monogramma/).fill("SD");
-  await page.getByRole("button", { name: "Albicocca", exact: true }).click();
-  await expect(page.locator(".loyalty-card")).toContainText("Studio Demo");
-  await page.getByRole("button", { name: "Salva aspetto" }).click();
-  await page.reload();
-  await expect(page.locator(".loyalty-card")).toContainText("Studio Demo");
+  await expect(
+    page.getByRole("button", { name: "La tua carta", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: /Personalizza|Disegna la tua carta/ }),
+  ).toHaveCount(0);
   await page
     .getByRole("button", { name: "Premio e raccolta", exact: true })
     .click();
@@ -77,7 +73,9 @@ test("brand preview updates live, saves, and reward changes preserve started car
   await page.getByRole("button", { name: "Salva premio" }).click();
   await page.getByRole("button", { name: "Panoramica", exact: true }).click();
   await expect(page.getByLabel("7 timbri su 9")).toBeVisible();
-  await page.getByRole("button", { name: "Vista cliente" }).click();
+  await page
+    .getByRole("button", { name: "Apri la carta cliente a schermo intero" })
+    .click();
   await expect(page.locator(".standalone")).toContainText("Un regalo speciale");
   await expect(
     page.getByAltText("Codice QR dimostrativo della carta cliente"),
@@ -115,6 +113,85 @@ test("customers search, ready filter and reset work", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("QR opens the email demo flow, preserves the session and follows merchant updates", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "QR clienti", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "La tua carta", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByAltText("QR del negozio per l’accesso clienti"),
+  ).toBeVisible();
+  const url = await page.getByLabel("Link per i clienti").inputValue();
+  expect(new URL(url).searchParams.get("view")).toBe("access");
+  const client = await context.newPage();
+  await client.goto(url);
+  await client.evaluate(() => {
+    const event = new Event("beforeinstallprompt");
+    Object.assign(event, {
+      prompt: async () => {
+        document.documentElement.dataset.installRequested = "true";
+      },
+      userChoice: Promise.resolve({ outcome: "dismissed" }),
+    });
+    window.dispatchEvent(event);
+  });
+  await client
+    .getByLabel("La tua email", { exact: true })
+    .fill(" SOFIA@EXAMPLE.COM ".trim());
+  await client
+    .getByRole("button", { name: "Ricevi il link di accesso" })
+    .click();
+  await expect(
+    client.getByText("In questa demo non inviamo email.", { exact: false }),
+  ).toBeVisible();
+  await client.getByRole("button", { name: "Apri link dimostrativo" }).click();
+  await expect(client.getByLabel("7 timbri su 9")).toBeVisible();
+  await page.getByRole("button", { name: "Panoramica", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Aggiungi un timbro a Sofia Bianchi" })
+    .click();
+  await expect(client.getByLabel("8 timbri su 9")).toBeVisible();
+  await client
+    .getByRole("button", { name: "Aggiungi alla schermata Home" })
+    .click();
+  await expect(client.locator("html")).toHaveAttribute(
+    "data-install-requested",
+    "true",
+  );
+  await client.reload();
+  await expect(client.getByLabel("8 timbri su 9")).toBeVisible();
+  await client
+    .getByRole("button", { name: "Aggiungi alla schermata Home" })
+    .click();
+  await expect(client.getByRole("dialog")).toBeVisible();
+  await client.getByRole("button", { name: "Ho capito", exact: true }).click();
+  await client.getByRole("button", { name: "Esci dalla carta" }).click();
+  await expect(
+    client.getByLabel("La tua email", { exact: true }),
+  ).toBeVisible();
+});
+
+test("an unknown email does not open a different customer's card", async ({
+  page,
+}) => {
+  await page.goto("/?view=access");
+  await page
+    .getByLabel("La tua email", { exact: true })
+    .fill("unknown@example.com");
+  await page.getByRole("button", { name: "Ricevi il link di accesso" }).click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Nessuna carta demo associata",
+  );
+  await expect(
+    page.getByRole("button", { name: "Apri link dimostrativo" }),
+  ).toHaveCount(0);
+  await expect(page.locator(".loyalty-card")).toHaveCount(0);
+});
+
 for (const width of [320, 390, 768, 1024, 1440]) {
   test(`layout remains usable at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
@@ -129,7 +206,9 @@ for (const width of [320, 390, 768, 1024, 1440]) {
       path: `test-results/dashboard-${width}.png`,
       fullPage: true,
     });
-    await page.getByRole("button", { name: "Vista cliente" }).click();
+    await page
+      .getByRole("button", { name: "Apri la carta cliente a schermo intero" })
+      .click();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -142,13 +221,30 @@ for (const width of [320, 390, 768, 1024, 1440]) {
         fullPage: true,
       });
     await page.getByRole("button", { name: "Torna al pannello" }).click();
+    await page
+      .getByRole("button", { name: "Accesso cliente", exact: true })
+      .click();
+    await expect(
+      page.getByLabel("La tua email", { exact: true }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    if (width === 390)
+      await page.screenshot({
+        path: "test-results/access-390.png",
+        fullPage: true,
+      });
+    await page.getByRole("button", { name: "Torna al pannello demo" }).click();
     if (width < 651) {
       await page.getByRole("button", { name: "Apri menu" }).click();
       await page
-        .getByRole("button", { name: "La tua carta", exact: true })
+        .getByRole("button", { name: "QR clienti", exact: true })
         .click();
       await expect(
-        page.getByLabel("Nome dell’attività", { exact: true }),
+        page.getByAltText("QR del negozio per l’accesso clienti"),
       ).toBeVisible();
       expect(
         await page.evaluate(

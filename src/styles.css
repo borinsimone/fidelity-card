@@ -200,9 +200,6 @@ textarea {
   font-weight: 400;
   color: var(--muted);
 }
-.shop-selector > svg {
-  color: #929a93;
-}
 .shop-avatar {
   width: 32px;
   height: 32px;
@@ -275,17 +272,6 @@ textarea {
   font-size: 12px;
   line-height: 1.8;
   color: var(--muted);
-}
-.demo-note button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 700;
-  background: transparent;
-  padding: 16px 0 0;
-  width: 100%;
-  color: #526a3f;
 }
 .sidebar-help {
   display: flex;
@@ -830,7 +816,7 @@ textarea {
   width: 134px;
   stroke-width: 0.7;
 }
-.personalize-panel {
+.access-promotion {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -838,44 +824,29 @@ textarea {
   position: relative;
   overflow: hidden;
 }
-.personalize-panel .eyebrow {
+.access-promotion .eyebrow {
   font-size: 9px;
   color: #a0a592;
 }
-.personalize-panel h2 {
+.access-promotion h2 {
   font-size: 21px;
   line-height: 1.4;
   letter-spacing: -0.6px;
   font-weight: 500;
   margin-top: 12px;
 }
-.personalize-panel p {
+.access-promotion p {
   font-size: 11px;
   color: #9a9f90;
   line-height: 1.8;
   max-width: 180px;
   margin-top: 8px;
 }
-.personalize-panel .text-btn {
+.access-promotion .text-btn {
   margin-top: 13px;
   font-size: 10px;
   position: relative;
   z-index: 1;
-}
-.color-dots {
-  display: flex;
-  gap: 5px;
-  position: absolute;
-  right: 17px;
-  bottom: 22px;
-  transform: rotate(-30deg);
-}
-.color-dots i {
-  height: 19px;
-  width: 19px;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  margin-left: -10px;
 }
 .recent-activity {
   margin-top: 24px;
@@ -1421,8 +1392,7 @@ textarea {
   color: #7f9560;
   margin-bottom: 18px;
 }
-.settings-panel > .field-label,
-.settings-panel > .plain-fieldset {
+.settings-panel > .field-label {
   margin: 0 24px 26px;
 }
 .field-label {
@@ -1455,15 +1425,6 @@ textarea {
   font-weight: 400;
   color: #929d84;
   line-height: 1.7;
-}
-.plain-fieldset {
-  border: 0;
-  padding: 0;
-  min-width: 0;
-}
-.plain-fieldset legend {
-  padding: 0;
-  margin-bottom: 13px;
 }
 .target-options {
   display: flex;
@@ -1530,87 +1491,6 @@ textarea {
   color: #a2ab95;
   line-height: 1.8;
   max-width: 180px;
-}
-.monogram-field input {
-  max-width: 90px;
-}
-.swatches {
-  display: flex;
-  gap: 13px;
-}
-.swatches button {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: #34452a;
-  border: 3px solid #fff;
-  outline: 1px solid transparent;
-}
-.swatches button.selected {
-  outline-color: #a1ad8e;
-}
-.style-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.style-options > button {
-  background: #fff;
-  padding: 11px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  text-align: left;
-}
-.style-options > button.selected {
-  border-color: #a7bb88;
-  background: #fcfdf8;
-  box-shadow: 0 0 0 1px #a7bb88;
-}
-.style-thumbnail {
-  height: 93px;
-  background: #283b2e;
-  border-radius: 7px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-.style-thumbnail:before {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid #ffffff12;
-  height: 120px;
-  width: 120px;
-  top: -70px;
-  right: -35px;
-  box-shadow:
-    0 0 0 12px #ffffff03,
-    0 0 0 24px #ffffff03;
-}
-.style-thumbnail i {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #d3ed9c;
-}
-.style-thumbnail.light {
-  background: #eef2e6;
-}
-.style-thumbnail.light i {
-  background: #c9d8b6;
-}
-.style-options > button > span {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  margin: 12px 1px 3px;
-  color: #859378;
 }
 .history-panel .activity-row {
   padding: 20px 23px;
@@ -2108,17 +1988,17 @@ textarea {
     gap: 7px;
   }
   .campaign-panel,
-  .personalize-panel {
+  .access-promotion {
     padding: 27px;
     min-height: 245px;
   }
   .campaign-panel h2 {
     font-size: 24px;
   }
-  .personalize-panel h2 {
+  .access-promotion h2 {
     font-size: 25px;
   }
-  .personalize-panel p,
+  .access-promotion p,
   .campaign-panel p {
     font-size: 12px;
   }
@@ -2273,16 +2153,16 @@ textarea {
     gap: 13px;
   }
   .campaign-panel,
-  .personalize-panel {
+  .access-promotion {
     padding: 20px 17px;
   }
   .campaign-panel h2 {
     font-size: 18px;
   }
-  .personalize-panel h2 {
+  .access-promotion h2 {
     font-size: 19px;
   }
-  .personalize-panel p {
+  .access-promotion p {
     font-size: 10px;
     max-width: 160px;
   }
@@ -2383,22 +2263,19 @@ textarea {
   .overview-bottom {
     grid-template-columns: 1fr;
   }
-  .personalize-panel h2 br {
+  .access-promotion h2 br {
     display: none;
   }
-  .personalize-panel h2 {
+  .access-promotion h2 {
     font-size: 18px;
   }
-  .personalize-panel p {
+  .access-promotion p {
     max-width: 100%;
     font-size: 11px;
   }
-  .personalize-panel {
+  .access-promotion {
     min-height: 0;
     padding: 20px;
-  }
-  .color-dots {
-    bottom: 22px;
   }
   .campaign-panel {
     min-height: 0;
@@ -2436,12 +2313,6 @@ textarea {
   }
   .form-footer > span {
     max-width: 100%;
-  }
-  .style-options {
-    gap: 9px;
-  }
-  .style-options > button > span {
-    font-size: 9px;
   }
   .table-toolbar {
     flex-wrap: wrap;
@@ -2591,7 +2462,7 @@ textarea {
   .campaign-panel h2 {
     font-size: 21px;
   }
-  .personalize-panel h2 {
+  .access-promotion h2 {
     font-size: 21px;
   }
   .table-toolbar {
@@ -2612,9 +2483,6 @@ textarea {
   }
   .main-shell:has(.settings-panel) .preview-column {
     margin-top: 5px;
-  }
-  .style-thumbnail {
-    height: 105px;
   }
 }
 @media (max-width: 650px) {
@@ -2837,7 +2705,7 @@ textarea {
     grid-template-columns: 1.1fr 1fr;
   }
   .campaign-panel,
-  .personalize-panel {
+  .access-promotion {
     padding: 19px 16px;
   }
   .campaign-panel h2 {
@@ -2851,7 +2719,7 @@ textarea {
     line-height: 1.8;
   }
   .campaign-panel .eyebrow,
-  .personalize-panel .eyebrow {
+  .access-promotion .eyebrow {
     font-size: 7px;
     letter-spacing: 1.3px;
   }
@@ -2867,15 +2735,15 @@ textarea {
     right: -50px;
     bottom: -10px;
   }
-  .personalize-panel h2 {
+  .access-promotion h2 {
     font-size: 18px;
     line-height: 1.5;
   }
-  .personalize-panel p {
+  .access-promotion p {
     font-size: 10px;
     line-height: 1.8;
   }
-  .personalize-panel .text-btn {
+  .access-promotion .text-btn {
     font-size: 9px;
     gap: 5px;
     white-space: normal;
@@ -2883,21 +2751,8 @@ textarea {
     padding-right: 0;
     margin-top: 10px;
   }
-  .personalize-panel .text-btn svg {
+  .access-promotion .text-btn svg {
     width: 12px;
-  }
-  .color-dots {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    transform: none;
-    margin-top: 16px;
-    padding-left: 9px;
-  }
-  .color-dots i {
-    width: 20px;
-    height: 20px;
-    margin-left: -7px;
   }
   .campaign-icon {
     width: 33px;
@@ -2990,8 +2845,7 @@ textarea {
   .settings-panel .section-heading {
     padding: 23px 21px;
   }
-  .settings-panel > .field-label,
-  .settings-panel > .plain-fieldset {
+  .settings-panel > .field-label {
     margin: 0 21px 24px;
   }
   .field-label {
@@ -3039,25 +2893,6 @@ textarea {
   .form-footer > .primary-btn {
     font-size: 11px;
     padding: 11px 12px;
-  }
-  .swatches {
-    gap: 13px;
-  }
-  .swatches button {
-    height: 40px;
-    width: 40px;
-  }
-  .style-options {
-    gap: 12px;
-  }
-  .style-options > button {
-    padding: 9px;
-  }
-  .style-thumbnail {
-    height: 91px;
-  }
-  .style-options > button > span {
-    font-size: 10px;
   }
   .history-panel .activity-row {
     padding: 18px 17px;
@@ -3197,19 +3032,14 @@ textarea {
   .overview-bottom {
     grid-template-columns: 1fr;
   }
-  .personalize-panel h2 br {
+  .access-promotion h2 br {
     display: none;
   }
-  .personalize-panel h2 {
+  .access-promotion h2 {
     font-size: 19px;
   }
-  .personalize-panel p {
+  .access-promotion p {
     max-width: none;
-  }
-  .color-dots {
-    position: absolute;
-    right: 20px;
-    bottom: 20px;
   }
   .dialog-actions {
     flex-wrap: wrap;
@@ -3266,9 +3096,6 @@ textarea {
 .demo-note p {
   font-size: 12px;
   color: #727d66;
-}
-.demo-note button {
-  font-size: 12px;
 }
 .breadcrumb {
   font-size: 14px;
@@ -3336,23 +3163,20 @@ textarea {
   line-height: 1.7;
 }
 .campaign-panel .eyebrow,
-.personalize-panel .eyebrow {
+.access-promotion .eyebrow {
   font-size: 10px;
 }
 .campaign-panel p,
-.personalize-panel p {
+.access-promotion p {
   font-size: 14px;
   line-height: 1.7;
 }
 .campaign-panel .outline-btn,
-.personalize-panel .text-btn {
+.access-promotion .text-btn {
   font-size: 12px;
 }
-.personalize-panel p {
+.access-promotion p {
   max-width: 240px;
-}
-.color-dots {
-  bottom: 24px;
 }
 .activity-row strong,
 .recent-activity .section-heading h2 {
@@ -3384,9 +3208,6 @@ textarea {
   font-size: 14px;
 }
 .form-footer > span {
-  font-size: 12px;
-}
-.style-options > button > span {
   font-size: 12px;
 }
 .search-field input,
@@ -3516,16 +3337,12 @@ textarea {
     font-size: 10px;
   }
   .campaign-panel p,
-  .personalize-panel p {
+  .access-promotion p {
     font-size: 12px;
   }
   .campaign-panel .outline-btn,
-  .personalize-panel .text-btn {
+  .access-promotion .text-btn {
     font-size: 11px;
-  }
-  .color-dots {
-    position: relative;
-    bottom: auto;
   }
   .activity-row time {
     font-size: 10px;
@@ -3535,9 +3352,6 @@ textarea {
   }
   .form-footer > span {
     font-size: 12px;
-  }
-  .style-options > button > span {
-    font-size: 11px;
   }
   .dialog-actions .outline-btn,
   .dialog-actions .primary-btn {
@@ -3581,7 +3395,7 @@ textarea {
 .badge-ready {
   color: #52683b;
 }
-.personalize-panel p,
+.access-promotion p,
 .campaign-panel p {
   color: #7a8768;
 }

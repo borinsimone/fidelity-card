@@ -18,8 +18,9 @@ import {
   LayoutDashboard,
   Menu,
   Minus,
-  Palette,
+  Mail,
   Plus,
+  QrCode,
   RotateCcw,
   Search,
   Settings2,
@@ -31,8 +32,9 @@ import {
   X,
 } from "lucide-react";
 import QRCode from "qrcode";
+import InstallButton from "./InstallButton";
+import { ClientPortal, MerchantQr } from "./Access";
 import {
-  accents,
   addCustomer,
   changeStamp,
   createDemo,
@@ -45,7 +47,7 @@ import {
   type Settings,
 } from "./model.mjs";
 
-type Page = "overview" | "customers" | "rewards" | "appearance" | "activity";
+type Page = "overview" | "customers" | "rewards" | "access" | "activity";
 type Modal =
   | { type: "add" | "reset" | "help" }
   | { type: "remove" | "redeem" | "customer"; id: string }
@@ -54,7 +56,7 @@ const navigation = [
   { id: "overview", label: "Panoramica", icon: LayoutDashboard },
   { id: "customers", label: "Clienti", icon: Users },
   { id: "rewards", label: "Premio e raccolta", icon: Gift },
-  { id: "appearance", label: "La tua carta", icon: Palette },
+  { id: "access", label: "QR clienti", icon: QrCode },
   { id: "activity", label: "Attività", icon: Activity },
 ] as const;
 const initials = (name: string) =>
@@ -77,6 +79,13 @@ const cardUrl = (id: string) => {
   url.hash = "";
   url.searchParams.set("view", "card");
   url.searchParams.set("client", id);
+  return url.toString();
+};
+const accessUrl = () => {
+  const url = new URL(window.location.href);
+  url.search = "";
+  url.hash = "";
+  url.searchParams.set("view", "access");
   return url.toString();
 };
 
@@ -156,11 +165,13 @@ function CustomerExperience({
   settings,
   standalone = false,
   onBack,
+  backLabel = "Torna al pannello",
 }: {
   customer: Customer;
   settings: Settings;
   standalone?: boolean;
   onBack?: () => void;
+  backLabel?: string;
 }) {
   const [qr, setQr] = useState("");
   const [qrError, setQrError] = useState(false);
@@ -189,18 +200,14 @@ function CustomerExperience({
       {standalone && (
         <div className="customer-topbar">
           <Brand />
-          <button
-            className="icon-btn"
-            onClick={onBack}
-            aria-label="Torna al pannello"
-          >
+          <button className="icon-btn" onClick={onBack} aria-label={backLabel}>
             <X size={20} />
           </button>
         </div>
       )}
       <div className="customer-welcome">
         <span className="eyebrow">
-          BENTORNATO, {customer.name.split(" ")[0].toUpperCase()}
+          CIAO, {customer.name.split(" ")[0].toUpperCase()}
         </span>
         <h2>
           Ogni visita
@@ -251,6 +258,7 @@ function CustomerExperience({
       <p className="consumer-disclaimer">
         <ShieldCheck size={13} /> Demo con dati fittizi · Nessun premio reale
       </p>
+      {standalone && <InstallButton />}
       {standalone && (
         <div className="demo-device-note">
           Questa demo salva i dati soltanto in questo browser. Il QR apre la
@@ -450,6 +458,9 @@ export default function App() {
   const [clientView, setClientView] = useState(
     () => new URLSearchParams(location.search).get("view") === "card",
   );
+  const [accessView, setAccessView] = useState(
+    () => new URLSearchParams(location.search).get("view") === "access",
+  );
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -459,8 +470,7 @@ export default function App() {
   const [draft, setDraft] = useState<Settings>(state.settings);
   const selected =
     state.customers.find((c) => c.id === selectedId) || state.customers[0];
-  const activeSettings = page === "appearance" ? draft : state.settings;
-  const previewSettings = activeSettings;
+  const previewSettings = state.settings;
   const previewCustomer =
     page === "rewards"
       ? {
@@ -507,6 +517,7 @@ export default function App() {
     const handler = () => {
       const params = new URLSearchParams(location.search);
       setClientView(params.get("view") === "card");
+      setAccessView(params.get("view") === "access");
       if (params.get("client")) setSelectedId(params.get("client")!);
     };
     window.addEventListener("popstate", handler);
@@ -542,6 +553,7 @@ export default function App() {
     const url = new URL(cardUrl(selected.id));
     history.pushState(null, "", url);
     setClientView(true);
+    setAccessView(false);
     window.scrollTo(0, 0);
   }
   function backToPanel() {
@@ -549,6 +561,13 @@ export default function App() {
     url.search = "";
     history.pushState(null, "", url);
     setClientView(false);
+    setAccessView(false);
+  }
+  function openAccess() {
+    history.pushState(null, "", accessUrl());
+    setClientView(false);
+    setAccessView(true);
+    window.scrollTo(0, 0);
   }
   function addSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -590,6 +609,24 @@ export default function App() {
     modal && "id" in modal
       ? state.customers.find((c) => c.id === modal.id)
       : null;
+
+  if (accessView)
+    return (
+      <ClientPortal
+        customers={state.customers}
+        settings={state.settings}
+        onExit={backToPanel}
+        renderCard={(customer, onSignOut) => (
+          <CustomerExperience
+            customer={customer}
+            settings={state.settings}
+            standalone
+            onBack={onSignOut}
+            backLabel="Esci dalla carta"
+          />
+        )}
+      />
+    );
 
   if (clientView && !state.customers.some((c) => c.id === selectedId))
     return (
@@ -646,17 +683,13 @@ export default function App() {
           <Brand />
           <span className="workspace-label">IL TUO SPAZIO</span>
         </div>
-        <button
-          className="shop-selector"
-          onClick={() => navigate("appearance")}
-        >
+        <div className="shop-selector">
           <span className="shop-avatar">{state.settings.initials}</span>
           <span>
             {state.settings.name}
             <small>Pannello negoziante</small>
           </span>
-          <Settings2 size={16} />
-        </button>
+        </div>
         <nav aria-label="Navigazione principale">
           {navigation.map((item) => (
             <button
@@ -676,15 +709,8 @@ export default function App() {
         <div className="sidebar-bottom">
           <div className="demo-note">
             <Sparkles size={21} />
-            <strong>Immaginala tua.</strong>
-            <p>
-              La tua identità, la tua carta.
-              <br />
-              Prova a personalizzarla.
-            </p>
-            <button onClick={() => navigate("appearance")}>
-              Personalizza la demo <Plus size={14} />
-            </button>
+            <strong>Semplice, ogni giorno.</strong>
+            <p>Clienti, timbri e premi. Tutto in un unico pannello.</p>
           </div>
           <button
             className="sidebar-help"
@@ -727,12 +753,12 @@ export default function App() {
             </button>
             <button
               className="outline-btn client-view-btn"
-              aria-label="Vista cliente"
-              title="Vista cliente"
-              onClick={openClient}
+              aria-label="Accesso cliente"
+              title="Accesso cliente"
+              onClick={openAccess}
             >
               <Smartphone size={16} />
-              <span>Vista cliente</span>
+              <span>Accesso cliente</span>
               <ExternalLink size={14} />
             </button>
           </div>
@@ -770,9 +796,9 @@ export default function App() {
                         Un motivo in più per tornare<span>.</span>
                       </>
                     ),
-                    appearance: (
+                    access: (
                       <>
-                        Una carta che parla di te<span>.</span>
+                        La tua raccolta, a portata di QR<span>.</span>
                       </>
                     ),
                     activity: (
@@ -792,8 +818,8 @@ export default function App() {
                       "Una carta per ciascuno, una relazione da coltivare.",
                     rewards:
                       "Scegli cosa regalare e rendi speciale ogni traguardo.",
-                    appearance:
-                      "Il tuo nome, i tuoi colori. Il tuo modo di dire grazie.",
+                    access:
+                      "Un solo QR per ritrovare la carta e controllare i timbri.",
                     activity:
                       "Timbri, premi e correzioni: lo storico della tua attività.",
                   }[page]
@@ -905,27 +931,23 @@ export default function App() {
                         <Sparkles />
                       </div>
                     </section>
-                    <section className="personalize-panel">
-                      <span className="eyebrow">FATTA PER TE</span>
+                    <section className="access-promotion">
+                      <span className="eyebrow">ANCHE DAL TELEFONO</span>
                       <h2>
-                        La tua identità.
+                        Un QR.
                         <br />
-                        Sempre in tasca.
+                        La loro carta.
                       </h2>
                       <p>
-                        Trasforma una semplice carta in un’esperienza tutta tua.
+                        I clienti ritrovano timbri e premio usando la propria
+                        email.
                       </p>
                       <button
                         className="text-btn"
-                        onClick={() => navigate("appearance")}
+                        onClick={() => navigate("access")}
                       >
-                        Disegna la tua carta <Palette size={16} />
+                        Mostra QR clienti <QrCode size={17} />
                       </button>
-                      <div className="color-dots" aria-hidden="true">
-                        {accents.map((a) => (
-                          <i key={a} style={{ background: a }} />
-                        ))}
-                      </div>
                     </section>
                   </div>
                   <section className="recent-activity">
@@ -1087,102 +1109,8 @@ export default function App() {
                   </div>
                 </form>
               )}
-              {page === "appearance" && (
-                <form className="panel settings-panel" onSubmit={saveSettings}>
-                  <div className="section-heading">
-                    <div>
-                      <span className="form-icon">
-                        <Palette size={23} />
-                      </span>
-                      <h2>La tua attività, il tuo stile</h2>
-                      <p>Guarda la carta cambiare mentre la personalizzi.</p>
-                    </div>
-                  </div>
-                  <label className="field-label">
-                    Nome dell’attività
-                    <input
-                      required
-                      maxLength={32}
-                      value={draft.name}
-                      onChange={(e) =>
-                        setDraft({ ...draft, name: e.target.value })
-                      }
-                    />
-                  </label>
-                  <label className="field-label monogram-field">
-                    Monogramma
-                    <input
-                      maxLength={2}
-                      value={draft.initials}
-                      onChange={(e) =>
-                        setDraft({
-                          ...draft,
-                          initials: e.target.value.toUpperCase(),
-                        })
-                      }
-                    />
-                    <span>
-                      Una o due lettere che rappresentano la tua attività.
-                    </span>
-                  </label>
-                  <fieldset className="plain-fieldset">
-                    <legend className="field-label">Colore distintivo</legend>
-                    <div className="swatches">
-                      {accents.map((a, i) => (
-                        <button
-                          type="button"
-                          key={a}
-                          aria-label={
-                            ["Verde salvia", "Azzurro", "Lilla", "Albicocca"][i]
-                          }
-                          aria-pressed={draft.accent === a}
-                          style={{ background: a }}
-                          className={draft.accent === a ? "selected" : ""}
-                          onClick={() => setDraft({ ...draft, accent: a })}
-                        >
-                          {draft.accent === a && <Check size={23} />}
-                        </button>
-                      ))}
-                    </div>
-                  </fieldset>
-                  <fieldset className="plain-fieldset">
-                    <legend className="field-label">Stile della carta</legend>
-                    <div className="style-options">
-                      {["dark", "light"].map((style) => (
-                        <button
-                          type="button"
-                          className={draft.style === style ? "selected" : ""}
-                          aria-pressed={draft.style === style}
-                          onClick={() => setDraft({ ...draft, style })}
-                          key={style}
-                        >
-                          <div className={`style-thumbnail ${style}`}>
-                            <i />
-                            <i />
-                            <i />
-                          </div>
-                          <span>
-                            {style === "dark"
-                              ? "Essenziale scuro"
-                              : "Essenziale chiaro"}
-                            {draft.style === style && <Check size={16} />}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </fieldset>
-                  {error && (
-                    <p className="form-error" role="alert">
-                      {error}
-                    </p>
-                  )}
-                  <div className="form-footer">
-                    <span>Le modifiche valgono per tutte le carte.</span>
-                    <button className="primary-btn" type="submit">
-                      <Check size={17} /> Salva aspetto
-                    </button>
-                  </div>
-                </form>
+              {page === "access" && (
+                <MerchantQr url={accessUrl()} onOpen={openAccess} />
               )}
               {page === "activity" && (
                 <section className="panel history-panel">
@@ -1331,7 +1259,10 @@ export default function App() {
                   placeholder="andrea@example.com"
                   autoComplete="off"
                 />
-                <span>In questa demo non viene inviata nessuna email.</span>
+                <span>
+                  Serve per ritrovare la carta dal QR. Nella demo non inviamo
+                  email.
+                </span>
               </label>
               {error && (
                 <p className="form-error" role="alert">
@@ -1509,9 +1440,10 @@ export default function App() {
                 <ShieldCheck size={20} />
                 <p>
                   Questa è una demo locale: niente accessi reali, email,
-                  pagamenti o sincronizzazione fra dispositivi. Il QR apre solo
-                  la carta dimostrativa. Per ripartire usa il pulsante di
-                  ripristino nella barra in alto.
+                  pagamenti o sincronizzazione fra dispositivi. Il QR del
+                  negozio apre il portale cliente; il link via email è simulato.
+                  Per ripartire usa il pulsante di ripristino nella barra in
+                  alto.
                 </p>
               </div>
             </>

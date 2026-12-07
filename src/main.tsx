@@ -9,10 +9,14 @@ import "@fontsource/manrope/latin-600.css";
 import "@fontsource/manrope/latin-700.css";
 import "@fontsource/manrope/latin-800.css";
 import App from "./App";
+import { InstallProvider } from "./InstallButton";
 import "./styles.css";
+import "./access.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <App />
+    <InstallProvider>
+      <App />
+    </InstallProvider>
   </React.StrictMode>,
 );

@@ -1,6 +1,6 @@
 # Fidelity — demo carta fedeltà digitale
 
-Una demo interattiva, neutra e senza riferimenti a settori specifici, da mostrare ai potenziali clienti. Pannello negoziante e carta del consumatore condividono la stessa identità visiva, personalizzabile in tempo reale.
+Una demo interattiva, neutra e senza riferimenti a settori specifici, da mostrare ai potenziali clienti. Il negoziante gestisce clienti, timbri e premi; il cliente ritrova la carta tramite QR e un percorso dimostrativo di accesso via email. La grafica è configurata nel progetto, senza editor nel pannello del negoziante.
 
 ## Avvio
 
@@ -20,18 +20,21 @@ Apri http://127.0.0.1:5187. La demo usa una porta dedicata e si ferma con un err
 3. Usa il pulsante meno per correggere un timbro: è richiesta una motivazione, visibile nello storico.
 4. Riscatta il premio di Elena: il sistema chiude la raccolta e ne avvia una nuova.
 5. Aggiungi un cliente con nome ed email fittizi.
-6. In **La tua carta**, modifica nome, monogramma, colore e stile. L'anteprima cambia subito; salva per applicare le modifiche.
-7. In **Premio e raccolta**, cambia regalo e numero di timbri. Le raccolte iniziate mantengono le condizioni precedenti; le carte vuote e le raccolte successive ricevono le nuove regole.
-8. Apri **Vista cliente** per mostrare la carta a schermo intero.
-9. Usa il pulsante di ripristino nella barra superiore prima della prossima presentazione.
+6. In **Premio e raccolta**, cambia regalo e numero di timbri. Le raccolte iniziate mantengono le condizioni precedenti; le carte vuote e le raccolte successive ricevono le nuove regole.
+7. In **QR clienti**, scarica il QR dell'attività o apri **Prova accesso clienti**. Il QR apre `?view=access`, senza identificativi di un cliente specifico.
+8. Inserisci `sofia@example.com`, premi **Ricevi il link di accesso** e poi **Apri link dimostrativo**. Nessuna email viene inviata: il secondo passaggio simula il link che andrà verificato dal backend nel prodotto reale.
+9. Nella carta, prova **Aggiungi alla schermata Home**. Il comando usa il prompt di installazione se disponibile, altrimenti mostra istruzioni per il browser. Sono inclusi manifest e icone; non è previsto l'uso offline.
+10. Il pulsante di espansione sopra l'anteprima permette al negoziante di aprire direttamente la carta selezionata. Il pulsante **Accesso cliente** nella barra superiore apre invece il percorso email.
+11. Usa il pulsante di ripristino nella barra superiore prima della prossima presentazione.
 
 ## Ambito della demo
 
 - I dati sono fittizi e vengono conservati solo nel `localStorage` del browser. Usa esclusivamente dati di prova.
 - Le schede aperte nello stesso browser si aggiornano tramite eventi `storage`; non esiste sincronizzazione fra dispositivi o browser diversi.
-- Il QR contiene il link della carta dimostrativa. Non assegna timbri e non sostituisce un sistema di identificazione sicuro. Con un indirizzo localhost non è raggiungibile da un altro dispositivo.
+- Il QR del negozio apre il portale email; quello sulla carta identifica la carta dimostrativa. Nessuno dei due assegna timbri o sostituisce un sistema di identificazione sicuro. Con un indirizzo localhost non sono raggiungibili da un altro dispositivo.
 - Nessuna autenticazione reale, invio email, pagamento, caricamento logo, integrazione Wallet o scansione tramite fotocamera.
-- Il monogramma è personalizzabile; l'upload del logo è uno sviluppo futuro.
+- L'accesso email è simulato: il cliente sceglie una carta presente nei dati locali e apre un link dimostrativo. La sessione demo resta nel `sessionStorage` della scheda e si può chiudere dalla carta. Nessuna autorizzazione reale viene applicata.
+- Nome, monogramma, colore e stile sono configurati nel codice, senza editor nel pannello.
 - I conteggi derivano dalle carte e dalle operazioni presenti nella demo, senza metriche commerciali inventate.
 - Non usare questa versione per gestire clienti reali. La versione di produzione richiederà backend, autorizzazioni per attività e operatore, transazioni atomiche per timbri e riscatti, registri affidabili, gestione dei dati personali e backup.
 
@@ -56,11 +59,13 @@ Per un hosting statico o Vercel:
 - Comando di build: `npm run build`
 - Cartella da pubblicare: `dist`
 
-Pannello e carta usano la stessa pagina; la vista del cliente usa i parametri `?view=card&client=...`, quindi non richiede regole di riscrittura per route annidate. Il nome e i colori della carta rimangono locali al browser: per impostare una diversa presentazione iniziale globale, aggiorna `createDemo()` in `src/model.mjs`.
+Pannello e carta usano la stessa pagina; il portale cliente usa `?view=access` e l'anteprima del negoziante usa `?view=card&client=...`, quindi non servono regole di riscrittura per route annidate. Per impostare una diversa identità visiva aggiorna `createDemo()` in `src/model.mjs`, poi ripristina i dati locali della demo. Il salvataggio sulla Home dipende da browser e sistema operativo; per l'uso da telefono serve un indirizzo HTTPS raggiungibile.
 
 ## Struttura
 
-- `src/App.tsx`: pannello, editor, finestre di conferma e carta cliente.
+- `src/App.tsx`: pannello, finestre di conferma e carta cliente.
+- `src/Access.tsx`: portale email dimostrativo e QR del negozio.
+- `src/InstallButton.tsx`: comando Home e istruzioni di installazione.
 - `src/model.mjs`: regole della raccolta e validazione dei dati salvati.
 - `src/styles.css`: layout responsive e identità visiva.
 - `tests/model.test.mjs`: verifiche del dominio.
