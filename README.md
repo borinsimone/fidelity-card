@@ -34,7 +34,24 @@ Apri http://127.0.0.1:5187. La demo usa una porta dedicata e si ferma con un err
 10. Il pulsante di espansione sopra l'anteprima permette al negoziante di aprire direttamente la carta selezionata. Il pulsante **Accesso cliente** nella barra superiore apre invece il percorso email.
 11. Usa il pulsante di ripristino nella barra superiore prima della prossima presentazione.
 
-## Ambito della demo
+## Comunicazioni WhatsApp
+
+La sezione **Comunicazioni** include quattro schede operative:
+
+- **Messaggi**: scrittura libera, caricamento di un template, anteprima personalizzata, bozza, programmazione e simulazione con conferma.
+- **Template**: modelli locali modificabili con `{nome}`, `{attivita}`, `{premio}`, `{timbri}` e `{mancanti}`. Il salvataggio locale non equivale all'approvazione da parte di WhatsApp.
+- **Automazioni**: compleanno, anniversario d'iscrizione, benvenuto, premio disponibile, vicinanza al premio e inattività. Ogni regola ha template, orario e stato attivo/in pausa. La funzione **Simula giornata** valuta la data selezionata e i messaggi programmati scaduti.
+- **Storico**: destinatario, numero e testo personalizzato, salvati come fotografia della simulazione. Nessuno stato fittizio di consegna o lettura.
+
+Destinatari: tutti, premio disponibile, 1–2 timbri mancanti, inattivi da 30 giorni, compleanno nel mese o selezione manuale. Vengono sempre esclusi i clienti senza numero internazionale valido o senza comunicazioni abilitate. I destinatari delle programmazioni vengono ricontrollati al momento della simulazione.
+
+Da **Clienti → Dettagli → Modifica dati** si modificano numero, nascita, iscrizione e preferenza WhatsApp. Gli stessi campi sono disponibili creando una carta. I salvataggi precedenti vengono aggiornati conservando le carte, senza inventare numeri, date di nascita o consenso. Per mostrare contatti demo già compilati, usa **Ripristina demo**; questa azione elimina le modifiche locali precedenti.
+
+Le automazioni usano il calendario **Europe/Rome**. Compleanno e anniversario si ripetono annualmente; il 29 febbraio viene ricondotto al 28 febbraio negli anni non bisestili. Le notifiche di premio sono uniche per raccolta; quelle di inattività si riattivano dopo una nuova visita. Ripetere una simulazione non duplica gli stessi eventi. I compleanni e gli anniversari dei contatti dimostrativi sono esempi, non dati reali.
+
+**Nessun invio WhatsApp reale e nessuna esecuzione in background:** GitHub Pages pubblica una demo statica. Le regole sono salvate e il comportamento si prova dal simulatore. Per invii automatici a browser chiuso serve un backend con scheduler, database e collegamento ufficiale WhatsApp Business Platform. Vedi [integrazione WhatsApp](docs/whatsapp-integration.md).
+
+## Limiti della demo
 
 - I dati sono fittizi e vengono conservati solo nel `localStorage` del browser. Usa esclusivamente dati di prova.
 - Le schede aperte nello stesso browser si aggiornano tramite eventi `storage`; non esiste sincronizzazione fra dispositivi o browser diversi.
@@ -75,6 +92,9 @@ Pannello e carta usano la stessa pagina; il portale cliente usa `?view=access` e
 - `src/App.tsx`: pannello, finestre di conferma e carta cliente.
 - `src/Access.tsx`: portale email dimostrativo e QR del negozio.
 - `src/InstallButton.tsx`: comando Home e istruzioni di installazione.
+- `src/CommunicationPanel.tsx`: messaggi, template, automazioni e storico.
+- `src/communications.mjs`: segmenti, simulatore, calendari e deduplicazione.
+- `src/ContactFields.tsx`: dati dei clienti e preferenze WhatsApp.
 - `src/model.mjs`: regole della raccolta e validazione dei dati salvati.
 - `src/styles.css`: layout responsive e identità visiva.
 - `tests/model.test.mjs`: verifiche del dominio.

@@ -12,6 +12,7 @@ import App from "./App";
 import { InstallProvider } from "./InstallButton";
 import "./styles.css";
 import "./access.css";
+import "./communications.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

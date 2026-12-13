@@ -1,7 +1,16 @@
-/** @typedef {{id:string,name:string,email:string,stamps:number,target:number,reward:string,joined:string}} Customer */
+import {
+  createCommunications,
+  isValidCommunications,
+  profileFields,
+  validDay,
+  validPhone,
+  shopDate,
+} from "./communications.mjs";
+
+/** @typedef {{id:string,name:string,email:string,stamps:number,target:number,reward:string,joined:string,phone:string,birthday:string,whatsappOptIn:boolean,whatsappOptInAt:string,lastVisit:string,collectionId:string}} Customer */
 /** @typedef {{id:string,customer:string,type:string,label:string,at:string,reason:string}} Movement */
 /** @typedef {{name:string,initials:string,accent:string,style:string,reward:string,target:number}} Settings */
-/** @typedef {{version:1,settings:Settings,customers:Customer[],movements:Movement[]}} State */
+/** @typedef {{version:1,settings:Settings,customers:Customer[],movements:Movement[],communications:import('./communications.mjs').Communications}} State */
 
 export const STORAGE_KEY = "fidelity-demo-v1";
 export const accents = ["#d3ed9c", "#aac9ff", "#e7b6f3", "#ffc49e"];
@@ -33,12 +42,29 @@ export function createDemo() {
     stamps: Number(stamps),
     target: 9,
     reward: settings.reward,
-    joined: new Date(Date.now() - (8 - i) * 86400000).toISOString(),
+    joined:
+      i === 1
+        ? new Date(
+            new Date().setFullYear(new Date().getFullYear() - 1),
+          ).toISOString()
+        : new Date(Date.now() - (8 - i) * 86400000).toISOString(),
+    phone: i === 5 ? "" : `+39000000000${i + 1}`,
+    birthday:
+      i === 0
+        ? `1996-${shopDate().slice(5, 10)}`
+        : ["", "1994-06-15", "1990-03-22", "1988-09-10", "1998-11-18", ""][i],
+    whatsappOptIn: i < 4,
+    whatsappOptInAt: i < 4 ? now() : "",
+    lastVisit: new Date(
+      Date.now() - (i === 3 ? 45 : i + 1) * 86400000,
+    ).toISOString(),
+    collectionId: `demo-cycle-${id}`,
   }));
   return {
     version: 1,
     settings,
     customers,
+    communications: createCommunications(),
     movements: [
       {
         id: "seed-1",
@@ -94,6 +120,7 @@ export function changeStamp(state, id, delta, reason = "") {
   if (customer.stamps + delta > customer.target)
     throw new Error("Riscatta il premio prima di aggiungere altri timbri.");
   customer.stamps += delta;
+  if (delta > 0) customer.lastVisit = now();
   return record(
     next,
     customer.name,
@@ -111,13 +138,15 @@ export function redeemReward(state, id) {
     throw new Error("La raccolta non è ancora completa.");
   const reward = customer.reward;
   customer.stamps = 0;
+  customer.collectionId = uid();
+  customer.lastVisit = now();
   customer.target = next.settings.target;
   customer.reward = next.settings.reward;
   return record(next, customer.name, "reward", `Premio riscattato: ${reward}`);
 }
 
 /** @param {State} state @param {string} name @param {string} email @returns {State} */
-export function addCustomer(state, name, email) {
+export function addCustomer(state, name, email, fields = {}) {
   const cleanName = name.trim().replace(/\s+/g, " ");
   const cleanEmail = email.trim().toLowerCase();
   if (cleanName.length < 2 || cleanName.length > 70)
@@ -140,8 +169,42 @@ export function addCustomer(state, name, email) {
     target: state.settings.target,
     reward: state.settings.reward,
     joined: now(),
+    ...profileFields(fields),
+    lastVisit: "",
+    collectionId: uid(),
   });
   return record(next, cleanName, "customer", "Carta attivata");
+}
+
+/** @param {State} state @param {string} customerId @returns {State} */
+export function updateCustomerProfile(state, customerId, fields) {
+  const next = structuredClone(state);
+  const customer = next.customers.find((c) => c.id === customerId);
+  if (!customer) throw new Error("Cliente non trovato.");
+  Object.assign(customer, profileFields(fields, customer));
+  return record(
+    next,
+    customer.name,
+    "settings",
+    "Dati e preferenze del cliente aggiornati",
+  );
+}
+
+/** Preserve saved cards while upgrading older demo data. @param {State} state @returns {State} */
+export function upgradeState(state) {
+  return {
+    ...state,
+    communications: state.communications || createCommunications(),
+    customers: state.customers.map((c) => ({
+      ...c,
+      phone: c.phone || "",
+      birthday: c.birthday || "",
+      whatsappOptIn: c.whatsappOptIn === true,
+      whatsappOptInAt: c.whatsappOptInAt || "",
+      lastVisit: c.lastVisit || "",
+      collectionId: c.collectionId || `legacy-${c.id}-${c.joined}`,
+    })),
+  };
 }
 
 /** @param {State} state @param {Settings} settings @returns {State} */
@@ -218,7 +281,20 @@ export function isValidState(value) {
         Number.isInteger(c.stamps) &&
         c.stamps >= 0 &&
         c.stamps <= c.target &&
-        date(c.joined),
+        date(c.joined) &&
+        (c.phone === undefined || c.phone === "" || validPhone(c.phone)) &&
+        (c.birthday === undefined ||
+          c.birthday === "" ||
+          validDay(c.birthday)) &&
+        (c.whatsappOptIn === undefined ||
+          typeof c.whatsappOptIn === "boolean") &&
+        (c.whatsappOptInAt === undefined ||
+          c.whatsappOptInAt === "" ||
+          date(c.whatsappOptInAt)) &&
+        (c.lastVisit === undefined ||
+          c.lastVisit === "" ||
+          date(c.lastVisit)) &&
+        (c.collectionId === undefined || text(c.collectionId)),
     ) &&
     new Set(s.customers.map((c) => c.id)).size === s.customers.length &&
     Array.isArray(s.movements) &&
@@ -231,6 +307,7 @@ export function isValidState(value) {
         text(m.label) &&
         text(m.reason) &&
         date(m.at),
-    )
+    ) &&
+    (s.communications === undefined || isValidCommunications(s.communications))
   );
 }

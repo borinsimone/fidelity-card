@@ -17,6 +17,7 @@ import {
   Gift,
   LayoutDashboard,
   Menu,
+  MessageCircle,
   Minus,
   Mail,
   Plus,
@@ -34,6 +35,8 @@ import {
 import QRCode from "qrcode";
 import InstallButton from "./InstallButton";
 import { ClientPortal, MerchantQr } from "./Access";
+import Communications from "./CommunicationPanel";
+import ContactFields, { readContactFields } from "./ContactFields";
 import {
   addCustomer,
   changeStamp,
@@ -42,21 +45,30 @@ import {
   redeemReward,
   STORAGE_KEY,
   updateSettings,
+  updateCustomerProfile,
+  upgradeState,
   type State,
   type Customer,
   type Settings,
 } from "./model.mjs";
 
-type Page = "overview" | "customers" | "rewards" | "access" | "activity";
+type Page =
+  | "overview"
+  | "customers"
+  | "rewards"
+  | "access"
+  | "communications"
+  | "activity";
 type Modal =
   | { type: "add" | "reset" | "help" }
-  | { type: "remove" | "redeem" | "customer"; id: string }
+  | { type: "remove" | "redeem" | "customer" | "profile"; id: string }
   | null;
 const navigation = [
   { id: "overview", label: "Panoramica", icon: LayoutDashboard },
   { id: "customers", label: "Clienti", icon: Users },
   { id: "rewards", label: "Premio e raccolta", icon: Gift },
   { id: "access", label: "QR clienti", icon: QrCode },
+  { id: "communications", label: "Comunicazioni", icon: MessageCircle },
   { id: "activity", label: "Attività", icon: Activity },
 ] as const;
 const initials = (name: string) =>
@@ -444,7 +456,7 @@ export default function App() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed: unknown = JSON.parse(saved);
-        if (isValidState(parsed)) return parsed;
+        if (isValidState(parsed)) return upgradeState(parsed);
       }
     } catch {
       /* Start with demo data when storage is not available. */
@@ -502,7 +514,7 @@ export default function App() {
         try {
           const data: unknown = JSON.parse(e.newValue);
           if (isValidState(data)) {
-            setState(data);
+            setState(upgradeState(data));
             setDraft(data.settings);
           }
         } catch {
@@ -572,12 +584,20 @@ export default function App() {
   function addSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const next = addCustomerSafe(String(f.get("name")), String(f.get("email")));
+    const next = addCustomerSafe(
+      String(f.get("name")),
+      String(f.get("email")),
+      readContactFields(f),
+    );
     if (next) setSelectedId(next.customers[0].id);
   }
-  function addCustomerSafe(name: string, email: string) {
+  function addCustomerSafe(
+    name: string,
+    email: string,
+    fields: ReturnType<typeof readContactFields>,
+  ) {
     try {
-      const next = addCustomer(state, name, email);
+      const next = addCustomer(state, name, email, fields);
       setState(next);
       setModal(null);
       setToast("Cliente aggiunto. La sua carta è pronta.");
@@ -777,7 +797,9 @@ export default function App() {
               </button>
             )}
           </div>
-          <div className="workspace-grid">
+          <div
+            className={`workspace-grid ${page === "communications" ? "workspace-full" : ""}`}
+          >
             <div className="workspace-main">
               {page === "overview" && (
                 <>
@@ -1025,6 +1047,16 @@ export default function App() {
               {page === "access" && (
                 <MerchantQr url={accessUrl()} onOpen={openAccess} />
               )}
+              {page === "communications" && (
+                <Communications
+                  state={state}
+                  onCommit={(next, message) => {
+                    setState(next);
+                    setToast(message);
+                  }}
+                  onCustomer={(id) => openModal({ type: "profile", id })}
+                />
+              )}
               {page === "activity" && (
                 <section className="panel history-panel">
                   <div className="section-heading">
@@ -1066,37 +1098,39 @@ export default function App() {
                 </section>
               )}
             </div>
-            <aside
-              className="preview-column"
-              aria-label="Anteprima carta cliente"
-            >
-              <div className="preview-heading">
-                <span>
-                  <span className="live-dot" />{" "}
-                  {page === "rewards"
-                    ? "Anteprima nuovo premio"
-                    : "La vista del cliente"}
-                </span>
-                <button
-                  className="icon-btn"
-                  onClick={openClient}
-                  aria-label="Apri la carta cliente a schermo intero"
-                >
-                  <ExternalLink size={15} />
-                </button>
-              </div>
-              <div className="phone-frame">
-                <div className="phone-status">
-                  <span>9:41</span>
-                  <div className="phone-speaker" />
-                  <span className="phone-battery" />
+            {page !== "communications" && (
+              <aside
+                className="preview-column"
+                aria-label="Anteprima carta cliente"
+              >
+                <div className="preview-heading">
+                  <span>
+                    <span className="live-dot" />{" "}
+                    {page === "rewards"
+                      ? "Anteprima nuovo premio"
+                      : "La vista del cliente"}
+                  </span>
+                  <button
+                    className="icon-btn"
+                    onClick={openClient}
+                    aria-label="Apri la carta cliente a schermo intero"
+                  >
+                    <ExternalLink size={15} />
+                  </button>
                 </div>
-                <CustomerExperience
-                  customer={previewCustomer}
-                  settings={previewSettings}
-                />
-              </div>
-            </aside>
+                <div className="phone-frame">
+                  <div className="phone-status">
+                    <span>9:41</span>
+                    <div className="phone-speaker" />
+                    <span className="phone-battery" />
+                  </div>
+                  <CustomerExperience
+                    customer={previewCustomer}
+                    settings={previewSettings}
+                  />
+                </div>
+              </aside>
+            )}
           </div>
           <footer className="page-footer">
             <span>
@@ -1129,6 +1163,7 @@ export default function App() {
               reset: "Ripristina demo",
               help: "Guida al pannello",
               customer: "La carta del cliente",
+              profile: "Dati cliente",
             }[modal.type]
           }
           onClose={() => setModal(null)}
@@ -1165,6 +1200,7 @@ export default function App() {
                   email.
                 </span>
               </label>
+              <ContactFields />
               {error && (
                 <p className="form-error" role="alert">
                   {error}
@@ -1345,6 +1381,40 @@ export default function App() {
               </div>
             </>
           )}
+          {modal.type === "profile" && modalCustomer && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const fields = readContactFields(new FormData(e.currentTarget));
+                apply(
+                  () => updateCustomerProfile(state, modalCustomer.id, fields),
+                  "Dati del cliente aggiornati.",
+                  true,
+                );
+              }}
+            >
+              <p className="profile-customer-name">{modalCustomer.name}</p>
+              <ContactFields key={modalCustomer.id} customer={modalCustomer} />
+              {error && (
+                <p className="form-error" role="alert">
+                  {error}
+                </p>
+              )}
+              <div className="dialog-actions">
+                <button
+                  className="outline-btn"
+                  type="button"
+                  onClick={() => setModal(null)}
+                >
+                  Annulla
+                </button>
+                <button className="primary-btn" type="submit">
+                  <Check size={17} />
+                  Salva dati cliente
+                </button>
+              </div>
+            </form>
+          )}
           {modal.type === "customer" && modalCustomer && (
             <>
               <div className="customer-detail">
@@ -1364,6 +1434,14 @@ export default function App() {
                 del pannello.
               </p>
               <div className="dialog-actions">
+                <button
+                  className="outline-btn"
+                  onClick={() =>
+                    openModal({ type: "profile", id: modalCustomer.id })
+                  }
+                >
+                  Modifica dati
+                </button>
                 <button
                   className="outline-btn"
                   onClick={() => {
