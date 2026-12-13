@@ -10,7 +10,8 @@ import {
 /** @typedef {{id:string,name:string,email:string,stamps:number,target:number,reward:string,joined:string,phone:string,birthday:string,whatsappOptIn:boolean,whatsappOptInAt:string,lastVisit:string,collectionId:string,usualPurchases:string,preferences:string,notes:string}} Customer */
 /** @typedef {{id:string,customer:string,type:string,label:string,at:string,reason:string}} Movement */
 /** @typedef {{name:string,initials:string,accent:string,style:string,reward:string,target:number}} Settings */
-/** @typedef {{version:1,demoContactsVersion?:number,settings:Settings,customers:Customer[],movements:Movement[],communications:import('./communications.mjs').Communications}} State */
+/** @typedef {{id:string,customerId:string,occurredAt:string,items:{name:string,sku:string,productId:string,quantity:number,unitPriceCents:number|null}[],totalCents:number|null,stampsAwarded:number,collectionId:string,note:string,source:{system:string,externalId:string}}} Purchase */
+/** @typedef {{version:1,purchases:Purchase[],demoContactsVersion?:number,settings:Settings,customers:Customer[],movements:Movement[],communications:import('./communications.mjs').Communications}} State */
 
 export const STORAGE_KEY = "fidelity-demo-v1";
 export const accents = ["#d3ed9c", "#aac9ff", "#e7b6f3", "#ffc49e"];
@@ -83,6 +84,7 @@ export function createDemo() {
     demoContactsVersion: 1,
     settings,
     customers,
+    purchases: [],
     communications: createCommunications(),
     movements: [
       {
@@ -214,6 +216,7 @@ export function upgradeState(state) {
   return {
     ...state,
     demoContactsVersion: 1,
+    purchases: state.purchases ?? [],
     communications: state.communications || createCommunications(),
     customers: state.customers.map((c) => ({
       ...c,
@@ -330,6 +333,7 @@ export function isValidState(value) {
         ),
     ) &&
     new Set(s.customers.map((c) => c.id)).size === s.customers.length &&
+    (s.purchases === undefined || validPurchases(s.purchases, s.customers)) &&
     Array.isArray(s.movements) &&
     s.movements.every(
       (m) =>
@@ -343,4 +347,169 @@ export function isValidState(value) {
     ) &&
     (s.communications === undefined || isValidCommunications(s.communications))
   );
+}
+
+// Purchases have stable customer/product references and an external source key.
+// A future connector can call the same atomic operation without duplicating a sale.
+export function registerPurchase(state, customerId, draft) {
+  const customer = state.customers.find((c) => c.id === customerId);
+  if (!customer) throw new Error("Cliente non trovato.");
+  const source = draft.source ?? { system: "manual", externalId: "" };
+  if (
+    typeof source.system !== "string" ||
+    !source.system.trim() ||
+    source.system.length > 100 ||
+    typeof source.externalId !== "string" ||
+    source.externalId.length > 200 ||
+    (source.system !== "manual" && !source.externalId.trim())
+  )
+    throw new Error("Riferimento acquisto non valido.");
+  if (
+    source.externalId &&
+    (state.purchases ?? []).some(
+      (p) =>
+        p.source.system === source.system &&
+        p.source.externalId === source.externalId,
+    )
+  )
+    throw new Error("Questo acquisto è già stato registrato.");
+  const day = draft.day ?? shopDate().slice(0, 10);
+  if (
+    !validDay(day) ||
+    day < shopDate(customer.joined).slice(0, 10) ||
+    day > shopDate().slice(0, 10)
+  )
+    throw new Error("Scegli una data compresa tra iscrizione e oggi.");
+  const stamps = draft.stamps;
+  if (!Number.isInteger(stamps) || stamps < 0 || stamps > 12)
+    throw new Error("Numero di timbri non valido.");
+  if (customer.stamps + stamps > customer.target)
+    throw new Error(
+      "I timbri superano la raccolta: riscatta il premio oppure riduci i timbri.",
+    );
+  if (
+    !Array.isArray(draft.items) ||
+    !draft.items.length ||
+    draft.items.length > 50
+  )
+    throw new Error("Inserisci da 1 a 50 prodotti o servizi.");
+  const items = draft.items.map((item) => {
+    if (
+      typeof item.name !== "string" ||
+      !item.name.trim() ||
+      item.name.trim().length > 160 ||
+      !Number.isInteger(item.quantity) ||
+      item.quantity < 1 ||
+      item.quantity > 999 ||
+      (item.unitPriceCents !== null &&
+        (!Number.isSafeInteger(item.unitPriceCents) ||
+          item.unitPriceCents < 0 ||
+          item.unitPriceCents > 100000000)) ||
+      typeof (item.sku ?? "") !== "string" ||
+      (item.sku ?? "").length > 100 ||
+      typeof (item.productId ?? "") !== "string" ||
+      (item.productId ?? "").length > 200
+    )
+      throw new Error("Controlla prodotto, quantità e prezzo delle righe.");
+    return {
+      name: item.name.trim(),
+      sku: (item.sku ?? "").trim(),
+      productId: (item.productId ?? "").trim(),
+      quantity: item.quantity,
+      unitPriceCents: item.unitPriceCents,
+    };
+  });
+  if (
+    typeof (draft.note ?? "") !== "string" ||
+    (draft.note ?? "").length > 1000
+  )
+    throw new Error("La nota può contenere al massimo 1000 caratteri.");
+  const next = structuredClone(state);
+  const target = next.customers.find((c) => c.id === customerId);
+  const occurredAt = `${day}T12:00:00.000Z`;
+  const purchase = {
+    id: uid(),
+    customerId,
+    occurredAt,
+    items,
+    totalCents: items.every((i) => i.unitPriceCents !== null)
+      ? items.reduce((sum, i) => sum + i.quantity * i.unitPriceCents, 0)
+      : null,
+    stampsAwarded: stamps,
+    collectionId: customer.collectionId,
+    note: (draft.note ?? "").trim(),
+    source: { ...source },
+  };
+  next.purchases = [purchase, ...(next.purchases ?? [])];
+  target.stamps += stamps;
+  if (!target.lastVisit || occurredAt > target.lastVisit)
+    target.lastVisit = occurredAt;
+  return record(
+    next,
+    target.name,
+    "purchase",
+    `Acquisto registrato · ${stamps} timbri`,
+    items.map((i) => `${i.quantity} × ${i.name}`).join(", "),
+  );
+}
+
+function validPurchases(purchases, customers) {
+  if (!Array.isArray(purchases)) return false;
+  const ids = new Set();
+  const externalKeys = new Set();
+  return purchases.every((p) => {
+    if (
+      !p ||
+      typeof p.id !== "string" ||
+      !p.id ||
+      ids.has(p.id) ||
+      !customers.some((c) => c.id === p.customerId) ||
+      typeof p.occurredAt !== "string" ||
+      !Number.isFinite(Date.parse(p.occurredAt)) ||
+      typeof p.collectionId !== "string" ||
+      typeof p.note !== "string" ||
+      p.note.length > 1000 ||
+      !Number.isInteger(p.stampsAwarded) ||
+      p.stampsAwarded < 0 ||
+      p.stampsAwarded > 12 ||
+      !p.source ||
+      typeof p.source.system !== "string" ||
+      !p.source.system.trim() ||
+      p.source.system.length > 100 ||
+      typeof p.source.externalId !== "string" ||
+      p.source.externalId.length > 200 ||
+      (p.source.system !== "manual" && !p.source.externalId.trim()) ||
+      !Array.isArray(p.items) ||
+      !p.items.length ||
+      p.items.length > 50 ||
+      !p.items.every(
+        (i) =>
+          i &&
+          typeof i.name === "string" &&
+          i.name.trim() &&
+          i.name.length <= 160 &&
+          typeof i.sku === "string" &&
+          i.sku.length <= 100 &&
+          typeof i.productId === "string" &&
+          i.productId.length <= 200 &&
+          Number.isInteger(i.quantity) &&
+          i.quantity >= 1 &&
+          i.quantity <= 999 &&
+          (i.unitPriceCents === null ||
+            (Number.isSafeInteger(i.unitPriceCents) &&
+              i.unitPriceCents >= 0 &&
+              i.unitPriceCents <= 100000000)),
+      )
+    )
+      return false;
+    const total = p.items.every((i) => i.unitPriceCents !== null)
+      ? p.items.reduce((sum, i) => sum + i.quantity * i.unitPriceCents, 0)
+      : null;
+    if (p.totalCents !== total) return false;
+    const key = JSON.stringify([p.source.system, p.source.externalId]);
+    if (p.source.externalId && externalKeys.has(key)) return false;
+    ids.add(p.id);
+    externalKeys.add(key);
+    return true;
+  });
 }

@@ -1,0 +1,342 @@
+.customer-workspace {
+  min-width: 0;
+}
+.customer-workspace-toolbar,
+.customer-workspace-toolbar > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.customer-workspace-toolbar {
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.customer-management-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.customer-record {
+  padding: 24px;
+}
+.customer-record-heading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.customer-record-heading h2 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+.customer-record-heading span:not(.avatar),
+.customer-contact-summary dt {
+  font-size: 12px;
+  color: #64734f;
+}
+.customer-contact-summary {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0;
+}
+.customer-contact-summary dd {
+  margin: 4px 0 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.customer-loyalty-summary {
+  background: #f3f6ec;
+  border-radius: 12px;
+  padding: 18px;
+}
+.customer-loyalty-summary > span {
+  font-size: 12px;
+}
+.customer-loyalty-summary > strong {
+  display: block;
+  font-size: 30px;
+  margin: 10px 0;
+}
+.customer-loyalty-summary small {
+  font-size: 13px;
+  font-weight: 400;
+}
+.customer-loyalty-summary progress {
+  width: 100%;
+  accent-color: #3d563d;
+  height: 7px;
+}
+.customer-loyalty-summary p {
+  font-size: 13px;
+  margin: 10px 0;
+}
+.customer-record-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 24px 0;
+}
+.customer-record-metrics strong {
+  display: block;
+  font-size: 21px;
+}
+.customer-record-metrics span {
+  display: block;
+  font-size: 11px;
+  color: #64734f;
+  margin-top: 6px;
+}
+.customer-frequent {
+  border-top: 1px solid #e8edde;
+  padding-top: 20px;
+}
+.customer-frequent h3 {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.customer-frequent p {
+  font-size: 12px;
+  color: #64734f;
+}
+.customer-frequent ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.customer-frequent li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.customer-frequent li strong {
+  white-space: nowrap;
+}
+.customer-record .customer-profile-summary {
+  border-top: 1px solid #e8edde;
+  padding-top: 20px;
+  margin-bottom: 0;
+}
+.customer-operations {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.purchase-editor form {
+  padding: 24px;
+}
+.purchase-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.purchase-lines {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.purchase-line {
+  border: 1px solid #e1e7d8;
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px;
+  gap: 14px;
+  min-width: 0;
+}
+.purchase-line legend {
+  font-size: 11px;
+  color: #64734f;
+  padding: 0 7px;
+}
+.purchase-line .purchase-product {
+  grid-column: span 2;
+}
+.purchase-line .icon-btn {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: end;
+}
+.purchase-line .field-label:last-of-type {
+  grid-column: 2 / 4;
+}
+.purchase-line input,
+.purchase-meta input,
+.purchase-meta select,
+.purchase-note textarea {
+  width: 100%;
+  min-width: 0;
+}
+.purchase-note {
+  margin: 22px 0;
+}
+.purchase-note textarea {
+  resize: vertical;
+}
+.purchase-save {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.purchase-save > span {
+  font-weight: 600;
+  font-size: 14px;
+}
+.purchase-history-item {
+  border-top: 1px solid #e8edde;
+}
+.purchase-history-item summary {
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  padding: 20px 24px;
+  cursor: pointer;
+  list-style: none;
+}
+.purchase-history-item summary > span {
+  min-width: 0;
+}
+.purchase-history-item summary > span:last-child {
+  text-align: right;
+  flex-shrink: 0;
+}
+.purchase-history-item strong {
+  font-size: 13px;
+}
+.purchase-history-item small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #64734f;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+.purchase-history-body {
+  padding: 0 24px 24px;
+  overflow-x: auto;
+}
+.purchase-history-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+.purchase-history-body td,
+.purchase-history-body th {
+  padding: 12px 8px;
+  border-bottom: 1px solid #e8edde;
+  overflow-wrap: anywhere;
+}
+.purchase-history-body th {
+  font-weight: 500;
+  color: #64734f;
+}
+.purchase-history-body p {
+  font-size: 13px;
+  margin: 16px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.purchase-empty {
+  padding: 32px 24px;
+  font-size: 13px;
+  color: #64734f;
+  line-height: 1.8;
+}
+@media (max-width: 1150px) {
+  .customer-management-grid {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .customer-record {
+    padding: 20px;
+  }
+}
+@media (max-width: 850px) {
+  .customer-management-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .customer-operations {
+    grid-row: 1;
+  }
+  .customer-record {
+    grid-row: 2;
+  }
+}
+@media (max-width: 500px) {
+  .purchase-editor form {
+    padding: 18px;
+  }
+  .purchase-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .purchase-line {
+    padding: 12px;
+    gap: 10px;
+  }
+  .purchase-history-item summary {
+    padding: 18px;
+    flex-wrap: wrap;
+  }
+  .purchase-history-item summary > span:last-child {
+    text-align: left;
+  }
+  .purchase-save .primary-btn {
+    width: 100%;
+  }
+  .purchase-line input,
+  .purchase-meta input,
+  .purchase-meta select,
+  .purchase-note textarea {
+    font-size: 16px;
+  }
+}
+
+.purchase-line .field-label:nth-of-type(2) {
+  grid-column: 1 / -1;
+}
+.customer-open-btn {
+  flex-shrink: 0;
+}
+
+.customer-workspace .panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #e8edde;
+}
+.customer-workspace .panel-heading h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.customer-workspace .panel-heading .badge {
+  flex-shrink: 0;
+  font-size: 11px;
+}
+.purchase-meta select {
+  border: 1px solid #dfe5d6;
+  border-radius: 8px;
+  padding: 12px 13px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  background: white;
+  color: #35452c;
+  min-height: 48px;
+}
+@media (max-width: 500px) {
+  .customer-workspace .panel-heading {
+    padding: 18px;
+    flex-wrap: wrap;
+  }
+  .purchase-meta select {
+    font-size: 16px;
+  }
+}

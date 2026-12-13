@@ -12,7 +12,6 @@ import {
   ChevronDown,
   ChevronRight,
   CircleHelp,
-  Ellipsis,
   ExternalLink,
   Gift,
   LayoutDashboard,
@@ -36,6 +35,7 @@ import QRCode from "qrcode";
 import InstallButton from "./InstallButton";
 import { ClientPortal, MerchantQr } from "./Access";
 import Communications from "./CommunicationPanel";
+import CustomerWorkspace from "./CustomerWorkspace";
 import ContactFields, { readContactFields } from "./ContactFields";
 import {
   addCustomer,
@@ -43,6 +43,7 @@ import {
   createDemo,
   isValidState,
   redeemReward,
+  registerPurchase,
   STORAGE_KEY,
   updateSettings,
   updateCustomerProfile,
@@ -53,6 +54,7 @@ import {
 } from "./model.mjs";
 
 type Page =
+  | "customer"
   | "overview"
   | "customers"
   | "rewards"
@@ -426,11 +428,11 @@ function CustomersTable({
                     </button>
                   )}
                   <button
-                    className="icon-btn"
+                    className="small-btn customer-open-btn"
                     onClick={() => onDetails(c.id)}
                     aria-label={`Dettagli di ${c.name}`}
                   >
-                    <Ellipsis size={18} />
+                    Scheda
                   </button>
                 </div>
               </td>
@@ -536,6 +538,11 @@ export default function App() {
     return () => window.removeEventListener("popstate", handler);
   }, []);
 
+  useEffect(() => {
+    if (page === "customer")
+      document.getElementById("main")?.focus({ preventScroll: true });
+  }, [page]);
+
   function navigate(next: Page) {
     setPage(next);
     setSearch("");
@@ -545,6 +552,12 @@ export default function App() {
     setMobileMenu(false);
   }
   function openModal(next: Modal) {
+    if (next?.type === "customer") {
+      setSelectedId(next.id);
+      navigate("customer");
+      window.scrollTo(0, 0);
+      return;
+    }
     setError("");
     setModal(next);
   }
@@ -714,7 +727,12 @@ export default function App() {
           {navigation.map((item) => (
             <button
               key={item.id}
-              className={page === item.id ? "active" : ""}
+              className={
+                page === item.id ||
+                (page === "customer" && item.id === "customers")
+                  ? "active"
+                  : ""
+              }
               aria-current={page === item.id ? "page" : undefined}
               onClick={() => navigate(item.id)}
             >
@@ -754,7 +772,11 @@ export default function App() {
             </button>
             <span>Il tuo spazio</span>
             <ChevronRight size={14} />
-            <strong>{navigation.find((n) => n.id === page)?.label}</strong>
+            <strong>
+              {page === "customer"
+                ? "Scheda cliente"
+                : navigation.find((n) => n.id === page)?.label}
+            </strong>
           </div>
           <div className="topbar-actions">
             <span className="demo-pill">DEMO INTERATTIVA</span>
@@ -778,7 +800,7 @@ export default function App() {
             </button>
           </div>
         </header>
-        <main id="main" className="main-content">
+        <main id="main" className="main-content" tabIndex={-1}>
           {storageWarning && (
             <div className="inline-alert" role="alert">
               {storageWarning}
@@ -786,7 +808,11 @@ export default function App() {
           )}
           <div className="page-heading">
             <div>
-              <h1>{navigation.find((item) => item.id === page)?.label}</h1>
+              <h1>
+                {page === "customer"
+                  ? selected.name
+                  : navigation.find((item) => item.id === page)?.label}
+              </h1>
             </div>
             {(page === "overview" || page === "customers") && (
               <button
@@ -798,9 +824,28 @@ export default function App() {
             )}
           </div>
           <div
-            className={`workspace-grid ${page === "communications" ? "workspace-full" : ""}`}
+            className={`workspace-grid ${page === "communications" || page === "customer" ? "workspace-full" : ""}`}
           >
             <div className="workspace-main">
+              {page === "customer" && (
+                <CustomerWorkspace
+                  key={selected.id}
+                  customer={selected}
+                  purchases={state.purchases}
+                  onBack={() => navigate("customers")}
+                  onEdit={() => openModal({ type: "profile", id: selected.id })}
+                  onCard={openClient}
+                  onRedeem={() =>
+                    openModal({ type: "redeem", id: selected.id })
+                  }
+                  onRegister={(draft) => {
+                    const next = registerPurchase(state, selected.id, draft);
+                    setState(next);
+                    setToast("Acquisto e timbri registrati.");
+                  }}
+                />
+              )}
+
               {page === "overview" && (
                 <>
                   <section
@@ -1098,7 +1143,7 @@ export default function App() {
                 </section>
               )}
             </div>
-            {page !== "communications" && (
+            {page !== "communications" && page !== "customer" && (
               <aside
                 className="preview-column"
                 aria-label="Anteprima carta cliente"
@@ -1414,66 +1459,6 @@ export default function App() {
                 </button>
               </div>
             </form>
-          )}
-          {modal.type === "customer" && modalCustomer && (
-            <>
-              <div className="customer-detail">
-                <span className="avatar">{initials(modalCustomer.name)}</span>
-                <h3>{modalCustomer.name}</h3>
-                <p>{modalCustomer.email || "Nessuna email associata"}</p>
-                <span className="badge">
-                  {modalCustomer.stamps} timbri su {modalCustomer.target}
-                </span>
-              </div>
-              <div className="detail-reward">
-                <Gift size={18} />
-                <span>{modalCustomer.reward}</span>
-              </div>
-              <dl className="customer-profile-summary">
-                {[
-                  ["Acquisti abituali", modalCustomer.usualPurchases],
-                  ["Preferenze", modalCustomer.preferences],
-                  ["Note interne", modalCustomer.notes],
-                ].map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value || "Non ancora compilato"}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="dialog-actions">
-                <button
-                  className="outline-btn"
-                  type="button"
-                  onClick={() =>
-                    openModal({ type: "profile", id: modalCustomer.id })
-                  }
-                >
-                  Modifica dati
-                </button>
-                <button
-                  className="outline-btn"
-                  onClick={() => {
-                    setSelectedId(modalCustomer.id);
-                    setModal(null);
-                  }}
-                >
-                  Mostra anteprima
-                </button>
-                <button
-                  className="primary-btn"
-                  onClick={() => {
-                    setSelectedId(modalCustomer.id);
-                    history.pushState(null, "", cardUrl(modalCustomer.id));
-                    setModal(null);
-                    setClientView(true);
-                    window.scrollTo(0, 0);
-                  }}
-                >
-                  <Smartphone size={17} /> Apri carta
-                </button>
-              </div>
-            </>
           )}
         </Dialog>
       )}
