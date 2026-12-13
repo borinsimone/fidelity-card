@@ -7,6 +7,7 @@ import {
   isValidState,
   redeemReward,
 } from "../src/model.mjs";
+const emptyDemo = () => ({ ...createDemo(), purchases: [] });
 const draft = (extra = {}) => ({
   stamps: 1,
   items: [
@@ -15,7 +16,7 @@ const draft = (extra = {}) => ({
   ...extra,
 });
 test("purchase and stamps are atomic, immutable and totals use cents", () => {
-  const state = createDemo();
+  const state = emptyDemo();
   const next = registerPurchase(state, "sofia", draft());
   assert.equal(state.customers[0].stamps, 7);
   assert.equal(state.purchases.length, 0);
@@ -48,7 +49,7 @@ test("purchase and stamps are atomic, immutable and totals use cents", () => {
   );
 });
 test("full cards allow purchases without stamps and history survives redemption", () => {
-  const state = createDemo();
+  const state = emptyDemo();
   const next = registerPurchase(
     state,
     "elena",
@@ -67,7 +68,7 @@ test("full cards allow purchases without stamps and history survives redemption"
   );
 });
 test("external sale references reject duplicate imports and invalid dates", () => {
-  const state = createDemo();
+  const state = emptyDemo();
   const external = draft({
     source: { system: "test-pos", externalId: "sale-100" },
   });
@@ -100,4 +101,48 @@ test("legacy migration keeps cards and notes; corrupted purchase data is rejecte
   assert.deepEqual(upgradeState(saved).purchases, next.purchases);
   saved.purchases[0].totalCents = 1;
   assert.equal(isValidState(saved), false);
+});
+
+test("demo sales fill existing sample clients once without changing balances, custom data or recorded sales", () => {
+  const state = createDemo();
+  assert.equal(state.purchases.length, 18);
+  assert.equal(isValidState(state), true);
+  state.customers.forEach((c) => {
+    const sales = state.purchases.filter((p) => p.customerId === c.id);
+    assert.equal(sales.length, 3);
+    assert.equal(
+      sales.reduce((sum, p) => sum + p.stampsAwarded, 0),
+      c.stamps,
+    );
+    assert.ok(
+      sales.every(
+        (p) =>
+          p.occurredAt >= c.joined && Date.parse(p.occurredAt) <= Date.now(),
+      ),
+    );
+  });
+  const saved = emptyDemo();
+  delete saved.demoPurchasesVersion;
+  saved.customers[0].notes = "Nota del negozio";
+  saved.customers[0].stamps = 8;
+  saved.customers.push({
+    ...saved.customers[0],
+    id: "custom",
+    email: "custom@example.com",
+  });
+  const recorded = registerPurchase(saved, "luca", draft()).purchases[0];
+  saved.purchases = [recorded];
+  const migrated = upgradeState(saved);
+  assert.deepEqual(migrated.customers, saved.customers);
+  assert.deepEqual(migrated.purchases[0], recorded);
+  assert.equal(
+    migrated.purchases.filter((p) => p.customerId === "luca").length,
+    1,
+  );
+  assert.equal(
+    migrated.purchases.filter((p) => p.customerId === "custom").length,
+    0,
+  );
+  assert.deepEqual(upgradeState(migrated), migrated);
+  assert.equal(isValidState(migrated), true);
 });

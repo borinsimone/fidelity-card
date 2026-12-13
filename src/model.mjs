@@ -1,3 +1,4 @@
+import { demoPurchases } from "./demoPurchases.mjs";
 import {
   createCommunications,
   isValidCommunications,
@@ -11,7 +12,7 @@ import {
 /** @typedef {{id:string,customer:string,type:string,label:string,at:string,reason:string}} Movement */
 /** @typedef {{name:string,initials:string,accent:string,style:string,reward:string,target:number}} Settings */
 /** @typedef {{id:string,customerId:string,occurredAt:string,items:{name:string,sku:string,productId:string,quantity:number,unitPriceCents:number|null}[],totalCents:number|null,stampsAwarded:number,collectionId:string,note:string,source:{system:string,externalId:string}}} Purchase */
-/** @typedef {{version:1,purchases:Purchase[],demoContactsVersion?:number,settings:Settings,customers:Customer[],movements:Movement[],communications:import('./communications.mjs').Communications}} State */
+/** @typedef {{version:1,purchases:Purchase[],demoContactsVersion?:number,demoPurchasesVersion?:number,settings:Settings,customers:Customer[],movements:Movement[],communications:import('./communications.mjs').Communications}} State */
 
 export const STORAGE_KEY = "fidelity-demo-v1";
 export const accents = ["#d3ed9c", "#aac9ff", "#e7b6f3", "#ffc49e"];
@@ -63,7 +64,7 @@ export function createDemo() {
         ? new Date(
             new Date().setFullYear(new Date().getFullYear() - 1),
           ).toISOString()
-        : new Date(Date.now() - (8 - i) * 86400000).toISOString(),
+        : new Date(Date.now() - (90 + i * 7) * 86400000).toISOString(),
     phone: demoPhoneNumbers[String(id)],
     birthday:
       i === 0
@@ -82,9 +83,10 @@ export function createDemo() {
   return {
     version: 1,
     demoContactsVersion: 1,
+    demoPurchasesVersion: 1,
     settings,
     customers,
-    purchases: [],
+    purchases: demoPurchases(customers),
     communications: createCommunications(),
     movements: [
       {
@@ -213,10 +215,11 @@ export function updateCustomerProfile(state, customerId, fields) {
 
 /** Preserve saved cards while upgrading older demo data. @param {State} state @returns {State} */
 export function upgradeState(state) {
-  return {
+  const upgraded = {
     ...state,
     demoContactsVersion: 1,
     purchases: state.purchases ?? [],
+    demoPurchasesVersion: 1,
     communications: state.communications || createCommunications(),
     customers: state.customers.map((c) => ({
       ...c,
@@ -233,6 +236,13 @@ export function upgradeState(state) {
       collectionId: c.collectionId || `legacy-${c.id}-${c.joined}`,
     })),
   };
+  if (state.demoPurchasesVersion !== 1) {
+    const eligible = upgraded.customers.filter(
+      (c) => !upgraded.purchases.some((p) => p.customerId === c.id),
+    );
+    upgraded.purchases = [...upgraded.purchases, ...demoPurchases(eligible)];
+  }
+  return upgraded;
 }
 
 /** @param {State} state @param {Settings} settings @returns {State} */
