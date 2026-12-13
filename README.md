@@ -45,7 +45,7 @@ La sezione **Comunicazioni** include quattro schede operative:
 
 Destinatari: tutti, premio disponibile, 1–2 timbri mancanti, inattivi da 30 giorni, compleanno nel mese o selezione manuale. Vengono sempre esclusi i clienti senza numero internazionale valido o senza comunicazioni abilitate. I destinatari delle programmazioni vengono ricontrollati al momento della simulazione.
 
-Da **Clienti → Dettagli → Modifica dati** si modificano numero, nascita, iscrizione e preferenza WhatsApp. Gli stessi campi sono disponibili creando una carta. I salvataggi precedenti vengono aggiornati conservando le carte, senza inventare numeri, date di nascita o consenso. Per mostrare contatti demo già compilati, usa **Ripristina demo**; questa azione elimina le modifiche locali precedenti.
+Da **Clienti → Dettagli → Modifica dati** si modificano numero, nascita, iscrizione e preferenza WhatsApp. Gli stessi campi sono disponibili creando una carta. I salvataggi precedenti conservano carte, timbri e preferenze: i numeri fittizi mancanti dei sei clienti iniziali vengono completati automaticamente una sola volta, senza abilitare le comunicazioni. Nessun numero viene generato per clienti aggiunti manualmente e i numeri già presenti vengono conservati.
 
 Le automazioni usano il calendario **Europe/Rome**. Compleanno e anniversario si ripetono annualmente; il 29 febbraio viene ricondotto al 28 febbraio negli anni non bisestili. Le notifiche di premio sono uniche per raccolta; quelle di inattività si riattivano dopo una nuova visita. Ripetere una simulazione non duplica gli stessi eventi. I compleanni e gli anniversari dei contatti dimostrativi sono esempi, non dati reali.
 

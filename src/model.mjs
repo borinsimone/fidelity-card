@@ -10,12 +10,27 @@ import {
 /** @typedef {{id:string,name:string,email:string,stamps:number,target:number,reward:string,joined:string,phone:string,birthday:string,whatsappOptIn:boolean,whatsappOptInAt:string,lastVisit:string,collectionId:string}} Customer */
 /** @typedef {{id:string,customer:string,type:string,label:string,at:string,reason:string}} Movement */
 /** @typedef {{name:string,initials:string,accent:string,style:string,reward:string,target:number}} Settings */
-/** @typedef {{version:1,settings:Settings,customers:Customer[],movements:Movement[],communications:import('./communications.mjs').Communications}} State */
+/** @typedef {{version:1,demoContactsVersion?:number,settings:Settings,customers:Customer[],movements:Movement[],communications:import('./communications.mjs').Communications}} State */
 
 export const STORAGE_KEY = "fidelity-demo-v1";
 export const accents = ["#d3ed9c", "#aac9ff", "#e7b6f3", "#ffc49e"];
 const uid = () => globalThis.crypto.randomUUID();
 const now = () => new Date().toISOString();
+/** @type {Record<string,string>} */
+const demoPhoneNumbers = {
+  sofia: "+390000000001",
+  luca: "+390000000002",
+  elena: "+390000000003",
+  marco: "+390000000004",
+  anna: "+390000000005",
+  davide: "+390000000006",
+};
+function originalDemoPhone(customer) {
+  return Object.hasOwn(demoPhoneNumbers, customer.id) &&
+    customer.email === `${customer.id}@example.com`
+    ? demoPhoneNumbers[customer.id]
+    : "";
+}
 
 /** @returns {State} */
 export function createDemo() {
@@ -48,7 +63,7 @@ export function createDemo() {
             new Date().setFullYear(new Date().getFullYear() - 1),
           ).toISOString()
         : new Date(Date.now() - (8 - i) * 86400000).toISOString(),
-    phone: i === 5 ? "" : `+39000000000${i + 1}`,
+    phone: demoPhoneNumbers[String(id)],
     birthday:
       i === 0
         ? `1996-${shopDate().slice(5, 10)}`
@@ -62,6 +77,7 @@ export function createDemo() {
   }));
   return {
     version: 1,
+    demoContactsVersion: 1,
     settings,
     customers,
     communications: createCommunications(),
@@ -194,10 +210,13 @@ export function updateCustomerProfile(state, customerId, fields) {
 export function upgradeState(state) {
   return {
     ...state,
+    demoContactsVersion: 1,
     communications: state.communications || createCommunications(),
     customers: state.customers.map((c) => ({
       ...c,
-      phone: c.phone || "",
+      phone:
+        c.phone ||
+        (state.demoContactsVersion === 1 ? "" : originalDemoPhone(c)),
       birthday: c.birthday || "",
       whatsappOptIn: c.whatsappOptIn === true,
       whatsappOptInAt: c.whatsappOptInAt || "",

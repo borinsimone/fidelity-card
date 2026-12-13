@@ -18,6 +18,7 @@ import {
   profileFields,
   renderMessage,
   shopDate,
+  validPhone,
 } from "../src/communications.mjs";
 
 const message = {
@@ -267,6 +268,7 @@ test("profile validation rejects future or invalid birthdays and opt-in without 
 
 test("legacy saves are upgraded without erasing cards or assuming messaging consent", () => {
   const legacy = createDemo();
+  delete legacy.demoContactsVersion;
   delete legacy.communications;
   for (const c of legacy.customers)
     for (const field of [
@@ -281,9 +283,41 @@ test("legacy saves are upgraded without erasing cards or assuming messaging cons
   assert.equal(isValidState(legacy), true);
   const upgraded = upgradeState(legacy);
   assert.equal(upgraded.customers[0].stamps, 7);
+  assert.ok(upgraded.customers.every((c) => validPhone(c.phone)));
   assert.equal(upgraded.communications.templates.length, 7);
   assert.equal(recipientSummary(upgraded.customers, "all").eligible.length, 0);
   assert.equal(isValidState(upgraded), true);
   upgraded.communications.history = [{ id: "bad" }];
   assert.equal(isValidState(upgraded), false);
+});
+
+test("phone backfill preserves existing numbers and never invents numbers for custom clients", () => {
+  const saved = createDemo();
+  delete saved.demoContactsVersion;
+  saved.customers[0].phone = "+390000001234";
+  saved.customers[1].phone = "";
+  const custom = {
+    ...saved.customers[2],
+    id: "custom-client",
+    email: "custom@example.com",
+    phone: "",
+    whatsappOptIn: false,
+  };
+  saved.customers.push(custom);
+  const updated = upgradeState(saved);
+  assert.equal(updated.customers[0].phone, "+390000001234");
+  assert.equal(updated.customers[1].phone, "+390000000002");
+  assert.equal(
+    updated.customers.find((c) => c.id === "custom-client").phone,
+    "",
+  );
+  assert.equal(
+    updated.customers[0].whatsappOptIn,
+    saved.customers[0].whatsappOptIn,
+  );
+  const cleared = updateCustomerProfile(updated, "luca", {
+    phone: "",
+    whatsappOptIn: false,
+  });
+  assert.equal(upgradeState(cleared).customers[1].phone, "");
 });

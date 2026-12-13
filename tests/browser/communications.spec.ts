@@ -223,6 +223,7 @@ test("older local saves retain cards and do not receive inferred messaging conse
   page,
 }) => {
   const legacy: any = createDemo();
+  delete legacy.demoContactsVersion;
   delete legacy.communications;
   for (const c of legacy.customers)
     for (const key of [
@@ -249,8 +250,15 @@ test("older local saves retain cards and do not receive inferred messaging conse
   );
   await page.getByRole("button", { name: "Dettagli", exact: true }).click();
   await expect(page.locator(".comms-recipient-list")).toContainText(
-    "Numero mancante",
+    "Comunicazioni non abilitate",
   );
+  const saved = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key)!),
+    STORAGE_KEY,
+  );
+  expect(
+    saved.customers.every((c: { phone: string }) => c.phone.startsWith("+39")),
+  ).toBe(true);
 });
 
 for (const width of [320, 390, 1024, 1440])
