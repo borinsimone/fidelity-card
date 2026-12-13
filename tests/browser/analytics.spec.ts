@@ -45,6 +45,9 @@ test("charts isolate customer purchases, explain missing amounts and update afte
     "0 acquisti",
   );
   await page
+    .getByRole("button", { name: "Nuovo acquisto", exact: true })
+    .click();
+  await page
     .getByLabel("Prodotto o servizio 1", { exact: true })
     .fill("Nuovo articolo");
   await page.getByLabel("Prezzo unitario 1", { exact: true }).fill("5");

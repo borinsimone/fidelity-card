@@ -113,3 +113,7 @@ La demo include 18 acquisti di esempio (tre per ciascuno dei sei clienti fittizi
 ## Grafici nella scheda cliente
 
 La sezione Analisi acquisti mostra andamento mensile della spesa o del numero di acquisti e classifica dei cinque prodotti più acquistati per quantità. Il filtro copre gli ultimi 3, 6 o 12 mesi di calendario, incluso il mese corrente; i dati sono sempre limitati al cliente selezionato. Le barre mensili sono selezionabili con mouse, tocco e tastiera e riportano i valori del mese. Gli acquisti senza totale restano nel conteggio ma sono esclusi dalla spesa, con indicazione esplicita. I grafici si aggiornano dopo ogni registrazione. I tre riepiloghi testuali di abitudini, preferenze e note sono stati rimossi dalla pagina; i dati già salvati restano disponibili in Modifica dati.
+
+## Consultazione e registrazione acquisti
+
+La scheda presenta prima un riepilogo compatto con contatti, avanzamento della raccolta e totali, seguito da grafici e storico. **Nuovo acquisto** apre un pannello laterale (a schermo intero sui telefoni più piccoli) con focus sul prodotto. Il salvataggio aggiorna i dati e chiude il pannello; Chiudi ed Esc mantengono la bozza finché si resta sulla scheda e restituiscono il focus al pulsante iniziale. I nomi degli articoli già acquistati sono suggeriti nel campo prodotto, senza assegnare automaticamente prezzi precedenti. Lo storico mostra una riga per acquisto ed espone i dettagli all'espansione.

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   ArrowLeft,
   Plus,
@@ -6,6 +6,8 @@ import {
   Gift,
   Smartphone,
   Pencil,
+  X,
+  ChevronDown,
 } from "lucide-react";
 import type { Customer, Purchase } from "./model.mjs";
 import { shopDate } from "./communications.mjs";
@@ -60,7 +62,19 @@ export default function CustomerWorkspace({
   onRedeem: () => void;
   onRegister: (draft: PurchaseDraft) => void;
 }) {
-  const [rows, setRows] = useState<Row[]>([newRow()]);
+  const [editing, setEditing] = useState(false);
+  const drawer = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (editing) {
+      drawer.current?.showModal();
+      drawer.current
+        ?.querySelector<HTMLInputElement>(
+          'input[aria-label="Prodotto o servizio 1"]',
+        )
+        ?.focus();
+    } else drawer.current?.close();
+  }, [editing]);
+  const [rows, setRows] = useState<Row[]>(() => [newRow()]);
   const [day, setDay] = useState(shopDate().slice(0, 10));
   const [stamps, setStamps] = useState(
     customer.stamps < customer.target ? "1" : "0",
@@ -71,6 +85,11 @@ export default function CustomerWorkspace({
     .filter((p) => p.customerId === customer.id)
     .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt));
   const known = history.filter((p) => p.totalCents !== null);
+  function openPurchase() {
+    if (rows.every((row) => !row.name && !row.price && !row.sku) && !note)
+      setStamps(customer.stamps < customer.target ? "1" : "0");
+    setEditing(true);
+  }
   function update(id: string, field: keyof Row, value: string) {
     setRows((items) =>
       items.map((r) => (r.id === id ? { ...r, [field]: value } : r)),
@@ -89,9 +108,11 @@ export default function CustomerWorkspace({
           <button className="outline-btn" onClick={onCard}>
             <Smartphone size={16} /> Apri carta
           </button>
+          <button className="primary-btn" onClick={openPurchase}>
+            <Plus size={16} /> Nuovo acquisto
+          </button>
         </div>
       </div>
-      <CustomerAnalytics purchases={history} />
       <div className="customer-management-grid">
         <aside className="customer-record panel">
           <div className="customer-record-heading">
@@ -103,7 +124,7 @@ export default function CustomerWorkspace({
                 .join("")}
             </span>
             <div>
-              <h2>{customer.name}</h2>
+              <h2>Dati cliente</h2>
               <span>Iscritto il {date(customer.joined)}</span>
             </div>
           </div>
@@ -149,10 +170,29 @@ export default function CustomerWorkspace({
           </div>
         </aside>
         <div className="customer-operations">
-          <section className="panel purchase-editor">
-            <div className="panel-heading">
-              <h2>Registra acquisto</h2>
-              <span className="badge">Inserimento manuale</span>
+          <CustomerAnalytics purchases={history} />
+          <dialog
+            ref={drawer}
+            className="purchase-drawer purchase-editor"
+            aria-labelledby="purchase-drawer-title"
+            onCancel={(event) => {
+              event.preventDefault();
+              setEditing(false);
+            }}
+          >
+            <div className="purchase-drawer-heading">
+              <div>
+                <h2 id="purchase-drawer-title">Registra acquisto</h2>
+                <p>{customer.name}</p>
+              </div>
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label="Chiudi nuovo acquisto"
+                onClick={() => setEditing(false)}
+              >
+                <X size={20} />
+              </button>
             </div>
             <form
               onSubmit={(event) => {
@@ -175,6 +215,7 @@ export default function CustomerWorkspace({
                   setRows([newRow()]);
                   setNote("");
                   setError("");
+                  setEditing(false);
                   setStamps(
                     customer.stamps + Number(stamps) < customer.target
                       ? "1"
@@ -218,6 +259,17 @@ export default function CustomerWorkspace({
                   </select>
                 </label>
               </div>
+              <datalist id="customer-product-suggestions">
+                {[
+                  ...new Set(
+                    history.flatMap((purchase) =>
+                      purchase.items.map((item) => item.name),
+                    ),
+                  ),
+                ].map((name) => (
+                  <option value={name} key={name} />
+                ))}
+              </datalist>
               <div className="purchase-lines">
                 {rows.map((row, index) => (
                   <fieldset className="purchase-line" key={row.id}>
@@ -227,6 +279,7 @@ export default function CustomerWorkspace({
                       <input
                         aria-label={`Prodotto o servizio ${index + 1}`}
                         value={row.name}
+                        list="customer-product-suggestions"
                         required
                         maxLength={160}
                         placeholder="Nome prodotto o servizio"
@@ -321,77 +374,94 @@ export default function CustomerWorkspace({
                 <span>
                   {rows.every((r) => r.price !== "")
                     ? `Totale: ${money(rows.reduce((sum, r) => sum + Math.round(Number(r.price) * 100) * Number(r.quantity), 0))}`
-                    : "Importo non completo"}
+                    : rows.some((r) => r.price !== "")
+                      ? "Totale da completare"
+                      : "Importo facoltativo"}
                 </span>
                 <button className="primary-btn" type="submit">
                   Salva acquisto e timbri
                 </button>
               </div>
             </form>
-          </section>
+          </dialog>
           <section className="panel purchase-history">
             <div className="panel-heading">
               <h2>Storico acquisti</h2>
               <span className="badge">{history.length}</span>
             </div>
             {history.length ? (
-              history.map((p) => (
-                <details className="purchase-history-item" key={p.id}>
-                  <summary>
-                    <span>
-                      <strong>{date(p.occurredAt)}</strong>
-                      <small>
-                        {p.items
-                          .map((i) => `${i.quantity} × ${i.name}`)
-                          .join(" · ")}
-                      </small>
-                    </span>
-                    <span>
-                      <strong>
-                        {p.totalCents === null
-                          ? "Importo non indicato"
-                          : money(p.totalCents)}
-                      </strong>
-                      <small>+{p.stampsAwarded} timbri</small>
-                    </span>
-                  </summary>
-                  <div className="purchase-history-body">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>Prodotto / servizio</th>
-                          <th>Quantità</th>
-                          <th>Prezzo unitario</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {p.items.map((i, index) => (
-                          <tr key={index}>
-                            <td>
-                              {i.name}
-                              {i.sku && <small>Cod. {i.sku}</small>}
-                            </td>
-                            <td>{i.quantity}</td>
-                            <td>
-                              {i.unitPriceCents === null
-                                ? "—"
-                                : money(i.unitPriceCents)}
-                            </td>
+              history.map((p) => {
+                const quantity = p.items.reduce(
+                  (sum, item) => sum + item.quantity,
+                  0,
+                );
+                return (
+                  <details className="purchase-history-item" key={p.id}>
+                    <summary>
+                      <span className="purchase-history-date">
+                        {date(p.occurredAt)}
+                      </span>
+                      <span className="purchase-history-description">
+                        <strong>
+                          {p.items
+                            .map((item) => `${item.quantity} × ${item.name}`)
+                            .join(" · ")}
+                        </strong>
+                        <small>
+                          {quantity} {quantity === 1 ? "articolo" : "articoli"}{" "}
+                          · +{p.stampsAwarded}{" "}
+                          {p.stampsAwarded === 1 ? "timbro" : "timbri"}
+                        </small>
+                      </span>
+                      <span className="purchase-history-total">
+                        <strong>
+                          {p.totalCents === null
+                            ? "Importo non indicato"
+                            : money(p.totalCents)}
+                        </strong>
+                      </span>
+                      <ChevronDown
+                        size={16}
+                        className="purchase-history-chevron"
+                      />
+                    </summary>
+                    <div className="purchase-history-body">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Prodotto / servizio</th>
+                            <th>Quantità</th>
+                            <th>Prezzo unitario</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                    {p.note && <p>{p.note}</p>}
-                    <small>
-                      Origine:{" "}
-                      {p.source.system === "manual"
-                        ? "Inserimento manuale"
-                        : p.source.system}
-                      {p.source.externalId && ` · ${p.source.externalId}`}
-                    </small>
-                  </div>
-                </details>
-              ))
+                        </thead>
+                        <tbody>
+                          {p.items.map((item, index) => (
+                            <tr key={index}>
+                              <td>
+                                {item.name}
+                                {item.sku && <small>Cod. {item.sku}</small>}
+                              </td>
+                              <td>{item.quantity}</td>
+                              <td>
+                                {item.unitPriceCents === null
+                                  ? "—"
+                                  : money(item.unitPriceCents)}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                      {p.note && <p>{p.note}</p>}
+                      <small>
+                        Origine:{" "}
+                        {p.source.system === "manual"
+                          ? "Inserimento manuale"
+                          : p.source.system}
+                      </small>
+                    </div>
+                  </details>
+                );
+              })
             ) : (
               <div className="purchase-empty">
                 Gli acquisti registrati appariranno qui con prodotti e timbri
