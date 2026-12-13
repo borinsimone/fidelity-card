@@ -7,7 +7,7 @@ import {
   shopDate,
 } from "./communications.mjs";
 
-/** @typedef {{id:string,name:string,email:string,stamps:number,target:number,reward:string,joined:string,phone:string,birthday:string,whatsappOptIn:boolean,whatsappOptInAt:string,lastVisit:string,collectionId:string}} Customer */
+/** @typedef {{id:string,name:string,email:string,stamps:number,target:number,reward:string,joined:string,phone:string,birthday:string,whatsappOptIn:boolean,whatsappOptInAt:string,lastVisit:string,collectionId:string,usualPurchases:string,preferences:string,notes:string}} Customer */
 /** @typedef {{id:string,customer:string,type:string,label:string,at:string,reason:string}} Movement */
 /** @typedef {{name:string,initials:string,accent:string,style:string,reward:string,target:number}} Settings */
 /** @typedef {{version:1,demoContactsVersion?:number,settings:Settings,customers:Customer[],movements:Movement[],communications:import('./communications.mjs').Communications}} State */
@@ -74,6 +74,9 @@ export function createDemo() {
       Date.now() - (i === 3 ? 45 : i + 1) * 86400000,
     ).toISOString(),
     collectionId: `demo-cycle-${id}`,
+    usualPurchases: "",
+    preferences: "",
+    notes: "",
   }));
   return {
     version: 1,
@@ -218,6 +221,9 @@ export function upgradeState(state) {
         c.phone ||
         (state.demoContactsVersion === 1 ? "" : originalDemoPhone(c)),
       birthday: c.birthday || "",
+      usualPurchases: c.usualPurchases ?? "",
+      preferences: c.preferences ?? "",
+      notes: c.notes ?? "",
       whatsappOptIn: c.whatsappOptIn === true,
       whatsappOptInAt: c.whatsappOptInAt || "",
       lastVisit: c.lastVisit || "",
@@ -313,7 +319,15 @@ export function isValidState(value) {
         (c.lastVisit === undefined ||
           c.lastVisit === "" ||
           date(c.lastVisit)) &&
-        (c.collectionId === undefined || text(c.collectionId)),
+        (c.collectionId === undefined || text(c.collectionId)) &&
+        [
+          ["usualPurchases", 1000],
+          ["preferences", 1000],
+          ["notes", 2000],
+        ].every(
+          ([key, limit]) =>
+            c[key] === undefined || (text(c[key]) && c[key].length <= limit),
+        ),
     ) &&
     new Set(s.customers.map((c) => c.id)).size === s.customers.length &&
     Array.isArray(s.movements) &&

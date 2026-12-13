@@ -98,7 +98,21 @@ export function profileFields(
     joinedDay < "1900-01-01"
   )
     throw new Error("Data di iscrizione non valida.");
+  const details = {};
+  for (const [key, limit] of [
+    ["usualPurchases", 1000],
+    ["preferences", 1000],
+    ["notes", 2000],
+  ]) {
+    const value = fields[key] ?? existing[key] ?? "";
+    if (typeof value !== "string" || value.trim().length > limit)
+      throw new Error(
+        `Testo della scheda cliente non valido (massimo ${limit} caratteri).`,
+      );
+    details[key] = value.trim();
+  }
   return {
+    ...details,
     phone,
     birthday,
     whatsappOptIn,

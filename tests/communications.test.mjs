@@ -321,3 +321,28 @@ test("phone backfill preserves existing numbers and never invents numbers for cu
   });
   assert.equal(upgradeState(cleared).customers[1].phone, "");
 });
+
+test("customer profile migration preserves habits and rejects corrupt or oversized notes", () => {
+  const state = createDemo();
+  delete state.customers[0].usualPurchases;
+  delete state.customers[0].preferences;
+  delete state.customers[0].notes;
+  const upgraded = upgradeState(state);
+  assert.equal(upgraded.customers[0].notes, "");
+  assert.equal(upgraded.customers[0].stamps, state.customers[0].stamps);
+  const updated = updateCustomerProfile(upgraded, "sofia", {
+    usualPurchases: " Prodotto A ",
+    notes: "Contattare per disponibilità",
+  });
+  assert.equal(updated.customers[0].usualPurchases, "Prodotto A");
+  assert.equal(
+    upgradeState(updated).customers[0].notes,
+    "Contattare per disponibilità",
+  );
+  assert.throws(() =>
+    updateCustomerProfile(updated, "sofia", { notes: "a".repeat(2001) }),
+  );
+  const corrupt = structuredClone(updated);
+  corrupt.customers[0].preferences = {};
+  assert.equal(isValidState(corrupt), false);
+});

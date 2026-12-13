@@ -3,6 +3,9 @@ import { shopDate, today } from "./communications.mjs";
 
 export function readContactFields(form: FormData) {
   return {
+    usualPurchases: String(form.get("usualPurchases") || ""),
+    preferences: String(form.get("preferences") || ""),
+    notes: String(form.get("notes") || ""),
     phone: String(form.get("phone") || ""),
     birthday: String(form.get("birthday") || ""),
     joinedDay: String(form.get("joinedDay") || today()),
@@ -49,6 +52,42 @@ export default function ContactFields({ customer }: { customer?: Customer }) {
           />
         </label>
       </div>
+      <fieldset className="customer-preferences-fields">
+        <legend>Abitudini e preferenze</legend>
+        <label className="field-label">
+          Acquisti abituali
+          <textarea
+            aria-label="Acquisti abituali"
+            name="usualPurchases"
+            rows={3}
+            maxLength={1000}
+            placeholder="Prodotti o servizi acquistati più spesso"
+            defaultValue={customer?.usualPurchases || ""}
+          />
+        </label>
+        <label className="field-label">
+          Preferenze
+          <textarea
+            aria-label="Preferenze"
+            name="preferences"
+            rows={2}
+            maxLength={1000}
+            placeholder="Marchi, varianti, taglie o altre preferenze"
+            defaultValue={customer?.preferences || ""}
+          />
+        </label>
+        <label className="field-label">
+          Note interne
+          <textarea
+            aria-label="Note interne"
+            name="notes"
+            rows={3}
+            maxLength={2000}
+            placeholder="Informazioni utili per le prossime visite"
+            defaultValue={customer?.notes || ""}
+          />
+        </label>
+      </fieldset>
       <label className="contact-optin">
         <input
           name="whatsappOptIn"

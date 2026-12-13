@@ -826,3 +826,37 @@
     flex-wrap: wrap;
   }
 }
+
+.customer-preferences-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.customer-preferences-fields legend {
+  font-weight: 600;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+.contact-fields textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 76px;
+}
+.customer-profile-summary {
+  display: grid;
+  gap: 18px;
+  margin: 24px 0;
+}
+.customer-profile-summary dt {
+  font-size: 12px;
+  color: #64734f;
+  margin-bottom: 6px;
+}
+.customer-profile-summary dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

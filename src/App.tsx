@@ -614,7 +614,7 @@ export default function App() {
   }
   const filtered = state.customers.filter(
     (c) =>
-      `${c.name} ${c.email}`
+      `${c.name} ${c.email} ${c.phone} ${c.usualPurchases} ${c.preferences}`
         .toLocaleLowerCase("it")
         .includes(search.toLocaleLowerCase("it")) &&
       (filter === "all" ||
@@ -1162,7 +1162,7 @@ export default function App() {
               redeem: "Riscatta premio",
               reset: "Ripristina demo",
               help: "Guida al pannello",
-              customer: "La carta del cliente",
+              customer: "Scheda cliente",
               profile: "Dati cliente",
             }[modal.type]
           }
@@ -1429,13 +1429,22 @@ export default function App() {
                 <Gift size={18} />
                 <span>{modalCustomer.reward}</span>
               </div>
-              <p className="dialog-intro">
-                Puoi aprire la carta cliente oppure selezionarla nell’anteprima
-                del pannello.
-              </p>
+              <dl className="customer-profile-summary">
+                {[
+                  ["Acquisti abituali", modalCustomer.usualPurchases],
+                  ["Preferenze", modalCustomer.preferences],
+                  ["Note interne", modalCustomer.notes],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value || "Non ancora compilato"}</dd>
+                  </div>
+                ))}
+              </dl>
               <div className="dialog-actions">
                 <button
                   className="outline-btn"
+                  type="button"
                   onClick={() =>
                     openModal({ type: "profile", id: modalCustomer.id })
                   }

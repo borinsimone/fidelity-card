@@ -300,3 +300,63 @@ for (const width of [320, 390, 1024, 1440])
       ),
     ).toBe(true);
   });
+
+test("customer habits persist, can be cleared and stay off the customer card", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
+  await page
+    .getByRole("button", { name: "Modifica dati", exact: true })
+    .click();
+  await page
+    .getByLabel("Acquisti abituali", { exact: true })
+    .fill("Prodotto A, una volta al mese");
+  await page.getByLabel("Preferenze", { exact: true }).fill("Variante neutra");
+  await page
+    .getByLabel("Note interne", { exact: true })
+    .fill("Avvisare al prossimo riassortimento");
+  await page
+    .getByRole("button", { name: "Salva dati cliente", exact: true })
+    .click();
+  await page.reload();
+  await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
+  await expect(page.locator(".customer-profile-summary")).toContainText(
+    "Prodotto A, una volta al mese",
+  );
+  await expect(page.locator(".customer-profile-summary")).toContainText(
+    "Variante neutra",
+  );
+  await expect(page.locator(".customer-profile-summary")).toContainText(
+    "Avvisare al prossimo riassortimento",
+  );
+  await page.screenshot({ path: "test-results/customer-profile-desktop.png" });
+  await page.getByRole("button", { name: "Apri carta", exact: true }).click();
+  await expect(page.locator("body")).not.toContainText(
+    "Avvisare al prossimo riassortimento",
+  );
+  await page.goto("/");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
+  await page
+    .getByRole("button", { name: "Modifica dati", exact: true })
+    .click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(
+    page.getByLabel("Acquisti abituali", { exact: true }),
+  ).toBeVisible();
+  await page.screenshot({ path: "test-results/customer-profile-mobile.png" });
+  await page.getByLabel("Acquisti abituali", { exact: true }).fill("");
+  await page.getByLabel("Preferenze", { exact: true }).fill("");
+  await page.getByLabel("Note interne", { exact: true }).fill("");
+  await page
+    .getByRole("button", { name: "Salva dati cliente", exact: true })
+    .click();
+  await page.reload();
+  await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
+  await expect(page.locator(".customer-profile-summary dd")).toHaveText([
+    "Non ancora compilato",
+    "Non ancora compilato",
+    "Non ancora compilato",
+  ]);
+});
