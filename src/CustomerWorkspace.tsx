@@ -10,6 +10,7 @@ import {
 import type { Customer, Purchase } from "./model.mjs";
 import { shopDate } from "./communications.mjs";
 import "./customer-workspace.css";
+import CustomerAnalytics from "./CustomerAnalytics";
 
 type Row = {
   id: string;
@@ -70,17 +71,6 @@ export default function CustomerWorkspace({
     .filter((p) => p.customerId === customer.id)
     .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt));
   const known = history.filter((p) => p.totalCents !== null);
-  const frequent = new Map<string, { name: string; quantity: number }>();
-  history.forEach((p) =>
-    p.items.forEach((i) => {
-      const key = i.productId || i.sku || i.name.toLocaleLowerCase("it");
-      const prior = frequent.get(key);
-      frequent.set(key, {
-        name: i.name,
-        quantity: (prior?.quantity || 0) + i.quantity,
-      });
-    }),
-  );
   function update(id: string, field: keyof Row, value: string) {
     setRows((items) =>
       items.map((r) => (r.id === id ? { ...r, [field]: value } : r)),
@@ -101,6 +91,7 @@ export default function CustomerWorkspace({
           </button>
         </div>
       </div>
+      <CustomerAnalytics purchases={history} />
       <div className="customer-management-grid">
         <aside className="customer-record panel">
           <div className="customer-record-heading">
@@ -156,36 +147,6 @@ export default function CustomerWorkspace({
               <span>Spesa con importo noto</span>
             </div>
           </div>
-          <section className="customer-frequent">
-            <h3>Prodotti più acquistati</h3>
-            {frequent.size ? (
-              <ul>
-                {[...frequent.values()]
-                  .sort((a, b) => b.quantity - a.quantity)
-                  .slice(0, 5)
-                  .map((i, index) => (
-                    <li key={index}>
-                      <span>{i.name}</span>
-                      <strong>{i.quantity} pz</strong>
-                    </li>
-                  ))}
-              </ul>
-            ) : (
-              <p>Nessun acquisto registrato.</p>
-            )}
-          </section>
-          <dl className="customer-profile-summary">
-            {[
-              ["Acquisti abituali", customer.usualPurchases],
-              ["Preferenze", customer.preferences],
-              ["Note interne", customer.notes],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value || "Non ancora compilato"}</dd>
-              </div>
-            ))}
-          </dl>
         </aside>
         <div className="customer-operations">
           <section className="panel purchase-editor">

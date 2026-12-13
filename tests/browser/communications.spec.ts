@@ -321,15 +321,20 @@ test("customer habits persist, can be cleared and stay off the customer card", a
     .click();
   await page.reload();
   await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
-  await expect(page.locator(".customer-profile-summary")).toContainText(
-    "Prodotto A, una volta al mese",
-  );
-  await expect(page.locator(".customer-profile-summary")).toContainText(
+  await expect(page.locator(".customer-profile-summary")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Modifica dati", exact: true })
+    .click();
+  await expect(
+    page.getByLabel("Acquisti abituali", { exact: true }),
+  ).toHaveValue("Prodotto A, una volta al mese");
+  await expect(page.getByLabel("Preferenze", { exact: true })).toHaveValue(
     "Variante neutra",
   );
-  await expect(page.locator(".customer-profile-summary")).toContainText(
+  await expect(page.getByLabel("Note interne", { exact: true })).toHaveValue(
     "Avvisare al prossimo riassortimento",
   );
+  await page.getByRole("button", { name: "Annulla", exact: true }).click();
   await page.screenshot({ path: "test-results/customer-profile-desktop.png" });
   await page.getByRole("button", { name: "Apri carta", exact: true }).click();
   await expect(page.locator("body")).not.toContainText(
@@ -354,9 +359,14 @@ test("customer habits persist, can be cleared and stay off the customer card", a
     .click();
   await page.reload();
   await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
-  await expect(page.locator(".customer-profile-summary dd")).toHaveText([
-    "Non ancora compilato",
-    "Non ancora compilato",
-    "Non ancora compilato",
-  ]);
+  await page
+    .getByRole("button", { name: "Modifica dati", exact: true })
+    .click();
+  await expect(
+    page.getByLabel("Acquisti abituali", { exact: true }),
+  ).toHaveValue("");
+  await expect(page.getByLabel("Preferenze", { exact: true })).toHaveValue("");
+  await expect(page.getByLabel("Note interne", { exact: true })).toHaveValue(
+    "",
+  );
 });

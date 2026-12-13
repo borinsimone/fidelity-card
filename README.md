@@ -109,3 +109,7 @@ Il pulsante **Scheda** nella lista clienti apre una pagina completa con anagrafi
 Questa demo continua a usare localStorage: non espone API, webhook o connettori reali. L'integrazione effettiva richiederà backend, autenticazione, separazione dei negozi e vincolo di unicità/transazione sul database. Nessuna credenziale di un sistema esterno va inserita nel browser.
 
 La demo include 18 acquisti di esempio (tre per ciascuno dei sei clienti fittizi), con articoli generici, codici, quantità, prezzi e timbri storici. I prodotti ripetuti popolano il riepilogo delle abitudini. L'aggiornamento degli archivi precedenti usa `demoPurchasesVersion`: non sovrascrive i saldi o le anagrafiche, non modifica acquisti già registrati e non inventa acquisti per clienti aggiunti dall'utente. Il comando Ripristina demo ricrea anche gli acquisti dimostrativi.
+
+## Grafici nella scheda cliente
+
+La sezione Analisi acquisti mostra andamento mensile della spesa o del numero di acquisti e classifica dei cinque prodotti più acquistati per quantità. Il filtro copre gli ultimi 3, 6 o 12 mesi di calendario, incluso il mese corrente; i dati sono sempre limitati al cliente selezionato. Le barre mensili sono selezionabili con mouse, tocco e tastiera e riportano i valori del mese. Gli acquisti senza totale restano nel conteggio ma sono esclusi dalla spesa, con indicazione esplicita. I grafici si aggiornano dopo ogni registrazione. I tre riepiloghi testuali di abitudini, preferenze e note sono stati rimossi dalla pagina; i dati già salvati restano disponibili in Modifica dati.
