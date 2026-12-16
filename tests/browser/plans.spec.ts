@@ -4,28 +4,24 @@ const cases = [
   {
     id: "carta",
     label: "Carta",
-    price: 60,
     communications: false,
     records: false,
   },
   {
     id: "comunicazioni",
     label: "Comunicazioni",
-    price: 75,
     communications: true,
     records: false,
   },
   {
     id: "schede",
     label: "Carta + Schede clienti",
-    price: 75,
     communications: false,
     records: true,
   },
   {
     id: "completo",
     label: "Completo",
-    price: 90,
     communications: true,
     records: true,
   },
@@ -35,7 +31,7 @@ async function select(page: Page, label: string) {
   await page
     .getByRole("group", { name: "Pacchetti disponibili" })
     .getByRole("button", {
-      name: `${plan.label} ${plan.price} €/mese`,
+      name: plan.label,
       exact: true,
     })
     .click();
@@ -61,7 +57,7 @@ for (const plan of cases)
       page
         .getByRole("group", { name: "Pacchetti disponibili" })
         .getByRole("button", { pressed: true }),
-    ).toContainText(`${plan.price} €`);
+    ).toHaveText(plan.label);
     await page
       .getByRole("button", {
         name: `${plan.records ? "Dettagli" : "Dati"} di Sofia Bianchi`,
@@ -220,6 +216,9 @@ for (const width of [320, 390, 1440])
         ),
       ).toBe(true);
     }
+    await expect(
+      page.getByRole("region", { name: "Selezione pacchetto demo" }),
+    ).not.toContainText(/€|attivazione|canone/i);
     await page.screenshot({
       path: `test-results/packages-${width}.png`,
       fullPage: true,
@@ -241,6 +240,9 @@ for (const width of [320, 390, 1440])
         .getByRole("dialog")
         .evaluate((el) => el.scrollWidth <= el.clientWidth),
     ).toBe(true);
+    await expect(page.getByRole("dialog")).not.toContainText(
+      /€|attivazione|canone/i,
+    );
     await page.screenshot({
       path: `test-results/packages-comparison-${width}.png`,
     });

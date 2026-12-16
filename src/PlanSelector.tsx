@@ -31,17 +31,12 @@ export default function PlanSelector({
             onClick={() => onSelect(option.id)}
           >
             <span>{option.name}</span>
-            <strong>
-              {option.monthly} €<small>/mese</small>
-            </strong>
+            {option.id === plan.id && <Check size={16} aria-hidden="true" />}
           </button>
         ))}
       </div>
       <div className="plan-selector-summary" aria-live="polite">
         <span>{plan.description}</span>
-        <span>
-          Attivazione {plan.setup} € · canone {plan.monthly} €/mese
-        </span>
       </div>
     </section>
   );
@@ -84,11 +79,7 @@ export function PlanComparison() {
             <tr>
               <th>Funzionalità</th>
               {plans.map((p) => (
-                <th key={p.id}>
-                  {p.name}
-                  <strong>{p.monthly} €/mese</strong>
-                  <small>{p.setup} € di attivazione</small>
-                </th>
+                <th key={p.id}>{p.name}</th>
               ))}
             </tr>
           </thead>
@@ -119,9 +110,9 @@ export function PlanComparison() {
         </table>
       </div>
       <p>
-        Una sede e tre operatori. WhatsApp è simulato nella demo; consumi degli
-        invii reali e servizi aggiuntivi sono separati dal canone. Lo stile
-        grafico su misura e le integrazioni esterne si concordano a parte.
+        Una sede e tre operatori. Gli invii WhatsApp sono simulati nella demo.
+        Lo stile grafico su misura e le integrazioni esterne si concordano
+        separatamente.
       </p>
       <p>
         Questi controlli permettono di confrontare le versioni dimostrative. I

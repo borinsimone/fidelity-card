@@ -53,15 +53,6 @@
   font-size: 12px;
   font-weight: 500;
 }
-.plan-options strong {
-  font-size: 16px;
-  white-space: nowrap;
-}
-.plan-options small {
-  font-size: 10px;
-  font-weight: 400;
-  margin-left: 3px;
-}
 .plan-selector-summary {
   display: flex;
   justify-content: space-between;
@@ -96,19 +87,6 @@
 }
 .plan-comparison thead th:first-child {
   text-align: left;
-}
-.plan-comparison thead strong,
-.plan-comparison thead small {
-  display: block;
-  margin-top: 6px;
-}
-.plan-comparison thead strong {
-  font-size: 15px;
-}
-.plan-comparison thead small {
-  font-size: 10px;
-  color: #64715e;
-  font-weight: 400;
 }
 .plan-comparison tbody th {
   text-align: left;
@@ -149,7 +127,7 @@
     flex-basis: 100%;
   }
   .plan-options button {
-    min-height: 82px;
+    min-height: 64px;
   }
 }
 

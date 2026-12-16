@@ -2,8 +2,6 @@ export const plans = [
   {
     id: "carta",
     name: "Carta",
-    monthly: 60,
-    setup: 390,
     communications: false,
     customerRecords: false,
     description: "Carta digitale, clienti, timbri e premi.",
@@ -11,8 +9,6 @@ export const plans = [
   {
     id: "comunicazioni",
     name: "Comunicazioni",
-    monthly: 75,
-    setup: 490,
     communications: true,
     customerRecords: false,
     description:
@@ -21,8 +17,6 @@ export const plans = [
   {
     id: "schede",
     name: "Carta + Schede clienti",
-    monthly: 75,
-    setup: 490,
     communications: false,
     customerRecords: true,
     description: "Carta digitale, acquisti, storico cliente e grafici.",
@@ -30,8 +24,6 @@ export const plans = [
   {
     id: "completo",
     name: "Completo",
-    monthly: 90,
-    setup: 590,
     communications: true,
     customerRecords: true,
     description: "Carta digitale, comunicazioni e gestione degli acquisti.",
