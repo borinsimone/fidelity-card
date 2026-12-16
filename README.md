@@ -122,7 +122,7 @@ La scheda presenta prima un riepilogo compatto con contatti, avanzamento della r
 
 ## Pacchetti della demo commerciale
 
-Il selettore, visibile solo nel pannello negoziante, cambia le funzionalità dimostrate senza modificare o cancellare i dati salvati. Il piano è indicato nel parametro URL `piano` e viene mantenuto entrando nella carta o nel portale cliente e tornando al pannello. Un parametro assente o non riconosciuto apre Carta.
+Il selettore compatto Modalità demo, in fondo alla barra laterale sopra Confronta pacchetti e il titolare, cambia le funzionalità dimostrate senza modificare o cancellare i dati salvati. Il piano è indicato nel parametro URL `piano` e viene mantenuto entrando nella carta o nel portale cliente e tornando al pannello. Un parametro assente o non riconosciuto apre Carta.
 
 | Pacchetto              | Link                                                                     | Attivazione | Canone    |
 | ---------------------- | ------------------------------------------------------------------------ | ----------- | --------- |
@@ -133,6 +133,6 @@ Il selettore, visibile solo nel pannello negoziante, cambia le funzionalità dim
 
 Tutti includono anagrafica essenziale, carta, QR, timbri, premi e registro delle operazioni della raccolta. Comunicazioni abilita messaggi, template e automazioni; Schede abilita acquisti, storico e analisi. Completo abilita entrambi. Nel piano Carta il pulsante Dati apre solo i contatti essenziali; i campi delle comunicazioni e delle schede avanzate compaiono solo nei pacchetti che li includono. Gli acquisti sono esclusi anche dal registro e dalla ricerca dei pacchetti senza schede. Salvare un modulo ridotto conserva i dati degli altri moduli; rimuovere un numero di telefono revoca l'abilitazione WhatsApp che richiede quel numero.
 
-Il comando Confronta pacchetti, in fondo alla barra laterale sopra il nome del titolare, apre due tab: Funzionalità e Prezzi. La prima mostra la matrice delle funzioni; la seconda riporta canoni e attivazione. I prezzi commerciali compaiono solo nella tab Prezzi: il selettore e il layout operativo rimangono senza importi commerciali. Gli importi degli acquisti dimostrativi restano visibili perché fanno parte della gestione del cliente. Passando a un pacchetto che non include la schermata aperta si torna alla panoramica. La configurazione è centralizzata in `src/plans.ts` e il selettore in `src/PlanSelector.tsx`.
+Il comando Confronta pacchetti, in fondo alla barra laterale sopra il nome del titolare, apre due tab: Funzionalità e Prezzi. La prima mostra la matrice delle funzioni; la seconda riporta canoni e attivazione. I prezzi commerciali compaiono solo nella tab Prezzi: il selettore e il layout operativo rimangono senza importi commerciali. I controlli commerciali sono raccolti in fondo alla barra laterale, senza banner nell’area principale. Gli importi degli acquisti dimostrativi restano visibili perché fanno parte della gestione del cliente. Passando a un pacchetto che non include la schermata aperta si torna alla panoramica. La configurazione è centralizzata in `src/plans.ts` e il selettore in `src/PlanSelector.tsx`.
 
 Il selettore è uno strumento commerciale della demo, non un sistema di autorizzazione o fatturazione. La versione di produzione dovrà verificare lato server il pacchetto attivo per ogni attività.

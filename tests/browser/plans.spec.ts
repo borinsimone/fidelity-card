@@ -28,13 +28,17 @@ const cases = [
 ];
 async function select(page: Page, label: string) {
   const plan = cases.find((option) => option.label === label)!;
+  const menu = page.getByRole("button", { name: "Apri menu", exact: true });
+  if (
+    (await menu.isVisible()) &&
+    !(await page
+      .locator(".sidebar")
+      .evaluate((el) => el.classList.contains("open")))
+  )
+    await menu.click();
   await page
-    .getByRole("group", { name: "Pacchetti disponibili" })
-    .getByRole("button", {
-      name: `Mostra pacchetto ${plan.label}`,
-      exact: true,
-    })
-    .click();
+    .getByRole("combobox", { name: "Pacchetto demo", exact: true })
+    .selectOption(plan.id);
 }
 async function saved(page: Page) {
   return page.evaluate(
@@ -54,10 +58,8 @@ for (const plan of cases)
       nav.getByRole("button", { name: "Comunicazioni", exact: true }),
     ).toHaveCount(plan.communications ? 1 : 0);
     await expect(
-      page
-        .getByRole("group", { name: "Pacchetti disponibili" })
-        .getByRole("button", { pressed: true }),
-    ).toHaveText(plan.label);
+      page.getByRole("combobox", { name: "Pacchetto demo", exact: true }),
+    ).toHaveValue(plan.id);
     await page
       .getByRole("button", {
         name: `${plan.records ? "Dettagli" : "Dati"} di Sofia Bianchi`,
@@ -151,16 +153,12 @@ test("switching packages preserves sales, stamps, campaigns and hidden profile f
   await expect(page.locator(".customer-loyalty-summary")).toContainText("8");
   await page.reload();
   await expect(
-    page
-      .getByRole("group", { name: "Pacchetti disponibili" })
-      .getByRole("button", { pressed: true }),
-  ).toContainText("Carta + Schede clienti");
+    page.getByRole("combobox", { name: "Pacchetto demo", exact: true }),
+  ).toHaveValue("schede");
   await page.goBack();
   await expect(
-    page
-      .getByRole("group", { name: "Pacchetti disponibili" })
-      .getByRole("button", { pressed: true }),
-  ).toContainText("Comunicazioni");
+    page.getByRole("combobox", { name: "Pacchetto demo", exact: true }),
+  ).toHaveValue("comunicazioni");
 });
 
 test("base is the default, invalid packages fall back safely, customer portal preserves the selected package", async ({
@@ -168,10 +166,8 @@ test("base is the default, invalid packages fall back safely, customer portal pr
 }) => {
   await page.goto("/?piano=sconosciuto");
   await expect(
-    page
-      .getByRole("group", { name: "Pacchetti disponibili" })
-      .getByRole("button", { pressed: true }),
-  ).toContainText("Carta");
+    page.getByRole("combobox", { name: "Pacchetto demo", exact: true }),
+  ).toHaveValue("carta");
   await select(page, "Carta + Schede clienti");
   await page
     .getByRole("button", { name: "Accesso cliente", exact: true })
@@ -184,10 +180,8 @@ test("base is the default, invalid packages fall back safely, customer portal pr
     .getByRole("button", { name: "Torna al pannello demo", exact: true })
     .click();
   await expect(
-    page
-      .getByRole("group", { name: "Pacchetti disponibili" })
-      .getByRole("button", { pressed: true }),
-  ).toContainText("Carta + Schede clienti");
+    page.getByRole("combobox", { name: "Pacchetto demo", exact: true }),
+  ).toHaveValue("schede");
   await page
     .getByRole("button", { name: "Apri la carta cliente a schermo intero" })
     .click();
@@ -201,13 +195,11 @@ for (const width of [320, 390, 1440])
   test(`package selector and comparison fit at ${width}px`, async ({
     page,
   }) => {
-    await page.setViewportSize({ width, height: 1100 });
+    await page.setViewportSize({ width, height: width < 650 ? 844 : 947 });
     await page.goto("/");
     await expect(
-      page
-        .getByRole("group", { name: "Pacchetti disponibili" })
-        .getByRole("button", { pressed: true }),
-    ).toContainText("Carta");
+      page.getByRole("combobox", { name: "Pacchetto demo", exact: true }),
+    ).toHaveValue("carta");
     for (const plan of cases) {
       await select(page, plan.label);
       expect(
@@ -231,10 +223,27 @@ for (const width of [320, 390, 1440])
       await page
         .getByRole("button", { name: "Apri menu", exact: true })
         .click();
+    await expect.poll(async () =>
+      Math.round((await page.locator(".sidebar").boundingBox())!.x),
+    ).toBe(0);
     const compare = page
       .locator(".sidebar-bottom")
       .getByRole("button", { name: "Confronta pacchetti", exact: true });
+    await expect(
+      page
+        .locator("main")
+        .getByRole("region", { name: "Selezione pacchetto demo" }),
+    ).toHaveCount(0);
+    const selectorBox = await page
+      .locator(".sidebar-bottom .plan-selector")
+      .boundingBox();
     const compareBox = await compare.boundingBox();
+    expect(selectorBox!.y + selectorBox!.height).toBeLessThanOrEqual(
+      compareBox!.y,
+    );
+    await page.screenshot({
+      path: `test-results/sidebar-demo-controls-${width}.png`,
+    });
     const accountBox = await page.locator(".account").boundingBox();
     expect(compareBox!.y + compareBox!.height).toBeLessThanOrEqual(
       accountBox!.y,

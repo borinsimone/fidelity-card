@@ -794,6 +794,7 @@ export default function App() {
           >
             <CircleHelp size={18} /> Come funziona
           </button>
+          <PlanSelector plan={plan} onSelect={selectPlan} />
           <button
             className="sidebar-plans"
             onClick={() => {
@@ -858,7 +859,6 @@ export default function App() {
               {storageWarning}
             </div>
           )}
-          <PlanSelector plan={plan} onSelect={selectPlan} />
           <div className="page-heading">
             <div>
               <h1>

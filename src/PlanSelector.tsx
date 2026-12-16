@@ -11,33 +11,27 @@ export default function PlanSelector({
 }) {
   return (
     <section className="plan-selector" aria-label="Selezione pacchetto demo">
-      <div className="plan-selector-heading">
-        <span>Pacchetto demo</span>
-      </div>
-      <div
-        className="plan-options"
-        role="group"
-        aria-label="Pacchetti disponibili"
+      <label htmlFor="demo-package">Modalità demo</label>
+      <select
+        id="demo-package"
+        aria-label="Pacchetto demo"
+        aria-describedby="demo-package-description"
+        value={plan.id}
+        onChange={(event) => onSelect(event.target.value as PlanId)}
       >
         {plans.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            aria-label={`Mostra pacchetto ${option.name}`}
-            aria-pressed={option.id === plan.id}
-            onClick={() => onSelect(option.id)}
-          >
-            <span>{option.name}</span>
-            {option.id === plan.id && <Check size={16} aria-hidden="true" />}
-          </button>
+          <option key={option.id} value={option.id}>
+            {option.name}
+          </option>
         ))}
-      </div>
-      <div className="plan-selector-summary" aria-live="polite">
-        <span>{plan.description}</span>
-      </div>
+      </select>
+      <span id="demo-package-description" className="sr-only">
+        {plan.description}
+      </span>
     </section>
   );
 }
+
 export function PlanComparison() {
   const [tab, setTab] = useState<"features" | "pricing">("features");
   const tabs = [
