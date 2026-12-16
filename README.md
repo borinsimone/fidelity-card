@@ -22,6 +22,8 @@ Apri http://127.0.0.1:5187. La demo usa una porta dedicata e si ferma con un err
 
 ## Cosa provare durante una presentazione
 
+Per il percorso completo qui sotto seleziona **Completo** nel selettore dei pacchetti, oppure apri `?piano=completo`. La demo senza parametro parte da Carta.
+
 1. Nella panoramica, seleziona Sofia per vedere la sua carta nell'anteprima.
 2. Aggiungi un timbro e osserva aggiornarsi carta e riepilogo.
 3. Usa il pulsante meno per correggere un timbro: è richiesta una motivazione, visibile nello storico.
@@ -117,3 +119,20 @@ La sezione Analisi acquisti mostra andamento mensile della spesa o del numero di
 ## Consultazione e registrazione acquisti
 
 La scheda presenta prima un riepilogo compatto con contatti, avanzamento della raccolta e totali, seguito da grafici e storico. **Nuovo acquisto** apre un pannello laterale (a schermo intero sui telefoni più piccoli) con focus sul prodotto. Il salvataggio aggiorna i dati e chiude il pannello; Chiudi ed Esc mantengono la bozza finché si resta sulla scheda e restituiscono il focus al pulsante iniziale. I nomi degli articoli già acquistati sono suggeriti nel campo prodotto, senza assegnare automaticamente prezzi precedenti. Lo storico mostra una riga per acquisto ed espone i dettagli all'espansione.
+
+## Pacchetti della demo commerciale
+
+Il selettore, visibile solo nel pannello negoziante, cambia le funzionalità dimostrate senza modificare o cancellare i dati salvati. Il piano è indicato nel parametro URL `piano` e viene mantenuto entrando nella carta o nel portale cliente e tornando al pannello. Un parametro assente o non riconosciuto apre Carta.
+
+| Pacchetto              | Link                                                                     | Attivazione | Canone    |
+| ---------------------- | ------------------------------------------------------------------------ | ----------- | --------- |
+| Carta                  | [Apri](https://borinsimone.github.io/fidelity-card/?piano=carta)         | 390 €       | 60 €/mese |
+| Comunicazioni          | [Apri](https://borinsimone.github.io/fidelity-card/?piano=comunicazioni) | 490 €       | 75 €/mese |
+| Carta + Schede clienti | [Apri](https://borinsimone.github.io/fidelity-card/?piano=schede)        | 490 €       | 75 €/mese |
+| Completo               | [Apri](https://borinsimone.github.io/fidelity-card/?piano=completo)      | 590 €       | 90 €/mese |
+
+Tutti includono anagrafica essenziale, carta, QR, timbri, premi e registro delle operazioni della raccolta. Comunicazioni abilita messaggi, template e automazioni; Schede abilita acquisti, storico e analisi. Completo abilita entrambi. Nel piano Carta il pulsante Dati apre solo i contatti essenziali; i campi delle comunicazioni e delle schede avanzate compaiono solo nei pacchetti che li includono. Gli acquisti sono esclusi anche dal registro e dalla ricerca dei pacchetti senza schede. Salvare un modulo ridotto conserva i dati degli altri moduli; rimuovere un numero di telefono revoca l'abilitazione WhatsApp che richiede quel numero.
+
+Confronta pacchetti apre la matrice delle funzioni e dei prezzi; i consumi WhatsApp e i servizi aggiuntivi restano separati. Passando a un pacchetto che non include la schermata aperta si torna alla panoramica. La configurazione è centralizzata in `src/plans.ts` e il selettore in `src/PlanSelector.tsx`.
+
+Il selettore è uno strumento commerciale della demo, non un sistema di autorizzazione o fatturazione. La versione di produzione dovrà verificare lato server il pacchetto attivo per ogni attività.

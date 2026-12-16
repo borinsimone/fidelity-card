@@ -1,0 +1,281 @@
+import { test, expect, type Page } from "@playwright/test";
+import { STORAGE_KEY } from "../../src/model.mjs";
+const cases = [
+  {
+    id: "carta",
+    label: "Carta",
+    price: 60,
+    communications: false,
+    records: false,
+  },
+  {
+    id: "comunicazioni",
+    label: "Comunicazioni",
+    price: 75,
+    communications: true,
+    records: false,
+  },
+  {
+    id: "schede",
+    label: "Carta + Schede clienti",
+    price: 75,
+    communications: false,
+    records: true,
+  },
+  {
+    id: "completo",
+    label: "Completo",
+    price: 90,
+    communications: true,
+    records: true,
+  },
+];
+async function select(page: Page, label: string) {
+  const plan = cases.find((option) => option.label === label)!;
+  await page
+    .getByRole("group", { name: "Pacchetti disponibili" })
+    .getByRole("button", {
+      name: `${plan.label} ${plan.price} €/mese`,
+      exact: true,
+    })
+    .click();
+}
+async function saved(page: Page) {
+  return page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key)!),
+    STORAGE_KEY,
+  );
+}
+for (const plan of cases)
+  test(`${plan.label}: only included modules and contact fields are available`, async ({
+    page,
+  }) => {
+    await page.goto(`/?piano=${plan.id}`);
+    const nav = page.getByRole("navigation", {
+      name: "Navigazione principale",
+    });
+    await expect(
+      nav.getByRole("button", { name: "Comunicazioni", exact: true }),
+    ).toHaveCount(plan.communications ? 1 : 0);
+    await expect(
+      page
+        .getByRole("group", { name: "Pacchetti disponibili" })
+        .getByRole("button", { pressed: true }),
+    ).toContainText(`${plan.price} €`);
+    await page
+      .getByRole("button", {
+        name: `${plan.records ? "Dettagli" : "Dati"} di Sofia Bianchi`,
+      })
+      .click();
+    if (plan.records) {
+      await expect(
+        page.getByRole("button", { name: "Nuovo acquisto", exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("region", { name: "Statistiche acquisti cliente" }),
+      ).toBeVisible();
+      await expect(page.locator(".purchase-history-item")).toHaveCount(3);
+      await page
+        .getByRole("button", { name: "Modifica dati", exact: true })
+        .click();
+    } else {
+      await expect(
+        page.getByRole("button", { name: "Nuovo acquisto", exact: true }),
+      ).toHaveCount(0);
+      await expect(
+        page.getByRole("region", { name: "Statistiche acquisti cliente" }),
+      ).toHaveCount(0);
+    }
+    await expect(
+      page.getByLabel("Data di nascita", { exact: true }),
+    ).toHaveCount(plan.communications ? 1 : 0);
+    await expect(
+      page.getByRole("checkbox", { name: /Comunicazioni WhatsApp abilitate/ }),
+    ).toHaveCount(plan.communications ? 1 : 0);
+    await expect(
+      page.getByLabel("Acquisti abituali", { exact: true }),
+    ).toHaveCount(plan.records ? 1 : 0);
+    await page.getByRole("button", { name: "Annulla", exact: true }).click();
+    if (plan.communications) {
+      await nav
+        .getByRole("button", { name: "Comunicazioni", exact: true })
+        .click();
+      await expect(
+        page.getByRole("tab", { name: /Automazioni/ }),
+      ).toBeVisible();
+    }
+  });
+
+test("switching packages preserves sales, stamps, campaigns and hidden profile fields", async ({
+  page,
+}) => {
+  await page.goto("/?piano=completo");
+  await page
+    .getByRole("button", { name: "Aggiungi un timbro a Sofia Bianchi" })
+    .click();
+  await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
+  await page
+    .getByRole("button", { name: "Modifica dati", exact: true })
+    .click();
+  await page
+    .getByLabel("Note interne", { exact: true })
+    .fill("Nota riservata di prova");
+  await page
+    .getByRole("button", { name: "Salva dati cliente", exact: true })
+    .click();
+  const before = await saved(page);
+  await select(page, "Carta");
+  await expect(
+    page.getByRole("heading", { name: "Panoramica", exact: true }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/piano=carta/);
+  await page.getByRole("button", { name: "Dati di Sofia Bianchi" }).click();
+  await page
+    .getByRole("button", { name: "Salva dati cliente", exact: true })
+    .click();
+  const after = await saved(page);
+  expect(after.customers).toEqual(before.customers);
+  expect(after.purchases).toEqual(before.purchases);
+  expect(after.communications).toEqual(before.communications);
+  await select(page, "Comunicazioni");
+  await page
+    .getByRole("navigation")
+    .getByRole("button", { name: "Comunicazioni", exact: true })
+    .click();
+  await select(page, "Carta + Schede clienti");
+  await expect(
+    page.getByRole("heading", { name: "Panoramica", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("navigation")
+      .getByRole("button", { name: "Comunicazioni", exact: true }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
+  await expect(page.locator(".customer-loyalty-summary")).toContainText("8");
+  await page.reload();
+  await expect(
+    page
+      .getByRole("group", { name: "Pacchetti disponibili" })
+      .getByRole("button", { pressed: true }),
+  ).toContainText("Carta + Schede clienti");
+  await page.goBack();
+  await expect(
+    page
+      .getByRole("group", { name: "Pacchetti disponibili" })
+      .getByRole("button", { pressed: true }),
+  ).toContainText("Comunicazioni");
+});
+
+test("base is the default, invalid packages fall back safely, customer portal preserves the selected package", async ({
+  page,
+}) => {
+  await page.goto("/?piano=sconosciuto");
+  await expect(
+    page
+      .getByRole("group", { name: "Pacchetti disponibili" })
+      .getByRole("button", { pressed: true }),
+  ).toContainText("Carta");
+  await select(page, "Carta + Schede clienti");
+  await page
+    .getByRole("button", { name: "Accesso cliente", exact: true })
+    .click();
+  await expect(page).toHaveURL(/piano=schede/);
+  await expect(
+    page.getByRole("region", { name: "Selezione pacchetto demo" }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Torna al pannello demo", exact: true })
+    .click();
+  await expect(
+    page
+      .getByRole("group", { name: "Pacchetti disponibili" })
+      .getByRole("button", { pressed: true }),
+  ).toContainText("Carta + Schede clienti");
+  await page
+    .getByRole("button", { name: "Apri la carta cliente a schermo intero" })
+    .click();
+  await expect(page).toHaveURL(/piano=schede/);
+  await expect(
+    page.getByRole("region", { name: "Selezione pacchetto demo" }),
+  ).toHaveCount(0);
+});
+
+for (const width of [320, 390, 1440])
+  test(`package selector and comparison fit at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 1100 });
+    await page.goto("/");
+    await expect(
+      page
+        .getByRole("group", { name: "Pacchetti disponibili" })
+        .getByRole("button", { pressed: true }),
+    ).toContainText("Carta");
+    for (const plan of cases) {
+      await select(page, plan.label);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    }
+    await page.screenshot({
+      path: `test-results/packages-${width}.png`,
+      fullPage: true,
+    });
+    await page
+      .getByRole("button", { name: "Confronta pacchetti", exact: true })
+      .click();
+    await expect(
+      page.getByRole("dialog", { name: "Confronta i pacchetti" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("rowheader", {
+        name: "Schede cliente e registrazione acquisti",
+        exact: true,
+      }),
+    ).toBeVisible();
+    expect(
+      await page
+        .getByRole("dialog")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    ).toBe(true);
+    await page.screenshot({
+      path: `test-results/packages-comparison-${width}.png`,
+    });
+  });
+
+test("purchase entries are hidden from the base activity log and reappear with customer records", async ({
+  page,
+}) => {
+  await page.goto("/?piano=completo");
+  await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
+  await page
+    .getByRole("button", { name: "Nuovo acquisto", exact: true })
+    .click();
+  await page
+    .getByLabel("Prodotto o servizio 1", { exact: true })
+    .fill("Prodotto riservato al gestionale");
+  await page
+    .getByRole("button", { name: "Salva acquisto e timbri", exact: true })
+    .click();
+  const before = await saved(page);
+  await select(page, "Carta");
+  await page
+    .getByRole("navigation")
+    .getByRole("button", { name: "Attività", exact: true })
+    .click();
+  await expect(page.locator(".history-panel")).not.toContainText(
+    "Prodotto riservato al gestionale",
+  );
+  await expect(page.locator(".history-panel .activity-row")).toHaveCount(
+    before.movements.filter((m: { type: string }) => m.type !== "purchase")
+      .length,
+  );
+  await select(page, "Carta + Schede clienti");
+  await expect(page.locator(".history-panel")).toContainText(
+    "Acquisto registrato",
+  );
+  expect((await saved(page)).purchases).toEqual(before.purchases);
+});

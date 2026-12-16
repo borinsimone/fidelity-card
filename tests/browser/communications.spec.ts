@@ -18,7 +18,7 @@ test("message drafts, manual recipients, reusable templates and personalized his
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await openCommunications(page);
   await expect(page.locator(".comms-recipient-summary")).toContainText(
     "4 destinatari",
@@ -83,7 +83,7 @@ test("message drafts, manual recipients, reusable templates and personalized his
 test("saved birthdays and membership dates drive yearly automations without duplicates", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
   await page
     .getByRole("button", { name: "Modifica dati", exact: true })
@@ -130,7 +130,7 @@ test("saved birthdays and membership dates drive yearly automations without dupl
 test("templates can be edited and assigned to a new automation", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await openCommunications(page);
   await page.getByRole("tab", { name: "Template", exact: true }).click();
   await page
@@ -186,7 +186,7 @@ test("scheduled messages can be cancelled before the simulation runs", async ({
   page,
 }) => {
   const future = new Date(Date.now() + 5 * 86400000).toISOString().slice(0, 10);
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await openCommunications(page);
   await page
     .getByLabel("Titolo interno", { exact: true })
@@ -239,7 +239,7 @@ test("older local saves retain cards and do not receive inferred messaging conse
     ({ key, value }) => localStorage.setItem(key, value),
     { key: STORAGE_KEY, value: JSON.stringify(legacy) },
   );
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await expect(page.getByLabel("7 timbri su 9")).toBeVisible();
   await openCommunications(page);
   await expect(page.locator(".comms-recipient-summary")).toContainText(
@@ -264,7 +264,7 @@ test("older local saves retain cards and do not receive inferred messaging conse
 for (const width of [320, 390, 1024, 1440])
   test(`communications forms fit at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
-    await page.goto("/");
+    await page.goto("/?piano=completo");
     await openCommunications(page);
     await page
       .getByLabel("Titolo interno", { exact: true })
@@ -304,7 +304,7 @@ for (const width of [320, 390, 1024, 1440])
 test("customer habits persist, can be cleared and stay off the customer card", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
   await page
     .getByRole("button", { name: "Modifica dati", exact: true })
@@ -340,7 +340,7 @@ test("customer habits persist, can be cleared and stay off the customer card", a
   await expect(page.locator("body")).not.toContainText(
     "Avvisare al prossimo riassortimento",
   );
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
   await page

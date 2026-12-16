@@ -1,0 +1,174 @@
+.plan-selector {
+  padding: 18px 20px;
+  border: 1px solid #dfe6dc;
+  background: #fff;
+  border-radius: 12px;
+  margin-bottom: 26px;
+  min-width: 0;
+}
+.plan-selector-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.plan-selector-heading > span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #62705f;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.plan-selector-heading .text-btn {
+  font-size: 12px;
+}
+.plan-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.plan-options button {
+  background: #f7f9f5;
+  color: #40523c;
+  border: 1px solid #e6ebe2;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  min-width: 0;
+}
+.plan-options button:hover {
+  border-color: #9eb88b;
+}
+.plan-options button[aria-pressed="true"] {
+  background: #edf4e5;
+  border-color: #819e6b;
+  box-shadow: inset 0 0 0 1px #819e6b;
+}
+.plan-options button > span {
+  font-size: 12px;
+  font-weight: 500;
+}
+.plan-options strong {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.plan-options small {
+  font-size: 10px;
+  font-weight: 400;
+  margin-left: 3px;
+}
+.plan-selector-summary {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 11px;
+  color: #64715e;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+.dialog:has(.plan-comparison) {
+  width: min(940px, calc(100% - 32px));
+}
+.plan-comparison-scroll {
+  overflow-x: auto;
+}
+.plan-comparison table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.plan-comparison th,
+.plan-comparison td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #e6ebe2;
+}
+.plan-comparison thead th {
+  text-align: center;
+  background: #f6f8f2;
+  font-weight: 500;
+}
+.plan-comparison thead th:first-child {
+  text-align: left;
+}
+.plan-comparison thead strong,
+.plan-comparison thead small {
+  display: block;
+  margin-top: 6px;
+}
+.plan-comparison thead strong {
+  font-size: 15px;
+}
+.plan-comparison thead small {
+  font-size: 10px;
+  color: #64715e;
+  font-weight: 400;
+}
+.plan-comparison tbody th {
+  text-align: left;
+  font-weight: 400;
+}
+.plan-comparison td {
+  text-align: center;
+  color: #5a7948;
+}
+.plan-comparison td svg {
+  vertical-align: middle;
+}
+.plan-comparison p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #64715e;
+  margin-top: 18px;
+}
+@media (max-width: 1150px) {
+  .plan-options button {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .plan-selector {
+    padding: 15px;
+  }
+  .plan-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .plan-selector-heading .text-btn {
+    font-size: 11px;
+  }
+  .plan-selector-summary > span {
+    flex-basis: 100%;
+  }
+  .plan-options button {
+    min-height: 82px;
+  }
+}
+
+.profile-customer-email {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #64715e;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.plan-comparison .plan-comparison-hint {
+  display: none;
+}
+@media (max-width: 700px) {
+  .plan-comparison .plan-comparison-hint {
+    display: block;
+    margin: 0 0 12px;
+    font-size: 11px;
+  }
+}

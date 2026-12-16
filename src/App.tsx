@@ -1,6 +1,7 @@
 import {
   useEffect,
   useRef,
+  useId,
   useState,
   type FormEvent,
   type CSSProperties,
@@ -36,6 +37,8 @@ import InstallButton from "./InstallButton";
 import { ClientPortal, MerchantQr } from "./Access";
 import Communications from "./CommunicationPanel";
 import CustomerWorkspace from "./CustomerWorkspace";
+import PlanSelector, { PlanComparison } from "./PlanSelector";
+import { plans, readPlan, pageIncluded, type PlanId } from "./plans";
 import ContactFields, { readContactFields } from "./ContactFields";
 import {
   addCustomer,
@@ -62,7 +65,7 @@ type Page =
   | "communications"
   | "activity";
 type Modal =
-  | { type: "add" | "reset" | "help" }
+  | { type: "add" | "reset" | "help" | "plans" }
   | { type: "remove" | "redeem" | "customer" | "profile"; id: string }
   | null;
 const navigation = [
@@ -90,6 +93,7 @@ const dateLabel = (at: string) =>
 const cardUrl = (id: string) => {
   const url = new URL(window.location.href);
   url.search = "";
+  url.searchParams.set("piano", readPlan().id);
   url.hash = "";
   url.searchParams.set("view", "card");
   url.searchParams.set("client", id);
@@ -98,6 +102,7 @@ const cardUrl = (id: string) => {
 const accessUrl = () => {
   const url = new URL(window.location.href);
   url.search = "";
+  url.searchParams.set("piano", readPlan().id);
   url.hash = "";
   url.searchParams.set("view", "access");
   return url.toString();
@@ -293,6 +298,7 @@ function Dialog({
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   useEffect(() => {
     const d = ref.current;
     d?.showModal();
@@ -303,6 +309,7 @@ function Dialog({
   return (
     <dialog
       ref={ref}
+      aria-labelledby={titleId}
       className="dialog"
       onCancel={onClose}
       onClick={(e) => {
@@ -319,7 +326,7 @@ function Dialog({
       }}
     >
       <div className="dialog-header">
-        <h2>{title}</h2>
+        <h2 id={titleId}>{title}</h2>
         <button
           className="icon-btn"
           onClick={onClose}
@@ -341,6 +348,7 @@ function CustomersTable({
   onRemove,
   onRedeem,
   onDetails,
+  customerRecords,
 }: {
   customers: Customer[];
   selected: string;
@@ -349,6 +357,7 @@ function CustomersTable({
   onRemove: (id: string) => void;
   onRedeem: (id: string) => void;
   onDetails: (id: string) => void;
+  customerRecords: boolean;
 }) {
   return (
     <div className="table-scroll">
@@ -430,9 +439,9 @@ function CustomersTable({
                   <button
                     className="small-btn customer-open-btn"
                     onClick={() => onDetails(c.id)}
-                    aria-label={`Dettagli di ${c.name}`}
+                    aria-label={`${customerRecords ? "Dettagli" : "Dati"} di ${c.name}`}
                   >
-                    Scheda
+                    {customerRecords ? "Scheda" : "Dati"}
                   </button>
                 </div>
               </td>
@@ -452,6 +461,7 @@ function CustomersTable({
 }
 
 export default function App() {
+  const [plan, setPlan] = useState(() => readPlan());
   const [storageWarning, setStorageWarning] = useState("");
   const [state, setState] = useState<State>(() => {
     try {
@@ -530,6 +540,7 @@ export default function App() {
   useEffect(() => {
     const handler = () => {
       const params = new URLSearchParams(location.search);
+      setPlan(readPlan());
       setClientView(params.get("view") === "card");
       setAccessView(params.get("view") === "access");
       if (params.get("client")) setSelectedId(params.get("client")!);
@@ -543,8 +554,28 @@ export default function App() {
       document.getElementById("main")?.focus({ preventScroll: true });
   }, [page]);
 
+  useEffect(() => {
+    if (!pageIncluded(page, plan)) {
+      setPage("overview");
+      setModal(null);
+      setError("");
+    }
+  }, [plan, page]);
+
+  function selectPlan(id: PlanId) {
+    const next = plans.find((option) => option.id === id)!;
+    if (next.id === plan.id) return;
+    const url = new URL(location.href);
+    url.searchParams.set("piano", next.id);
+    history.pushState(null, "", url);
+    setPlan(next);
+    if (!pageIncluded(page, next)) setPage("overview");
+    setModal(null);
+    setError("");
+    setMobileMenu(false);
+  }
   function navigate(next: Page) {
-    setPage(next);
+    setPage(pageIncluded(next, plan) ? next : "overview");
     setSearch("");
     setFilter("all");
     setError("");
@@ -554,6 +585,11 @@ export default function App() {
   function openModal(next: Modal) {
     if (next?.type === "customer") {
       setSelectedId(next.id);
+      if (!plan.customerRecords) {
+        setError("");
+        setModal({ type: "profile", id: next.id });
+        return;
+      }
       navigate("customer");
       window.scrollTo(0, 0);
       return;
@@ -584,6 +620,7 @@ export default function App() {
   function backToPanel() {
     const url = new URL(location.href);
     url.search = "";
+    url.searchParams.set("piano", plan.id);
     history.pushState(null, "", url);
     setClientView(false);
     setAccessView(false);
@@ -600,7 +637,7 @@ export default function App() {
     const next = addCustomerSafe(
       String(f.get("name")),
       String(f.get("email")),
-      readContactFields(f),
+      readContactFields(f, plan),
     );
     if (next) setSelectedId(next.customers[0].id);
   }
@@ -627,11 +664,14 @@ export default function App() {
   }
   const filtered = state.customers.filter(
     (c) =>
-      `${c.name} ${c.email} ${c.phone} ${c.usualPurchases} ${c.preferences}`
+      `${c.name} ${c.email} ${c.phone} ${plan.customerRecords ? `${c.usualPurchases} ${c.preferences}` : ""}`
         .toLocaleLowerCase("it")
         .includes(search.toLocaleLowerCase("it")) &&
       (filter === "all" ||
         (filter === "ready" ? c.stamps >= c.target : c.stamps < c.target)),
+  );
+  const visibleMovements = state.movements.filter(
+    (movement) => plan.customerRecords || movement.type !== "purchase",
   );
   const readyCount = state.customers.filter((c) => c.stamps >= c.target).length;
   const totalStamps = state.customers.reduce((sum, c) => sum + c.stamps, 0);
@@ -724,25 +764,27 @@ export default function App() {
           </span>
         </div>
         <nav aria-label="Navigazione principale">
-          {navigation.map((item) => (
-            <button
-              key={item.id}
-              className={
-                page === item.id ||
-                (page === "customer" && item.id === "customers")
-                  ? "active"
-                  : ""
-              }
-              aria-current={page === item.id ? "page" : undefined}
-              onClick={() => navigate(item.id)}
-            >
-              <item.icon size={19} strokeWidth={1.7} />
-              {item.label}
-              {item.id === "customers" && (
-                <span className="nav-count">{state.customers.length}</span>
-              )}
-            </button>
-          ))}
+          {navigation
+            .filter((item) => pageIncluded(item.id, plan))
+            .map((item) => (
+              <button
+                key={item.id}
+                className={
+                  page === item.id ||
+                  (page === "customer" && item.id === "customers")
+                    ? "active"
+                    : ""
+                }
+                aria-current={page === item.id ? "page" : undefined}
+                onClick={() => navigate(item.id)}
+              >
+                <item.icon size={19} strokeWidth={1.7} />
+                {item.label}
+                {item.id === "customers" && (
+                  <span className="nav-count">{state.customers.length}</span>
+                )}
+              </button>
+            ))}
         </nav>
         <div className="sidebar-bottom">
           <button
@@ -806,6 +848,11 @@ export default function App() {
               {storageWarning}
             </div>
           )}
+          <PlanSelector
+            plan={plan}
+            onSelect={selectPlan}
+            onCompare={() => openModal({ type: "plans" })}
+          />
           <div className="page-heading">
             <div>
               <h1>
@@ -827,7 +874,7 @@ export default function App() {
             className={`workspace-grid ${page === "communications" || page === "customer" ? "workspace-full" : ""}`}
           >
             <div className="workspace-main">
-              {page === "customer" && (
+              {page === "customer" && plan.customerRecords && (
                 <CustomerWorkspace
                   key={selected.id}
                   customer={selected}
@@ -839,6 +886,7 @@ export default function App() {
                     openModal({ type: "redeem", id: selected.id })
                   }
                   onRegister={(draft) => {
+                    if (!plan.customerRecords) return;
                     const next = registerPurchase(state, selected.id, draft);
                     setState(next);
                     setToast("Acquisto e timbri registrati.");
@@ -895,6 +943,7 @@ export default function App() {
                       </button>
                     </div>
                     <CustomersTable
+                      customerRecords={plan.customerRecords}
                       customers={state.customers.slice(0, 4)}
                       selected={selected.id}
                       onSelect={setSelectedId}
@@ -948,7 +997,7 @@ export default function App() {
                         Storico completo <ChevronRight size={16} />
                       </button>
                     </div>
-                    {state.movements.slice(0, 2).map((m) => (
+                    {visibleMovements.slice(0, 2).map((m) => (
                       <div className="activity-row" key={m.id}>
                         <span className={`activity-icon ${m.type}`}>
                           {m.type === "reward" ? (
@@ -1006,6 +1055,7 @@ export default function App() {
                     </div>
                   </div>
                   <CustomersTable
+                    customerRecords={plan.customerRecords}
                     customers={filtered}
                     selected={selected.id}
                     onSelect={setSelectedId}
@@ -1092,7 +1142,7 @@ export default function App() {
               {page === "access" && (
                 <MerchantQr url={accessUrl()} onOpen={openAccess} />
               )}
-              {page === "communications" && (
+              {page === "communications" && plan.communications && (
                 <Communications
                   state={state}
                   onCommit={(next, message) => {
@@ -1108,9 +1158,11 @@ export default function App() {
                     <div>
                       <h2>Registro operazioni</h2>
                     </div>
-                    <span className="count-pill">{state.movements.length}</span>
+                    <span className="count-pill">
+                      {visibleMovements.length}
+                    </span>
                   </div>
-                  {state.movements.map((m) => (
+                  {visibleMovements.map((m) => (
                     <div className="activity-row" key={m.id}>
                       <span className={`activity-icon ${m.type}`}>
                         {m.type === "reward" ? (
@@ -1207,12 +1259,14 @@ export default function App() {
               redeem: "Riscatta premio",
               reset: "Ripristina demo",
               help: "Guida al pannello",
+              plans: "Confronta i pacchetti",
               customer: "Scheda cliente",
               profile: "Dati cliente",
             }[modal.type]
           }
           onClose={() => setModal(null)}
         >
+          {modal.type === "plans" && <PlanComparison />}
           {modal.type === "add" && (
             <form onSubmit={addSubmit}>
               <p className="dialog-intro">
@@ -1245,7 +1299,7 @@ export default function App() {
                   email.
                 </span>
               </label>
-              <ContactFields />
+              <ContactFields features={plan} />
               {error && (
                 <p className="form-error" role="alert">
                   {error}
@@ -1430,7 +1484,10 @@ export default function App() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                const fields = readContactFields(new FormData(e.currentTarget));
+                const fields = readContactFields(
+                  new FormData(e.currentTarget),
+                  plan,
+                );
                 apply(
                   () => updateCustomerProfile(state, modalCustomer.id, fields),
                   "Dati del cliente aggiornati.",
@@ -1438,8 +1495,17 @@ export default function App() {
                 );
               }}
             >
-              <p className="profile-customer-name">{modalCustomer.name}</p>
-              <ContactFields key={modalCustomer.id} customer={modalCustomer} />
+              <p className="profile-customer-name">
+                {modalCustomer.name}
+                <small className="profile-customer-email">
+                  {modalCustomer.email || "Email non inserita"}
+                </small>
+              </p>
+              <ContactFields
+                key={modalCustomer.id}
+                customer={modalCustomer}
+                features={plan}
+              />
               {error && (
                 <p className="form-error" role="alert">
                   {error}

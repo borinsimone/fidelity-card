@@ -5,7 +5,7 @@ test("merchant can add a customer, stamp a card, correct it and retain data afte
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await page
     .getByRole("button", { name: "Aggiungi cliente", exact: true })
     .click();
@@ -39,7 +39,7 @@ test("merchant can add a customer, stamp a card, correct it and retain data afte
 test("reward redemption starts a fresh card and cannot be repeated", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   const row = page.getByRole("row").filter({ hasText: "Elena Costa" });
   await row.getByRole("button", { name: "Riscatta", exact: true }).click();
   await page.getByRole("button", { name: "Conferma riscatto" }).click();
@@ -58,7 +58,7 @@ test("reward redemption starts a fresh card and cannot be repeated", async ({
 test("reward changes preserve started cards and the card editor is removed", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await expect(
     page.getByRole("button", { name: "La tua carta", exact: true }),
   ).toHaveCount(0);
@@ -83,7 +83,7 @@ test("reward changes preserve started cards and the card editor is removed", asy
 });
 
 test("customers search, ready filter and reset work", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await page.getByRole("button", { name: /^Clienti/ }).click();
   await page.getByRole("searchbox").fill("sofia");
   await expect(
@@ -117,7 +117,7 @@ test("QR opens the email demo flow, preserves the session and follows merchant u
   page,
   context,
 }) => {
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await page.getByRole("button", { name: "QR clienti", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "La tua carta", exact: true }),
@@ -195,7 +195,7 @@ test("an unknown email does not open a different customer's card", async ({
 for (const width of [320, 390, 768, 1024, 1440]) {
   test(`layout remains usable at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
-    await page.goto("/");
+    await page.goto("/?piano=completo");
     await page.evaluate(() => document.fonts.ready);
     expect(
       await page.evaluate(

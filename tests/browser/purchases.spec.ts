@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("merchant records products and stamps together and history persists", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
   await page
@@ -61,7 +61,7 @@ for (const width of [320, 390, 1024])
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
+    await page.goto("/?piano=completo");
     await page.getByRole("button", { name: "Dettagli di Elena Costa" }).click();
     await page
       .getByRole("button", { name: "Nuovo acquisto", exact: true })
@@ -100,7 +100,7 @@ for (const width of [320, 1440])
     page,
   }) => {
     await page.setViewportSize({ width, height: 950 });
-    await page.goto("/");
+    await page.goto("/?piano=completo");
     await page
       .getByRole("button", { name: "Dettagli di Sofia Bianchi" })
       .click();

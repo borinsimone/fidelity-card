@@ -17,7 +17,7 @@ test("charts isolate customer purchases, explain missing amounts and update afte
     ({ key, value }) => localStorage.setItem(key, value),
     { key: STORAGE_KEY, value: JSON.stringify(state) },
   );
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
   const charts = page.getByRole("region", {
     name: "Statistiche acquisti cliente",
@@ -71,7 +71,7 @@ test("charts show empty state without inventing spending", async ({ page }) => {
     { key: STORAGE_KEY, value: JSON.stringify(state) },
   );
   await page.setViewportSize({ width: 320, height: 900 });
-  await page.goto("/");
+  await page.goto("/?piano=completo");
   await page.getByRole("button", { name: "Dettagli di Sofia Bianchi" }).click();
   await expect(page.locator(".analytics-footnote")).toHaveText(
     "Nessun acquisto nel periodo selezionato.",
