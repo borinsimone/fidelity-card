@@ -246,6 +246,47 @@ for (const width of [320, 390, 1440])
     await page.screenshot({
       path: `test-results/packages-comparison-${width}.png`,
     });
+    await page.getByRole("tab", { name: "Prezzi", exact: true }).click();
+    const pricing = page.getByRole("tabpanel", { name: "Prezzi", exact: true });
+    for (const [label, monthly, setup] of [
+      ["Carta", 60, 390],
+      ["Comunicazioni", 75, 490],
+      ["Carta + Schede clienti", 75, 490],
+      ["Completo", 90, 590],
+    ] as const) {
+      const card = pricing.getByRole("article", {
+        name: `Prezzo ${label}`,
+        exact: true,
+      });
+      await expect(card.locator(".plan-price-monthly")).toContainText(
+        `${monthly} €`,
+      );
+      await expect(card.locator(".plan-price-setup")).toContainText(
+        `${setup} €`,
+      );
+    }
+    expect(
+      await page
+        .getByRole("dialog")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    ).toBe(true);
+    await page.screenshot({
+      path: `test-results/packages-prices-${width}.png`,
+    });
+    await page.getByRole("tab", { name: "Prezzi", exact: true }).focus();
+    await page.keyboard.press("ArrowLeft");
+    await expect(
+      page.getByRole("tab", { name: "Funzionalità", exact: true }),
+    ).toBeFocused();
+    await expect(
+      page.getByRole("tabpanel", { name: "Funzionalità", exact: true }),
+    ).not.toContainText(/€|attivazione|canone/i);
+    await page
+      .getByRole("button", { name: "Chiudi finestra", exact: true })
+      .click();
+    await expect(
+      page.getByRole("region", { name: "Selezione pacchetto demo" }),
+    ).not.toContainText(/€|attivazione|canone/i);
   });
 
 test("purchase entries are hidden from the base activity log and reappear with customer records", async ({
