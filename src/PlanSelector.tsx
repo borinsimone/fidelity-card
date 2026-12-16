@@ -27,6 +27,7 @@ export default function PlanSelector({
           <button
             key={option.id}
             type="button"
+            aria-label={`Mostra pacchetto ${option.name}`}
             aria-pressed={option.id === plan.id}
             onClick={() => onSelect(option.id)}
           >

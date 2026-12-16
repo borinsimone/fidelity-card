@@ -31,7 +31,7 @@ async function select(page: Page, label: string) {
   await page
     .getByRole("group", { name: "Pacchetti disponibili" })
     .getByRole("button", {
-      name: plan.label,
+      name: `Mostra pacchetto ${plan.label}`,
       exact: true,
     })
     .click();
