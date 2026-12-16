@@ -5,19 +5,14 @@ import "./plans.css";
 export default function PlanSelector({
   plan,
   onSelect,
-  onCompare,
 }: {
   plan: Plan;
   onSelect: (id: PlanId) => void;
-  onCompare: () => void;
 }) {
   return (
     <section className="plan-selector" aria-label="Selezione pacchetto demo">
       <div className="plan-selector-heading">
         <span>Pacchetto demo</span>
-        <button className="text-btn" onClick={onCompare}>
-          Confronta pacchetti
-        </button>
       </div>
       <div
         className="plan-options"

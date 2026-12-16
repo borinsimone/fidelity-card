@@ -223,9 +223,28 @@ for (const width of [320, 390, 1440])
       path: `test-results/packages-${width}.png`,
       fullPage: true,
     });
-    await page
-      .getByRole("button", { name: "Confronta pacchetti", exact: true })
-      .click();
+    if (
+      await page
+        .getByRole("button", { name: "Apri menu", exact: true })
+        .isVisible()
+    )
+      await page
+        .getByRole("button", { name: "Apri menu", exact: true })
+        .click();
+    const compare = page
+      .locator(".sidebar-bottom")
+      .getByRole("button", { name: "Confronta pacchetti", exact: true });
+    const compareBox = await compare.boundingBox();
+    const accountBox = await page.locator(".account").boundingBox();
+    expect(compareBox!.y + compareBox!.height).toBeLessThanOrEqual(
+      accountBox!.y,
+    );
+    await expect(
+      page
+        .getByRole("region", { name: "Selezione pacchetto demo" })
+        .getByRole("button", { name: "Confronta pacchetti", exact: true }),
+    ).toHaveCount(0);
+    await compare.click();
     await expect(
       page.getByRole("dialog", { name: "Confronta i pacchetti" }),
     ).toBeVisible();

@@ -16,6 +16,7 @@ import {
   ExternalLink,
   Gift,
   LayoutDashboard,
+  Layers,
   Menu,
   MessageCircle,
   Minus,
@@ -793,6 +794,15 @@ export default function App() {
           >
             <CircleHelp size={18} /> Come funziona
           </button>
+          <button
+            className="sidebar-plans"
+            onClick={() => {
+              setMobileMenu(false);
+              openModal({ type: "plans" });
+            }}
+          >
+            <Layers size={18} /> Confronta pacchetti
+          </button>
           <div className="account">
             <span className="account-avatar">T</span>
             <span>
@@ -848,11 +858,7 @@ export default function App() {
               {storageWarning}
             </div>
           )}
-          <PlanSelector
-            plan={plan}
-            onSelect={selectPlan}
-            onCompare={() => openModal({ type: "plans" })}
-          />
+          <PlanSelector plan={plan} onSelect={selectPlan} />
           <div className="page-heading">
             <div>
               <h1>
