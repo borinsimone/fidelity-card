@@ -1,0 +1,134 @@
+:root {
+  --muted: #5c6b5c;
+  --text-secondary: #58674f;
+}
+::selection {
+  background: #d3ed9c;
+  color: #23392d;
+}
+input,
+textarea {
+  caret-color: #344a2a;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #64705f;
+  opacity: 1;
+}
+.stat-card > span:not(.stat-icon),
+.stat-card > small,
+.customer-name small,
+.table-footer,
+.activity-row p,
+.activity-row time,
+.campaign-panel p,
+.access-promotion p,
+.rules-note p,
+.form-footer > span,
+.field-label > span:not(.optional),
+.page-footer,
+.preview-heading,
+.section-heading p,
+.sidebar-help,
+.shop-selector small,
+.account small {
+  color: var(--text-secondary);
+}
+.activity-icon {
+  color: #52683b;
+}
+.activity-icon svg {
+  color: inherit;
+}
+.badge {
+  color: #4e6042;
+}
+.standalone .customer-welcome p,
+.standalone .customer-welcome .eyebrow,
+.standalone .customer-qr p,
+.standalone .member-id,
+.standalone .consumer-disclaimer,
+.demo-device-note,
+.standalone .reward-progress p {
+  color: #57664c;
+}
+.stat-card strong,
+.customer-loyalty-summary strong,
+.analytics-metric strong {
+  font-variant-numeric: tabular-nums;
+}
+.recovery-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.recovery-panel {
+  max-width: 520px;
+  display: grid;
+  gap: 20px;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.recovery-panel h1 {
+  font-size: 26px;
+  line-height: 1.25;
+}
+.recovery-panel p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.recovery-panel small {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.recovery-panel a {
+  text-decoration: none;
+  justify-content: center;
+}
+.inline-alert {
+  margin-bottom: 16px;
+}
+@media (max-width: 650px) {
+  .icon-btn,
+  .table-actions .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .table-actions .small-btn,
+  .plan-selector select {
+    min-height: 44px;
+  }
+  .table-actions {
+    gap: 8px;
+  }
+  .sidebar nav > button,
+  .sidebar-plans,
+  .sidebar-help {
+    min-height: 44px;
+  }
+  .recovery-panel {
+    padding: 24px;
+  }
+}
+
+.breadcrumb {
+  min-width: 0;
+}
+.breadcrumb strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-actions {
+  flex-shrink: 0;
+}
+@media (max-width: 650px) {
+  .topbar {
+    gap: 8px;
+  }
+  .breadcrumb {
+    gap: 8px;
+  }
+}

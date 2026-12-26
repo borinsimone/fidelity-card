@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import QRCode from "qrcode";
 import InstallButton from "./InstallButton";
+import { loadDemo } from "./demoStorage.mjs";
 import { ClientPortal, MerchantQr } from "./Access";
 import Communications from "./CommunicationPanel";
 import CustomerWorkspace from "./CustomerWorkspace";
@@ -464,18 +465,9 @@ function CustomersTable({
 export default function App() {
   const [plan, setPlan] = useState(() => readPlan());
   const [storageWarning, setStorageWarning] = useState("");
-  const [state, setState] = useState<State>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed: unknown = JSON.parse(saved);
-        if (isValidState(parsed)) return upgradeState(parsed);
-      }
-    } catch {
-      /* Start with demo data when storage is not available. */
-    }
-    return createDemo();
-  });
+  const [initialSave] = useState(() => loadDemo());
+  const [damagedSave, setDamagedSave] = useState(initialSave.damaged);
+  const [state, setState] = useState<State>(initialSave.state);
   const [page, setPage] = useState<Page>("overview");
   const [selectedId, setSelectedId] = useState(
     () => new URLSearchParams(location.search).get("client") || "sofia",
@@ -507,6 +499,7 @@ export default function App() {
       : selected;
 
   useEffect(() => {
+    if (damagedSave) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       setStorageWarning("");
@@ -515,10 +508,10 @@ export default function App() {
         "Il browser non consente il salvataggio: le modifiche dureranno fino alla chiusura di questa pagina.",
       );
     }
-  }, [state]);
+  }, [state, damagedSave]);
   useEffect(() => {
     if (!toast) return;
-    const timer = setTimeout(() => setToast(""), 4000);
+    const timer = setTimeout(() => setToast(""), 6000);
     return () => clearTimeout(timer);
   }, [toast]);
   useEffect(() => {
@@ -562,6 +555,41 @@ export default function App() {
       setError("");
     }
   }, [plan, page]);
+
+  useEffect(() => {
+    if (!mobileMenu) return;
+    const sidebar = document.getElementById("merchant-sidebar");
+    const content = document.querySelector<HTMLElement>(".main-shell");
+    const opener = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    if (content) content.inert = true;
+    document.body.style.overflow = "hidden";
+    sidebar?.querySelector<HTMLButtonElement>("nav button")?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenu(false);
+      if (event.key !== "Tab") return;
+      const controls = sidebar?.querySelectorAll<HTMLElement>(
+        "button, select, a[href]",
+      );
+      if (!controls?.length) return;
+      const first = controls[0],
+        last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      if (content) content.inert = false;
+      document.body.style.overflow = overflow;
+      document.removeEventListener("keydown", onKey);
+      opener?.focus();
+    };
+  }, [mobileMenu]);
 
   function selectPlan(id: PlanId) {
     const next = plans.find((option) => option.id === id)!;
@@ -684,6 +712,41 @@ export default function App() {
       ? state.customers.find((c) => c.id === modal.id)
       : null;
 
+  if (damagedSave)
+    return (
+      <main className="recovery-page">
+        <section className="recovery-panel" aria-labelledby="recovery-title">
+          <Brand />
+          <h1 id="recovery-title">Recuperiamo la demo</h1>
+          <p>
+            Il salvataggio in questo browser non è leggibile. I dati originali
+            sono stati conservati: puoi scaricarli prima di ripartire con gli
+            esempi.
+          </p>
+          <a
+            className="outline-btn"
+            download="fidelity-salvataggio-originale.txt"
+            href={`data:text/plain;charset=utf-8,${encodeURIComponent(initialSave.raw)}`}
+          >
+            Scarica salvataggio originale
+          </a>
+          <button
+            className="primary-btn"
+            onClick={() => {
+              setState(createDemo());
+              setDamagedSave(false);
+            }}
+          >
+            Riparti dai dati dimostrativi
+          </button>
+          <small>
+            Il ripristino sostituisce il salvataggio locale. Non usare dati
+            reali nella demo.
+          </small>
+        </section>
+      </main>
+    );
+
   if (accessView)
     return (
       <ClientPortal
@@ -752,7 +815,13 @@ export default function App() {
           onClick={() => setMobileMenu(false)}
         />
       )}
-      <aside className={`sidebar ${mobileMenu ? "open" : ""}`}>
+      <aside
+        id="merchant-sidebar"
+        role={mobileMenu ? "dialog" : undefined}
+        aria-modal={mobileMenu || undefined}
+        aria-label="Menu del negozio"
+        className={`sidebar ${mobileMenu ? "open" : ""}`}
+      >
         <div className="sidebar-brand">
           <Brand />
           <span className="workspace-label">IL TUO SPAZIO</span>
@@ -776,7 +845,12 @@ export default function App() {
                     ? "active"
                     : ""
                 }
-                aria-current={page === item.id ? "page" : undefined}
+                aria-current={
+                  page === item.id ||
+                  (page === "customer" && item.id === "customers")
+                    ? "page"
+                    : undefined
+                }
                 onClick={() => navigate(item.id)}
               >
                 <item.icon size={19} strokeWidth={1.7} />
@@ -820,6 +894,8 @@ export default function App() {
               className="icon-btn mobile-menu"
               onClick={() => setMobileMenu(true)}
               aria-label="Apri menu"
+              aria-expanded={mobileMenu}
+              aria-controls="merchant-sidebar"
             >
               <Menu size={21} />
             </button>
@@ -858,6 +934,11 @@ export default function App() {
             <div className="inline-alert" role="alert">
               {storageWarning}
             </div>
+          )}
+          {error && !modal && page !== "rewards" && (
+            <p className="inline-alert" role="alert">
+              {error}
+            </p>
           )}
           <div className="page-heading">
             <div>

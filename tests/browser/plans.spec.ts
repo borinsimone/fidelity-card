@@ -223,9 +223,11 @@ for (const width of [320, 390, 1440])
       await page
         .getByRole("button", { name: "Apri menu", exact: true })
         .click();
-    await expect.poll(async () =>
-      Math.round((await page.locator(".sidebar").boundingBox())!.x),
-    ).toBe(0);
+    await expect
+      .poll(async () =>
+        Math.round((await page.locator(".sidebar").boundingBox())!.x),
+      )
+      .toBe(0);
     const compare = page
       .locator(".sidebar-bottom")
       .getByRole("button", { name: "Confronta pacchetti", exact: true });

@@ -9,15 +9,19 @@ import "@fontsource/manrope/latin-600.css";
 import "@fontsource/manrope/latin-700.css";
 import "@fontsource/manrope/latin-800.css";
 import App from "./App";
+import ErrorBoundary from "./ErrorBoundary";
 import { InstallProvider } from "./InstallButton";
 import "./styles.css";
 import "./access.css";
 import "./communications.css";
+import "./refinements.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <InstallProvider>
-      <App />
-    </InstallProvider>
+    <ErrorBoundary>
+      <InstallProvider>
+        <App />
+      </InstallProvider>
+    </ErrorBoundary>
   </React.StrictMode>,
 );

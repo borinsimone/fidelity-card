@@ -136,3 +136,14 @@ Tutti includono anagrafica essenziale, carta, QR, timbri, premi e registro delle
 Il comando Confronta pacchetti, in fondo alla barra laterale sopra il nome del titolare, apre due tab: Funzionalità e Prezzi. La prima mostra la matrice delle funzioni; la seconda riporta canoni e attivazione. I prezzi commerciali compaiono solo nella tab Prezzi: il selettore e il layout operativo rimangono senza importi commerciali. I controlli commerciali sono raccolti in fondo alla barra laterale, senza banner nell’area principale. Gli importi degli acquisti dimostrativi restano visibili perché fanno parte della gestione del cliente. Passando a un pacchetto che non include la schermata aperta si torna alla panoramica. La configurazione è centralizzata in `src/plans.ts` e il selettore in `src/PlanSelector.tsx`.
 
 Il selettore è uno strumento commerciale della demo, non un sistema di autorizzazione o fatturazione. La versione di produzione dovrà verificare lato server il pacchetto attivo per ogni attività.
+
+## Consegna commerciale locale
+
+Il proprietario ha scelto di mantenere questa fase locale: nessun account o servizio a pagamento viene attivato. La demo è presentabile; la produzione con dati reali è una fase distinta, descritta nel piano del primo cliente.
+
+- [Contesto prodotto e regole](PRODUCT.md)
+- [Design system](DESIGN.md)
+- [Guida alla presentazione e al recupero](docs/presentazione.md)
+- [Base gratuita, limiti e attivazione del primo cliente](docs/primo-cliente.md)
+
+La rifinitura include recupero non distruttivo dei salvataggi danneggiati, fallback agli errori di rendering, menu mobile con gestione di focus/Escape, tab delle comunicazioni da tastiera, contrasto dei testi operativi e controlli touch. I salvataggi non leggibili non vengono sostituiti automaticamente: è possibile scaricare l'originale e scegliere il ripristino.

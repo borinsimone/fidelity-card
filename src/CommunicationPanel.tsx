@@ -83,9 +83,14 @@ function ConfirmSimulation({
     return () => ref.current?.close();
   }, []);
   return (
-    <dialog ref={ref} className="dialog" onCancel={onClose}>
+    <dialog
+      ref={ref}
+      className="dialog"
+      aria-labelledby="simulation-title"
+      onCancel={onClose}
+    >
       <div className="dialog-header">
-        <h2>Conferma simulazione</h2>
+        <h2 id="simulation-title">Conferma simulazione</h2>
         <button
           className="icon-btn"
           onClick={onClose}
@@ -315,6 +320,30 @@ export default function Communications({
             key={item.id}
             id={`tab-${item.id}`}
             role="tab"
+            tabIndex={tab === item.id ? 0 : -1}
+            onKeyDown={(event) => {
+              const tabs = [
+                "messages",
+                "templates",
+                "automations",
+                "history",
+              ] as const;
+              const index = tabs.indexOf(item.id);
+              const next =
+                event.key === "Home"
+                  ? 0
+                  : event.key === "End"
+                    ? 3
+                    : event.key === "ArrowRight"
+                      ? (index + 1) % 4
+                      : event.key === "ArrowLeft"
+                        ? (index + 3) % 4
+                        : -1;
+              if (next < 0) return;
+              event.preventDefault();
+              selectTab(tabs[next]);
+              document.getElementById(`tab-${tabs[next]}`)?.focus();
+            }}
             aria-selected={tab === item.id}
             aria-controls={`comms-${item.id}`}
             onClick={() => selectTab(item.id)}
