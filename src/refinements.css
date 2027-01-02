@@ -1,18 +1,18 @@
 :root {
-  --muted: #5c6b5c;
-  --text-secondary: #58674f;
+  --muted: #646676;
+  --text-secondary: #5e607d;
 }
 ::selection {
-  background: #d3ed9c;
-  color: #23392d;
+  background: #e0e2fa;
+  color: #30324f;
 }
 input,
 textarea {
-  caret-color: #344a2a;
+  caret-color: #3d406e;
 }
 input::placeholder,
 textarea::placeholder {
-  color: #64705f;
+  color: #6a6c7e;
   opacity: 1;
 }
 .stat-card > span:not(.stat-icon),
@@ -35,22 +35,13 @@ textarea::placeholder {
   color: var(--text-secondary);
 }
 .activity-icon {
-  color: #52683b;
+  color: #575c9e;
 }
 .activity-icon svg {
   color: inherit;
 }
 .badge {
-  color: #4e6042;
-}
-.standalone .customer-welcome p,
-.standalone .customer-welcome .eyebrow,
-.standalone .customer-qr p,
-.standalone .member-id,
-.standalone .consumer-disclaimer,
-.demo-device-note,
-.standalone .reward-progress p {
-  color: #57664c;
+  color: #55587e;
 }
 .stat-card strong,
 .customer-loyalty-summary strong,

@@ -1,6 +1,9 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Check, Download, Mail, QrCode, Smartphone } from "lucide-react";
 import QRCode from "qrcode";
+import { ShopHeader } from "./CustomerCard";
+import ShopLogo from "./ShopLogo";
+import { brand } from "./brand.mjs";
 import type { Customer, Settings } from "./model.mjs";
 
 const SESSION_KEY = "fidelity-demo-client";
@@ -79,26 +82,11 @@ export function ClientPortal({
           className="portal-panel"
           aria-label="Accesso alla carta cliente"
         >
-          <div className="portal-shop">
-            <span
-              className="shop-monogram"
-              style={{ background: settings.accent }}
-            >
-              {settings.initials}
-            </span>
-            <span>{settings.name}</span>
-          </div>
+          <ShopHeader name={settings.name} />
           {pending ? (
             <>
-              <span className="portal-illustration">
-                <Mail size={33} strokeWidth={1.5} />
-              </span>
-              <span className="eyebrow">ACCESSO DIMOSTRATIVO</span>
-              <h1>
-                Un link.
-                <br />
-                La tua carta.
-              </h1>
+              <Mail className="portal-hero" size={56} strokeWidth={1.2} />
+              <h1>Controlla la posta</h1>
               <p>
                 Nel servizio reale, riceverai un link personale all’indirizzo{" "}
                 <strong>{email.trim().toLowerCase()}</strong>. Aprendolo, potrai
@@ -129,15 +117,8 @@ export function ClientPortal({
             </>
           ) : (
             <>
-              <span className="portal-illustration">
-                <SparkleMark />
-              </span>
-              <span className="eyebrow">LA TUA RACCOLTA, SEMPRE CON TE</span>
-              <h1>
-                Ogni visita
-                <br />
-                ti avvicina al premio<span>.</span>
-              </h1>
+              <ShopLogo size={132} className="portal-hero" />
+              <h1>La tua carta fedeltà</h1>
               <p>
                 Inserisci l’email associata alla carta per ricevere il tuo link
                 di accesso.
@@ -188,33 +169,19 @@ export function ClientPortal({
             </>
           )}
           <div className="portal-disclaimer">
-            Demo con dati fittizi. Nessuna email reale e nessuna autenticazione
-            di produzione.
+            {brand.adultsOnly && (
+              <p>
+                <b>18+</b> Servizio riservato ai maggiorenni.
+              </p>
+            )}
+            <p>Demo con dati fittizi: nessuna email viene inviata.</p>
           </div>
         </section>
       )}
       <div className="portal-powered">
-        La tua prossima visita inizia qui. <strong>fidelity.</strong>
+        Realizzato con <strong>fidelity.</strong>
       </div>
     </div>
-  );
-}
-
-function SparkleMark() {
-  return (
-    <svg
-      width="40"
-      height="40"
-      viewBox="0 0 40 40"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M20 3C20 14 26 20 37 20C26 20 20 26 20 37C20 26 14 20 3 20C14 20 20 14 20 3Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-    </svg>
   );
 }
 
@@ -233,7 +200,7 @@ export function MerchantQr({
       width: 720,
       margin: 3,
       errorCorrectionLevel: "M",
-      color: { dark: "#26332d", light: "#ffffff" },
+      color: { dark: "#0b0c22", light: "#ffffff" },
     })
       .then((data) => {
         if (active) setQr(data);
@@ -311,9 +278,8 @@ export function MerchantQr({
       </div>
       <div className="rules-note">
         <p>
-          Il link via email è simulato in questa demo. I dati restano in questo
-          browser. L’indirizzo localhost non è raggiungibile da un altro
-          dispositivo.
+          Il link via email è simulato in questa demo e i dati restano in questo
+          browser.
         </p>
       </div>
     </section>

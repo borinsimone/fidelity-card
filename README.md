@@ -1,6 +1,6 @@
 # Fidelity — demo carta fedeltà digitale
 
-Una demo interattiva, neutra e senza riferimenti a settori specifici, da mostrare ai potenziali clienti. Il negoziante gestisce clienti, timbri e premi; il cliente ritrova la carta tramite QR e un percorso dimostrativo di accesso via email. La grafica è configurata nel progetto, senza editor nel pannello del negoziante.
+Una demo interattiva da mostrare ai potenziali clienti, ora vestita per **Drip Lab Store** (Rivarolo Canavese). Nome, premio, indirizzo e avviso 18+ stanno in `src/brand.mjs`; il marchio in `src/ShopLogo.tsx` è un ridisegno provvisorio, da sostituire con il file originale. Prima di mostrarla leggi [i limiti del settore svapo](docs/settore-svapo.md). Il negoziante gestisce clienti, timbri e premi; il cliente ritrova la carta tramite QR e un percorso dimostrativo di accesso via email. La grafica è configurata nel progetto, senza editor nel pannello del negoziante.
 
 ## Demo pubblica
 
@@ -87,7 +87,7 @@ Per un hosting statico o Vercel:
 - Comando di build: `npm run build`
 - Cartella da pubblicare: `dist`
 
-Pannello e carta usano la stessa pagina; il portale cliente usa `?view=access` e l'anteprima del negoziante usa `?view=card&client=...`, quindi non servono regole di riscrittura per route annidate. Per impostare una diversa identità visiva aggiorna `createDemo()` in `src/model.mjs`, poi ripristina i dati locali della demo. Il salvataggio sulla Home dipende da browser e sistema operativo; per l'uso da telefono serve un indirizzo HTTPS raggiungibile.
+Pannello e carta usano la stessa pagina; il portale cliente usa `?view=access` e l'anteprima del negoziante usa `?view=card&client=...`, quindi non servono regole di riscrittura per route annidate. Per impostare una diversa identità visiva aggiorna `src/brand.mjs`, `src/ShopLogo.tsx` e i colori in `src/customer.css` e `src/theme.css`, poi ripristina i dati locali della demo. Il salvataggio sulla Home dipende da browser e sistema operativo; per l'uso da telefono serve un indirizzo HTTPS raggiungibile.
 
 ## Struttura
 
@@ -98,7 +98,9 @@ Pannello e carta usano la stessa pagina; il portale cliente usa `?view=access` e
 - `src/communications.mjs`: segmenti, simulatore, calendari e deduplicazione.
 - `src/ContactFields.tsx`: dati dei clienti e preferenze WhatsApp.
 - `src/model.mjs`: regole della raccolta e validazione dei dati salvati.
-- `src/styles.css`: layout responsive e identità visiva.
+- `src/brand.mjs`: dati del negozio per cui è vestita la demo.
+- `src/CustomerCard.tsx`, `src/customer.css`: carta e vista del cliente.
+- `src/styles.css`: layout responsive del pannello; `src/theme.css`: colori del pannello.
 - `tests/model.test.mjs`: verifiche del dominio.
 - `tests/browser/demo.spec.ts`: verifiche dell'interfaccia.
 

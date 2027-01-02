@@ -18,30 +18,30 @@
 .comms-channel {
   flex-wrap: wrap;
   font-size: 15px;
-  color: #35523d;
+  color: #46486e;
 }
 .comms-channel > svg {
-  color: #62874c;
+  color: #7478b3;
 }
 .comms-demo-badge,
 .comms-local-badge {
   display: inline-block;
   font-size: 12px;
   line-height: 1.6;
-  background: #edf2e4;
-  color: #74875f;
+  background: #efeff8;
+  color: #7b7ea4;
   padding: 4px 8px;
   border-radius: 5px;
 }
 .comms-demo-notice {
   font-size: 13px;
   line-height: 1.8;
-  color: #829071;
+  color: #8889a3;
   margin-bottom: 25px;
 }
 .comms-requirements {
   padding: 20px;
-  border: 1px solid #dfe7d3;
+  border: 1px solid #e2e3f0;
   border-radius: 10px;
   background: #fff;
   margin-bottom: 15px;
@@ -51,18 +51,18 @@
 }
 .comms-requirements p {
   font-size: 14px;
-  color: #7a8a68;
+  color: #8082a1;
   line-height: 1.9;
   margin: 8px 0;
 }
 .comms-requirements a {
   font-size: 13px;
-  color: #62834d;
+  color: #7175ae;
 }
 .comms-tabs {
   display: flex;
   gap: 7px;
-  border-bottom: 1px solid #e1e8d8;
+  border-bottom: 1px solid #e4e4ef;
   margin-bottom: 24px;
   overflow-x: auto;
 }
@@ -75,17 +75,17 @@
   border-bottom: 2px solid transparent;
   font-size: 14px;
   font-weight: 500;
-  color: #8b977d;
+  color: #9092a7;
   white-space: nowrap;
 }
 .comms-tabs > button[aria-selected="true"] {
-  color: #3d5a31;
-  border-bottom-color: #84a664;
+  color: #484d8a;
+  border-bottom-color: #9598c4;
 }
 .comms-tabs > button > span {
   padding: 1px 6px;
   border-radius: 4px;
-  background: #e7eedb;
+  background: #eaeaf5;
   font-size: 12px;
 }
 .comms-editor-grid {
@@ -112,7 +112,7 @@
 }
 .comms-section-heading > span {
   font-size: 12px;
-  color: #96a582;
+  color: #9c9db9;
 }
 .comms-form > .field-label {
   margin-bottom: 22px;
@@ -126,7 +126,7 @@
   width: 100%;
   font-size: 14px;
   padding: 13px 32px 13px 12px;
-  color: #617650;
+  color: #686c9b;
 }
 .comms-form textarea {
   resize: vertical;
@@ -141,20 +141,20 @@
 }
 .comms-variables button {
   padding: 6px 9px;
-  background: #f0f5e8;
-  border: 1px solid #e1e9d4;
-  color: #7c9164;
+  background: #f2f2fa;
+  border: 1px solid #e4e5f2;
+  color: #8587ac;
   font-family: inherit;
   border-radius: 5px;
   font-size: 12px;
 }
 .comms-variables button:hover {
-  background: #e2edcf;
+  background: #e7e8f6;
 }
 .comms-helper {
   font-size: 12px;
   line-height: 1.9;
-  color: #879876;
+  color: #8f91ac;
   margin-bottom: 23px;
 }
 .comms-recipient-summary {
@@ -162,21 +162,21 @@
   align-items: center;
   gap: 9px;
   padding: 13px 14px;
-  background: #f3f7ec;
+  background: #f5f5fb;
   border-radius: 9px;
   margin: 0 0 19px;
   font-size: 13px;
-  color: #7e9267;
+  color: #8789ab;
 }
 .comms-recipient-summary strong {
   font-weight: 500;
-  color: #657f4d;
+  color: #6f73aa;
 }
 .comms-recipient-summary .text-btn {
   margin-left: auto;
 }
 .comms-recipient-list {
-  border: 1px solid #e7eddf;
+  border: 1px solid #eaebf3;
   border-radius: 8px;
   max-height: 250px;
   overflow: auto;
@@ -188,7 +188,7 @@
   gap: 12px;
   justify-content: space-between;
   padding: 12px 14px;
-  border-bottom: 1px solid #edf2e6;
+  border-bottom: 1px solid #eff0f7;
   font-size: 13px;
 }
 .comms-recipient-list > div:last-child {
@@ -197,17 +197,17 @@
 .comms-recipient-list small {
   display: block;
   font-size: 11px;
-  color: #92a17d;
+  color: #989ab5;
   margin-top: 5px;
 }
 .comms-recipient-list > p {
   padding: 15px;
   font-size: 13px;
-  color: #8a9b75;
+  color: #9193b1;
 }
 .comms-customer-selection {
   padding: 12px 14px;
-  border: 1px solid #e1e9d7;
+  border: 1px solid #e5e6f1;
   border-radius: 8px;
   margin: 0 0 18px;
   max-height: 245px;
@@ -216,7 +216,7 @@
 .comms-customer-selection legend {
   font-size: 12px;
   padding: 0 5px;
-  color: #849773;
+  color: #8d8fab;
 }
 .comms-customer-selection > label {
   display: flex;
@@ -227,7 +227,7 @@
 }
 .comms-customer-selection small {
   display: block;
-  color: #91a07e;
+  color: #9899b4;
   margin-top: 4px;
   font-size: 11px;
 }
@@ -243,7 +243,7 @@
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 12px;
-  color: #647a51;
+  color: #6c6f9f;
 }
 .comms-send-mode label,
 .comms-check {
@@ -251,12 +251,12 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #849773;
+  color: #8d8fab;
 }
 .communications input[type="checkbox"],
 .communications input[type="radio"],
 .contact-optin input {
-  accent-color: #6a8b4e;
+  accent-color: #787db6;
   width: 16px;
   height: 16px;
   flex-shrink: 0;
@@ -267,7 +267,7 @@
   justify-content: flex-end;
   gap: 9px;
   flex-wrap: wrap;
-  border-top: 1px solid #e7edde;
+  border-top: 1px solid #e9eaf4;
   padding-top: 21px;
 }
 .comms-form-actions .primary-btn,
@@ -279,9 +279,9 @@
   position: sticky;
   top: 24px;
   padding: 22px;
-  border: 1px solid #e1e7d8;
+  border: 1px solid #e4e4ef;
   border-radius: 12px;
-  background: #f0f4e9;
+  background: #f2f2f9;
 }
 .comms-preview > h2 {
   font-size: 15px;
@@ -308,22 +308,22 @@
   background: #fff;
   font-size: 12px;
   font-weight: 500;
-  border-bottom: 1px solid #e2e8d9;
+  border-bottom: 1px solid #e5e5ef;
 }
 .comms-chat-header > span {
   height: 32px;
   width: 32px;
-  background: #d3ed9c;
+  background: #e0e2fa;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #50683a;
+  color: #565a9e;
   font-size: 13px;
 }
 .comms-chat-header small {
   display: block;
   font-size: 10px;
-  color: #9da98b;
+  color: #a2a3bb;
   margin-top: 3px;
   font-weight: 400;
 }
@@ -359,7 +359,7 @@
 .comms-history > .comms-section-heading {
   padding: 22px 24px;
   margin: 0;
-  border-bottom: 1px solid #edf1e8;
+  border-bottom: 1px solid #eff0f6;
 }
 .comms-saved-row {
   display: flex;
@@ -367,7 +367,7 @@
   justify-content: space-between;
   gap: 18px;
   padding: 22px 24px;
-  border-bottom: 1px solid #edf1e8;
+  border-bottom: 1px solid #eff0f6;
 }
 .comms-saved-row:last-child {
   border-bottom: 0;
@@ -383,12 +383,12 @@
 .comms-saved-row p {
   font-size: 12px;
   line-height: 1.9;
-  color: #8b9b78;
+  color: #9293af;
   margin: 6px 0 10px;
 }
 .comms-saved-row small {
   font-size: 11px;
-  color: #91a17d;
+  color: #989ab5;
 }
 .comms-saved-row .comms-template-text {
   max-width: 700px;
@@ -411,16 +411,16 @@
 .comms-status-label {
   display: inline-block;
   padding: 4px 7px;
-  background: #f0f2ed;
-  color: #8b957f;
+  background: #f1f1f5;
+  color: #8f90a3;
   font-size: 11px;
   line-height: 1.6;
   border-radius: 5px;
 }
 .comms-status-label.scheduled,
 .comms-status-label.enabled {
-  background: #e9f2da;
-  color: #7a925e;
+  background: #edeef9;
+  color: #8487b2;
 }
 .comms-status-label.simulated {
   background: #e7eff5;
@@ -433,7 +433,7 @@
 }
 .comms-empty {
   text-align: center;
-  color: #a0af8d;
+  color: #a6a8c2;
   padding: 40px 20px;
 }
 .comms-empty p {
@@ -459,17 +459,17 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  color: #82966d;
+  color: #8b8ead;
   font-size: 12px;
 }
 .comms-simulate input,
 .comms-history-filters > input {
   padding: 11px 12px;
   font-size: 14px;
-  border: 1px solid #dfe7d5;
+  border: 1px solid #e3e4ef;
   border-radius: 8px;
   background: #fff;
-  color: #678052;
+  color: #7174a6;
   min-width: 0;
 }
 .comms-simulate > .outline-btn {
@@ -496,8 +496,8 @@
   height: 36px;
   display: grid;
   place-items: center;
-  background: #f0f5e8;
-  color: #8da86a;
+  background: #f2f2fa;
+  color: #9a9cc5;
   border-radius: 10px;
 }
 .comms-automation-card h2 {
@@ -506,7 +506,7 @@
   margin-bottom: 6px;
 }
 .comms-automation-card > p {
-  color: #92a17c;
+  color: #9799b6;
   font-size: 13px;
   line-height: 1.8;
   margin-bottom: 22px;
@@ -516,12 +516,12 @@
   gap: 10px;
   align-items: center;
   font-size: 12px;
-  color: #8b9d73;
+  color: #9295b4;
   margin-top: 12px;
   line-height: 1.8;
 }
 .comms-automation-card .comms-row-actions {
-  border-top: 1px solid #e9eee1;
+  border-top: 1px solid #ebecf4;
   padding-top: 20px;
   margin-top: 24px;
 }
@@ -550,7 +550,7 @@
   font-size: 13px;
 }
 .comms-history-item {
-  border-top: 1px solid #e9eee2;
+  border-top: 1px solid #ebebf4;
 }
 .comms-history-item > summary {
   cursor: pointer;
@@ -572,7 +572,7 @@
   display: block;
   font-size: 12px;
   line-height: 1.8;
-  color: #8b9c76;
+  color: #9295b2;
   margin-top: 6px;
 }
 .comms-history-item summary > span:last-child {
@@ -581,7 +581,7 @@
 .comms-history-item time {
   display: block;
   font-size: 11px;
-  color: #9baa87;
+  color: #a1a3bd;
   margin-bottom: 8px;
 }
 .comms-history-detail {
@@ -590,14 +590,14 @@
 .comms-history-detail > span,
 .comms-history-detail > small {
   font-size: 12px;
-  color: #94a580;
+  color: #9b9eba;
   line-height: 1.9;
 }
 .comms-history-detail > p {
   font-size: 14px;
   line-height: 1.9;
-  color: #6b8255;
-  background: #f5f8ee;
+  color: #7478a6;
+  background: #f6f6fc;
   border-radius: 8px;
   padding: 15px;
   margin: 14px 0;
@@ -622,9 +622,9 @@
   gap: 10px;
   padding: 15px;
   border-radius: 8px;
-  background: #f3f7eb;
+  background: #f4f5fb;
   font-size: 13px;
-  color: #6e8657;
+  color: #787ba9;
   line-height: 1.7;
   margin-bottom: 18px;
 }
@@ -634,13 +634,13 @@
 .contact-optin small {
   display: block;
   font-size: 11px;
-  color: #94a17f;
+  color: #999bb5;
   margin-top: 7px;
 }
 .contact-consent-date {
   font-size: 11px;
   line-height: 1.8;
-  color: #91a07c;
+  color: #9799b4;
   margin-top: -6px;
   margin-bottom: 18px;
 }

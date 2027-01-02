@@ -1,0 +1,149 @@
+/* Merchant panel: calm working surfaces, with the shop's night as the frame. */
+:root {
+  --indigo: #3b3fd8;
+  --night: #0f1029;
+}
+.sidebar {
+  background: var(--night);
+  border-right: 0;
+  color: #fff;
+}
+.sidebar .brand {
+  font-size: 21px;
+  letter-spacing: -0.9px;
+}
+.sidebar .brand-symbol {
+  width: 26px;
+  height: 26px;
+  font-size: 24px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--night);
+}
+.sidebar .brand-symbol > span,
+.sidebar .brand-symbol + span .brand-period {
+  background: #ff3fa4;
+}
+.sidebar .brand-symbol + span .brand-period {
+  background: none;
+  color: #ff6db9;
+}
+.sidebar-brand {
+  order: 0;
+  padding: 0 12px 22px;
+}
+.shop-selector {
+  background: #1b1d42;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px;
+}
+.shop-avatar {
+  background: none;
+  width: auto;
+  height: auto;
+}
+.shop-selector small,
+.account small,
+.sidebar .plan-selector label {
+  color: #b3b6dc;
+}
+.sidebar nav > button,
+.sidebar-help,
+.sidebar-plans {
+  color: #cfd1ee;
+  background: none;
+}
+.sidebar nav > button:hover,
+.sidebar-help:hover,
+.sidebar-plans:hover {
+  background: #1b1d42;
+  color: #fff;
+}
+.sidebar nav > button.active {
+  background: #2c2f78;
+  color: #fff;
+}
+.nav-count {
+  background: #ffffff1f;
+  color: #fff;
+}
+.sidebar .plan-selector select {
+  background-color: #1b1d42;
+  border-color: #474a86;
+  color: #fff;
+}
+.account {
+  border-color: #2b2e5c;
+}
+.account-avatar {
+  background: #2c2f78;
+  color: #fff;
+}
+.sidebar :focus-visible {
+  outline-color: #9dbbff;
+}
+.primary-btn,
+.primary-btn svg {
+  color: #fff;
+}
+.primary-btn {
+  background: var(--indigo);
+  box-shadow: none;
+}
+.primary-btn:hover {
+  background: #2c30b8;
+}
+.stat-card > strong {
+  font-family: "Manrope", sans-serif;
+}
+.mini-dots .full {
+  background: linear-gradient(#5a5ff0, #9a4df0);
+}
+.badge-ready,
+.redeem-btn {
+  background: #fde4f1;
+  border-color: #f6b6d7;
+  color: #98145c;
+}
+.redeem-btn:hover {
+  background: #fbd0e6;
+}
+.toast {
+  background: var(--night);
+}
+.adults-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #98145c;
+}
+.primary-btn,
+.client-page .primary-btn {
+  border: 0;
+}
+.dialog .adults-note {
+  margin: 0 0 20px;
+}
+.customer-loyalty-summary progress {
+  accent-color: #7a4df0;
+}
+.customer-loyalty-summary progress::-webkit-progress-value {
+  background: #7a4df0;
+}
+.customer-loyalty-summary progress::-moz-progress-bar {
+  background: #7a4df0;
+}
+.analytics-bar-fill {
+  background: #c5c6f4;
+}
+.analytics-bars > button.selected .analytics-bar-fill,
+.analytics-bars > button:hover .analytics-bar-fill {
+  background: var(--indigo);
+}
+.analytics-product-track > span {
+  background: #7a4df0;
+}

@@ -6,7 +6,11 @@ Pubblico: personale al banco. Priorità: trovare il cliente e completare un'oper
 
 ## Identità
 
-DM Sans per contenuti e controlli; Manrope per titoli. Superfici bianche su fondo chiaro, verde scuro per azioni principali, lime per raccolta e selezione. Bordi leggeri, ombre limitate e icone Lucide coerenti. I numeri che rappresentano importi e conteggi usano cifre tabulari.
+La vista del cliente porta il marchio del negozio: fondo notte `#0b0c22`, gradiente blu, viola e magenta preso dal logo, titoli in Unbounded. I timbri sono gocce che vanno dal blu al magenta lungo la raccolta; il timbro appena aggiunto cade sulla carta. Il gradiente è riservato a carta, premio pronto e azione principale del cliente.
+
+Il pannello resta una superficie di lavoro: fondo chiaro, sidebar notte, indaco `#3b3fd8` per le azioni, magenta chiaro solo per il premio pronto. DM Sans per contenuti e controlli, Manrope per titoli. Icone Lucide e cifre tabulari.
+
+Il telefono nella panoramica mostra lo stesso layout del telefono reale, ridotto con `zoom`: non creare misure separate.
 
 ## Composizione
 

@@ -6,17 +6,17 @@
   display: block;
   font-size: 11px;
   font-weight: 500;
-  color: #64715e;
+  color: #6a6b81;
   margin: 0 0 8px 3px;
 }
 .plan-selector select {
   width: 100%;
   min-width: 0;
   padding: 10px 8px;
-  border: 1px solid #dfe6dc;
+  border: 1px solid #e3e4eb;
   border-radius: 8px;
   background: #fff;
-  color: #354d35;
+  color: #424562;
   font: inherit;
   font-size: 12px;
 }
@@ -41,11 +41,11 @@
 .plan-comparison th,
 .plan-comparison td {
   padding: 14px 10px;
-  border-bottom: 1px solid #e6ebe2;
+  border-bottom: 1px solid #e9e9f0;
 }
 .plan-comparison thead th {
   text-align: center;
-  background: #f6f8f2;
+  background: #f6f7fb;
   font-weight: 500;
 }
 .plan-comparison thead th:first-child {
@@ -57,7 +57,7 @@
 }
 .plan-comparison td {
   text-align: center;
-  color: #5a7948;
+  color: #676ba7;
 }
 .plan-comparison td svg {
   vertical-align: middle;
@@ -65,14 +65,14 @@
 .plan-comparison p {
   font-size: 12px;
   line-height: 1.7;
-  color: #64715e;
+  color: #6a6b81;
   margin-top: 18px;
 }
 .profile-customer-email {
   display: block;
   font-size: 12px;
   font-weight: 400;
-  color: #64715e;
+  color: #6a6b81;
   margin-top: 6px;
   overflow-wrap: anywhere;
 }
@@ -91,19 +91,19 @@
 .plan-comparison-tabs {
   display: flex;
   gap: 6px;
-  border-bottom: 1px solid #e6ebe2;
+  border-bottom: 1px solid #e9e9f0;
   margin-bottom: 20px;
 }
 .plan-comparison-tabs button {
   padding: 11px 16px;
   background: transparent;
-  color: #64715e;
+  color: #6a6b81;
   border-bottom: 2px solid transparent;
   font-size: 13px;
 }
 .plan-comparison-tabs button[aria-selected="true"] {
-  color: #294a32;
-  border-bottom-color: #527b46;
+  color: #3b3e6e;
+  border-bottom-color: #676bab;
   font-weight: 600;
 }
 .plan-price-grid {
@@ -114,9 +114,9 @@
 .plan-price-card {
   min-width: 0;
   padding: 20px 16px;
-  border: 1px solid #e1e7db;
+  border: 1px solid #e4e4ed;
   border-radius: 10px;
-  background: #fafbf8;
+  background: #fafafc;
 }
 .plan-price-card h3 {
   font-size: 13px;
@@ -134,18 +134,18 @@
 .plan-price-monthly strong {
   font-size: 30px;
   letter-spacing: -0.6px;
-  color: #294a32;
+  color: #3b3e6e;
   font-variant-numeric: tabular-nums;
 }
 .plan-price-monthly span {
   font-size: 11px;
-  color: #64715e;
+  color: #6a6b81;
 }
 .plan-price-card .plan-price-setup {
   padding: 13px 0;
   margin: 0;
-  border-top: 1px solid #e1e7db;
-  border-bottom: 1px solid #e1e7db;
+  border-top: 1px solid #e4e4ed;
+  border-bottom: 1px solid #e4e4ed;
   font-size: 12px;
 }
 .plan-price-setup small {
@@ -185,11 +185,11 @@
   padding: 12px;
   margin: 0 0 14px;
   border-radius: 8px;
-  background: #f0f4eb;
-  color: #3e5b35;
+  background: #f2f2f8;
+  color: #4b4f85;
   font-size: 13px;
   text-align: left;
 }
 .sidebar-plans:hover {
-  background: #e5eddc;
+  background: #e9eaf4;
 }

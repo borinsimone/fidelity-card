@@ -1,36 +1,36 @@
-/** Neutral sample sales. They never award stamps or overwrite customer data. */
+/** Generic, unbranded shop articles. They never award stamps or overwrite customer data. */
 export function demoPurchases(customers) {
   const ids = ["sofia", "luca", "elena", "marco", "anna", "davide"];
   const catalog = [
     {
-      name: "Articolo Essenziale",
-      sku: "ART-001",
+      name: "Liquido pronto 10 ml",
+      sku: "LIQ-001",
       productId: "demo-product-1",
-      unitPriceCents: 1490,
+      unitPriceCents: 590,
     },
     {
-      name: "Articolo Plus",
-      sku: "ART-002",
+      name: "Kit resistenze di ricambio",
+      sku: "RES-001",
       productId: "demo-product-2",
-      unitPriceCents: 2490,
+      unitPriceCents: 1290,
     },
     {
-      name: "Accessorio Standard",
-      sku: "ACC-001",
+      name: "Base neutra 50 ml",
+      sku: "BAS-001",
       productId: "demo-product-3",
-      unitPriceCents: 790,
+      unitPriceCents: 890,
     },
     {
-      name: "Kit Completo",
-      sku: "KIT-001",
+      name: "Dispositivo pod ricaricabile",
+      sku: "POD-001",
       productId: "demo-product-4",
-      unitPriceCents: 3990,
+      unitPriceCents: 3490,
     },
     {
-      name: "Servizio Personalizzato",
-      sku: "SRV-001",
+      name: "Batteria ricaricabile",
+      sku: "BAT-001",
       productId: "demo-product-5",
-      unitPriceCents: 1000,
+      unitPriceCents: 990,
     },
   ];
   return customers.flatMap((customer) => {

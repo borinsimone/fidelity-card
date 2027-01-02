@@ -4,7 +4,6 @@ import {
   useId,
   useState,
   type FormEvent,
-  type CSSProperties,
   type ReactNode,
 } from "react";
 import {
@@ -28,13 +27,13 @@ import {
   Settings2,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Stamp,
   Users,
   X,
 } from "lucide-react";
-import QRCode from "qrcode";
-import InstallButton from "./InstallButton";
+import CustomerExperience from "./CustomerCard";
+import ShopLogo from "./ShopLogo";
+import { brand } from "./brand.mjs";
 import { loadDemo } from "./demoStorage.mjs";
 import { ClientPortal, MerchantQr } from "./Access";
 import Communications from "./CommunicationPanel";
@@ -120,171 +119,6 @@ function Brand({ compact = false }: { compact?: boolean }) {
         <span>
           fidelity<span className="brand-period">.</span>
         </span>
-      )}
-    </div>
-  );
-}
-
-function LoyaltyCard({
-  customer,
-  settings,
-}: {
-  customer: Customer;
-  settings: Settings;
-}) {
-  return (
-    <div
-      className={`loyalty-card ${settings.style}`}
-      style={{ "--card-accent": settings.accent } as CSSProperties}
-    >
-      <div className="card-orbit orbit-one" />
-      <div className="card-orbit orbit-two" />
-      <div className="card-brand">
-        <span className="shop-monogram">{settings.initials}</span>
-        <span>
-          {settings.name}
-          <small>LA TUA CARTA FEDELTÀ</small>
-        </span>
-        <Sparkles size={21} />
-      </div>
-      <div className="card-progress">
-        <span>{customer.stamps.toString().padStart(2, "0")}</span>
-        <div>
-          timbri raccolti<small>su {customer.target} per il tuo premio</small>
-        </div>
-      </div>
-      <div
-        className="stamp-grid"
-        style={{
-          gridTemplateColumns: `repeat(${customer.target <= 8 ? 4 : customer.target === 9 ? 3 : 4}, 1fr)`,
-        }}
-        aria-label={`${customer.stamps} timbri su ${customer.target}`}
-      >
-        {Array.from({ length: customer.target }, (_, i) => (
-          <span
-            className={`stamp ${i < customer.stamps ? "filled" : ""}`}
-            key={i}
-          >
-            {i < customer.stamps ? (
-              <Sparkles size={22} strokeWidth={1.6} />
-            ) : (
-              <span>{i + 1}</span>
-            )}
-          </span>
-        ))}
-      </div>
-      <div className="card-bottom">
-        <span>{customer.name}</span>
-        <span>MEMBER</span>
-      </div>
-    </div>
-  );
-}
-
-function CustomerExperience({
-  customer,
-  settings,
-  standalone = false,
-  onBack,
-  backLabel = "Torna al pannello",
-}: {
-  customer: Customer;
-  settings: Settings;
-  standalone?: boolean;
-  onBack?: () => void;
-  backLabel?: string;
-}) {
-  const [qr, setQr] = useState("");
-  const [qrError, setQrError] = useState(false);
-  const ready = customer.stamps >= customer.target;
-  useEffect(() => {
-    let active = true;
-    setQrError(false);
-    QRCode.toDataURL(cardUrl(customer.id), {
-      width: 220,
-      margin: 1,
-      color: { dark: "#26332d", light: "#ffffff" },
-      errorCorrectionLevel: "M",
-    })
-      .then((value) => {
-        if (active) setQr(value);
-      })
-      .catch(() => {
-        if (active) setQrError(true);
-      });
-    return () => {
-      active = false;
-    };
-  }, [customer.id]);
-  return (
-    <div className={`customer-experience ${standalone ? "standalone" : ""}`}>
-      {standalone && (
-        <div className="customer-topbar">
-          <Brand />
-          <button className="icon-btn" onClick={onBack} aria-label={backLabel}>
-            <X size={20} />
-          </button>
-        </div>
-      )}
-      <div className="customer-welcome">
-        <span className="eyebrow">
-          CIAO, {customer.name.split(" ")[0].toUpperCase()}
-        </span>
-        <h2>
-          Ogni visita
-          <br />
-          vale qualcosa<span>.</span>
-        </h2>
-        <p>Un piccolo gesto. Un motivo per tornare.</p>
-      </div>
-      <LoyaltyCard customer={customer} settings={settings} />
-      <div className={`reward-progress ${ready ? "ready" : ""}`}>
-        <span className="reward-icon">
-          {ready ? <Check size={19} /> : <Gift size={19} />}
-        </span>
-        <div>
-          <strong>
-            {ready
-              ? "Il tuo premio ti aspetta!"
-              : `Ancora ${customer.target - customer.stamps} ${customer.target - customer.stamps === 1 ? "timbro" : "timbri"} al premio`}
-          </strong>
-          <p>{customer.reward}</p>
-        </div>
-      </div>
-      <div className="customer-qr">
-        {qr ? (
-          <img
-            src={qr}
-            width={110}
-            height={110}
-            alt="Codice QR dimostrativo della carta cliente"
-          />
-        ) : (
-          <div className="qr-loading">
-            {qrError ? "QR non disponibile" : "Preparazione QR…"}
-          </div>
-        )}
-        <div>
-          <strong>La tua carta, sempre con te.</strong>
-          <p>
-            Mostra il codice al personale
-            <br />
-            per raccogliere un timbro.
-          </p>
-          <span className="member-id">
-            ID · {customer.id.slice(0, 8).toUpperCase()}
-          </span>
-        </div>
-      </div>
-      <p className="consumer-disclaimer">
-        <ShieldCheck size={13} /> Demo con dati fittizi · Nessun premio reale
-      </p>
-      {standalone && <InstallButton />}
-      {standalone && (
-        <div className="demo-device-note">
-          Questa demo salva i dati soltanto in questo browser. Il QR apre la
-          carta dimostrativa; non assegna timbri.
-        </div>
       )}
     </div>
   );
@@ -757,6 +591,7 @@ export default function App() {
           <CustomerExperience
             customer={customer}
             settings={state.settings}
+            cardUrl={cardUrl(customer.id)}
             standalone
             onBack={onSignOut}
             backLabel="Esci dalla carta"
@@ -793,12 +628,13 @@ export default function App() {
           <CustomerExperience
             customer={selected}
             settings={state.settings}
+            cardUrl={cardUrl(selected.id)}
             standalone
             onBack={backToPanel}
           />
         )}
         <div className="client-powered">
-          Una relazione che continua. <Brand />
+          Realizzato con <Brand />
         </div>
       </div>
     );
@@ -824,10 +660,11 @@ export default function App() {
       >
         <div className="sidebar-brand">
           <Brand />
-          <span className="workspace-label">IL TUO SPAZIO</span>
         </div>
         <div className="shop-selector">
-          <span className="shop-avatar">{state.settings.initials}</span>
+          <span className="shop-avatar">
+            <ShopLogo size={34} />
+          </span>
           <span>
             {state.settings.name}
             <small>Pannello negoziante</small>
@@ -1179,7 +1016,7 @@ export default function App() {
                       onChange={(e) =>
                         setDraft({ ...draft, reward: e.target.value })
                       }
-                      placeholder="Es. Un regalo speciale"
+                      placeholder={`Es. ${brand.reward}`}
                     />
                     <span>
                       Il testo viene mostrato sotto la carta del cliente.
@@ -1311,6 +1148,7 @@ export default function App() {
                   <CustomerExperience
                     customer={previewCustomer}
                     settings={previewSettings}
+                    cardUrl={cardUrl(previewCustomer.id)}
                   />
                 </div>
               </aside>
@@ -1360,6 +1198,12 @@ export default function App() {
                 Aggiungi un cliente e prepara subito la sua carta digitale. Usa
                 solo dati fittizi nella demo.
               </p>
+              {brand.adultsOnly && (
+                <p className="adults-note">
+                  <b>18+</b> Attiva la carta solo dopo aver verificato che il
+                  cliente sia maggiorenne.
+                </p>
+              )}
               <label className="field-label">
                 Nome e cognome
                 <input

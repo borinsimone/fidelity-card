@@ -1,15 +1,15 @@
 :root {
   font-family: "DM Sans", sans-serif;
-  color: #28322d;
-  background: #f7f8f6;
+  color: #2e2f3b;
+  background: #f7f7f9;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   font-size: 16px;
-  --ink: #24352b;
-  --muted: #7b847e;
-  --line: #e7eae5;
-  --lime: #d3ed9c;
+  --ink: #2e3045;
+  --muted: #81818a;
+  --line: #e8e8ed;
+  --lime: #e0e2fa;
   --paper: #fff;
   --sidebar: 222px;
 }
@@ -47,7 +47,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #6b9468;
+  outline: 3px solid #8588ab;
   outline-offset: 3px;
 }
 button {
@@ -84,8 +84,8 @@ textarea {
   min-width: 0;
 }
 ::selection {
-  background: #d3ed9c;
-  color: #26332d;
+  background: #e0e2fa;
+  color: #2e2f3e;
 }
 .sr-only {
   position: absolute;
@@ -142,7 +142,7 @@ textarea {
   font-family: "Manrope", sans-serif;
   font-weight: 800;
   color: #fff;
-  background: #263a2e;
+  background: #32344d;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -159,17 +159,17 @@ textarea {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #d3ed9c;
+  background: #e0e2fa;
   position: absolute;
   right: 5px;
   bottom: 7px;
 }
 .brand-period {
-  color: #7d9e59;
+  color: #8d90c1;
 }
 .workspace-label {
   display: block;
-  color: #9aa19b;
+  color: #9e9ea5;
   font-size: 10px;
   letter-spacing: 2px;
   font-weight: 600;
@@ -182,7 +182,7 @@ textarea {
   text-align: left;
   gap: 10px;
   padding: 13px 11px;
-  background: #f7f8f5;
+  background: #f7f8fa;
   border: 1px solid var(--line);
   border-radius: 11px;
   margin-bottom: 28px;
@@ -206,8 +206,8 @@ textarea {
   border-radius: 8px;
   display: grid;
   place-items: center;
-  background: #e8eddf;
-  color: #597044;
+  background: #eaebf3;
+  color: #6064a1;
   font-size: 14px;
   font-weight: 700;
   flex-shrink: 0;
@@ -225,23 +225,23 @@ textarea {
   text-align: left;
   padding: 13px 14px;
   border-radius: 9px;
-  color: #7a827d;
+  color: #7f8087;
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
 .sidebar nav > button:hover {
-  background: #f5f7f2;
-  color: #25382b;
+  background: #f6f6fa;
+  color: #30314a;
 }
 .sidebar nav > button.active {
-  background: #edf3e6;
-  color: #344a2a;
+  background: #f0f0f8;
+  color: #3d406e;
   font-weight: 700;
 }
 .nav-count {
   margin-left: auto;
-  background: #dde8cf;
+  background: #e2e4f2;
   border-radius: 5px;
   min-width: 20px;
   font-size: 11px;
@@ -257,7 +257,7 @@ textarea {
   align-items: center;
   gap: 11px;
   background: none;
-  color: #7e877e;
+  color: #84848d;
   font-size: 13px;
   margin: 20px 0;
   padding: 10px 12px;
@@ -275,7 +275,7 @@ textarea {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #e8e9e5;
+  background: #e8e8ec;
   font-size: 14px;
   font-weight: 500;
 }
@@ -293,8 +293,8 @@ textarea {
 .account-status {
   width: 7px;
   height: 7px;
-  background: #83aa6d;
-  border: 2px solid #e2edda;
+  background: #9a9cc6;
+  border: 2px solid #e8e8f4;
   box-sizing: content-box;
   border-radius: 50%;
   margin-left: auto;
@@ -318,15 +318,15 @@ textarea {
   align-items: center;
   gap: 12px;
   font-size: 12px;
-  color: #92988f;
+  color: #95959e;
   white-space: nowrap;
 }
 .breadcrumb strong {
-  color: #4b564d;
+  color: #52535e;
   font-weight: 500;
 }
 .breadcrumb > svg {
-  color: #b4bab2;
+  color: #b7b8bf;
 }
 .topbar-actions {
   display: flex;
@@ -337,9 +337,9 @@ textarea {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.4px;
-  color: #748065;
-  background: #f2f5eb;
-  border: 1px solid #e5ebdb;
+  color: #787a95;
+  background: #f3f3f9;
+  border: 1px solid #e8e8f2;
   border-radius: 5px;
   padding: 6px 9px;
   white-space: nowrap;
@@ -353,12 +353,12 @@ textarea {
   min-width: 30px;
   border-radius: 7px;
   background: transparent;
-  color: #808a80;
+  color: #868790;
   padding: 0;
 }
 .icon-btn:hover:not(:disabled) {
-  background: #edf0e9;
-  color: #2d3f2d;
+  background: #eeeef4;
+  color: #37394e;
 }
 .outline-btn,
 .primary-btn {
@@ -374,25 +374,25 @@ textarea {
   white-space: nowrap;
 }
 .outline-btn {
-  border: 1px solid #dfe4da;
+  border: 1px solid #e1e1e9;
   background: #fff;
 }
 .outline-btn:hover {
-  background: #f5f7f1;
-  border-color: #bbc8b1;
+  background: #f6f6fa;
+  border-color: #c1c3d4;
 }
 .primary-btn {
-  background: #293e2f;
+  background: #353753;
   color: #fff;
-  border: 1px solid #293e2f;
-  box-shadow: 0 2px 2px #1f382b10;
+  border: 1px solid #353753;
+  box-shadow: 0 2px 2px #2d2f5410;
 }
 .primary-btn:hover {
-  background: #3d5437;
-  box-shadow: 0 3px 8px #1f382b20;
+  background: #484b71;
+  box-shadow: 0 3px 8px #2d2f5420;
 }
 .primary-btn svg {
-  color: #d3ed9c;
+  color: #e0e2fa;
 }
 .mobile-menu {
   display: none;
@@ -413,7 +413,7 @@ textarea {
   font-size: 10px;
   letter-spacing: 1.7px;
   font-weight: 700;
-  color: #949b91;
+  color: #9899a2;
   line-height: 1.5;
 }
 .page-heading h1 {
@@ -455,7 +455,7 @@ textarea {
 }
 .stat-card > span:not(.stat-icon) {
   font-size: 12px;
-  color: #7d867b;
+  color: #82828d;
   padding-right: 15px;
   margin-top: 1px;
 }
@@ -468,8 +468,8 @@ textarea {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: #f5f7f0;
-  color: #7f906b;
+  background: #f5f6fa;
+  color: #8689a7;
 }
 .stat-icon svg {
   width: 16px;
@@ -485,7 +485,7 @@ textarea {
 }
 .stat-card > small {
   font-size: 10px;
-  color: #9aa193;
+  color: #9d9daa;
 }
 .panel {
   background: #fff;
@@ -507,7 +507,7 @@ textarea {
 }
 .section-heading p {
   font-size: 12px;
-  color: #90968d;
+  color: #93939c;
   margin-top: 6px;
   line-height: 1.7;
 }
@@ -516,14 +516,14 @@ textarea {
   align-items: center;
   gap: 6px;
   background: none;
-  color: #6b7b56;
+  color: #70729c;
   font-size: 11px;
   font-weight: 600;
   padding: 7px 0;
   white-space: nowrap;
 }
 .text-btn:hover {
-  color: #263e20;
+  color: #313461;
 }
 .table-scroll {
   overflow: auto;
@@ -535,12 +535,12 @@ textarea {
   white-space: nowrap;
 }
 .customers-table thead {
-  background: #fafbf8;
-  border-top: 1px solid #f0f1eb;
-  border-bottom: 1px solid #f0f1eb;
+  background: #fafafc;
+  border-top: 1px solid #f0f0f5;
+  border-bottom: 1px solid #f0f0f5;
 }
 .customers-table th {
-  color: #9ba191;
+  color: #9d9dab;
   font-size: 10px;
   letter-spacing: 0.3px;
   font-weight: 500;
@@ -554,7 +554,7 @@ textarea {
 }
 .customers-table td {
   padding: 17px 12px;
-  border-bottom: 1px solid #f0f2ec;
+  border-bottom: 1px solid #f1f1f5;
   font-size: 12px;
 }
 .customers-table td:first-child {
@@ -570,10 +570,10 @@ textarea {
   transition: background 0.15s;
 }
 .customers-table tbody tr:hover {
-  background: #fcfdf9;
+  background: #fcfdfe;
 }
 .customers-table tbody tr.selected-row {
-  background: #f8faf4;
+  background: #f9f9fc;
 }
 .customer-name {
   display: flex;
@@ -587,7 +587,7 @@ textarea {
 }
 .customer-name small {
   display: block;
-  color: #9a9f95;
+  color: #9c9da6;
   font-size: 10px;
   font-weight: 400;
   margin-top: 4px;
@@ -601,8 +601,8 @@ textarea {
   font-size: 10px;
   font-weight: 600;
   flex-shrink: 0;
-  background: #e9eddf;
-  color: #6f7a58;
+  background: #eaebf3;
+  color: #707399;
 }
 .avatar-1 {
   background: #efe8e0;
@@ -631,13 +631,13 @@ textarea {
   width: 5px;
   height: 14px;
   border-radius: 3px;
-  background: #edf0e7;
+  background: #eeeff5;
 }
 .mini-dots .full {
-  background: #9fb977;
+  background: #abadd5;
 }
 .muted {
-  color: #afb6a6;
+  color: #b2b3c0;
   font-weight: 400;
 }
 .badge {
@@ -647,13 +647,13 @@ textarea {
   font-weight: 500;
   padding: 5px 7px;
   border-radius: 5px;
-  background: #f1f3ed;
-  color: #959d89;
+  background: #f1f2f6;
+  color: #9899aa;
   white-space: nowrap;
 }
 .badge-ready {
-  background: #edf3df;
-  color: #6e8349;
+  background: #efeff9;
+  color: #7277b3;
 }
 .table-actions {
   display: flex;
@@ -668,20 +668,20 @@ textarea {
   gap: 4px;
   font-size: 10px;
   padding: 7px 9px;
-  border: 1px solid #e1e6d9;
+  border: 1px solid #e3e4ed;
   border-radius: 6px;
   background: #fff;
   white-space: nowrap;
   min-width: 73px;
 }
 .small-btn:hover {
-  background: #edf3e3;
-  border-color: #c4d2ae;
+  background: #f0f0f9;
+  border-color: #cacce2;
 }
 .redeem-btn {
-  background: #ecf2df;
-  border-color: #dbe5c8;
-  color: #607743;
+  background: #eeeef8;
+  border-color: #dee0f0;
+  color: #666bab;
 }
 .table-actions .icon-btn {
   height: 28px;
@@ -691,7 +691,7 @@ textarea {
 .table-actions .remove-stamp {
   width: 22px;
   min-width: 22px;
-  color: #adb3a6;
+  color: #b0b0bc;
 }
 .table-footer {
   display: flex;
@@ -699,10 +699,10 @@ textarea {
   align-items: center;
   gap: 12px;
   padding: 14px 22px;
-  background: #fcfdfb;
-  border-top: 1px solid #f0f2eb;
+  background: #fcfdfe;
+  border-top: 1px solid #f0f0f6;
   font-size: 9px;
-  color: #a3aa9b;
+  color: #a6a7b4;
 }
 .table-footer > span:first-child {
   display: flex;
@@ -713,7 +713,7 @@ textarea {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #b4c695;
+  background: #bbbedc;
   display: inline-block;
 }
 .overview-bottom {
@@ -723,8 +723,8 @@ textarea {
   margin-top: 23px;
 }
 .campaign-panel {
-  background: #edf1e4;
-  border: 1px solid #e2e8d7;
+  background: #eeeef6;
+  border: 1px solid #e4e4f0;
   border-radius: 12px;
   position: relative;
   overflow: hidden;
@@ -733,7 +733,7 @@ textarea {
 }
 .campaign-panel .eyebrow {
   font-size: 9px;
-  color: #899773;
+  color: #8e90ad;
   letter-spacing: 1.4px;
 }
 .campaign-panel h2 {
@@ -747,16 +747,16 @@ textarea {
 }
 .campaign-panel p {
   font-size: 11px;
-  color: #8a9678;
+  color: #8f90a9;
   margin-top: 7px;
 }
 .campaign-panel .outline-btn {
-  background: #f6f8ef;
-  border-color: #d6dfc7;
+  background: #f6f7fb;
+  border-color: #d9daea;
   font-size: 10px;
   padding: 9px 11px;
   margin-top: 18px;
-  color: #6a7e4c;
+  color: #6f73aa;
   position: relative;
   z-index: 1;
 }
@@ -770,7 +770,7 @@ textarea {
 }
 .access-promotion .eyebrow {
   font-size: 9px;
-  color: #a0a592;
+  color: #a0a1b2;
 }
 .access-promotion h2 {
   font-size: 21px;
@@ -781,7 +781,7 @@ textarea {
 }
 .access-promotion p {
   font-size: 11px;
-  color: #9a9f90;
+  color: #9b9caa;
   line-height: 1.8;
   max-width: 180px;
   margin-top: 8px;
@@ -815,15 +815,15 @@ textarea {
   height: 31px;
   width: 31px;
   border-radius: 9px;
-  background: #eef2e6;
-  color: #899971;
+  background: #f0f0f7;
+  color: #8f92b0;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 .activity-icon.reward {
-  background: #e4eed0;
-  color: #688444;
+  background: #e8e9f7;
+  color: #7175b8;
 }
 .activity-icon.correction {
   background: #f6e8df;
@@ -839,13 +839,13 @@ textarea {
 }
 .activity-row p {
   font-size: 10px;
-  color: #959c8e;
+  color: #9899a5;
   line-height: 1.6;
   margin-top: 2px;
 }
 .activity-row time {
   font-size: 9px;
-  color: #a0a796;
+  color: #a2a3b2;
   text-align: right;
   white-space: nowrap;
 }
@@ -861,7 +861,7 @@ textarea {
   margin-bottom: 14px;
   padding: 0 4px;
   font-size: 11px;
-  color: #89937d;
+  color: #8d8ea1;
 }
 .preview-heading > span {
   display: flex;
@@ -872,343 +872,7 @@ textarea {
   height: 5px;
   width: 5px;
   border-radius: 50%;
-  background: #96b371;
-}
-.phone-frame {
-  border: 5px solid #28322e;
-  border-radius: 33px;
-  background: #fff;
-  box-shadow:
-    0 7px 1px #28322e0a,
-    0 16px 40px #34402d0a;
-  overflow: hidden;
-  position: relative;
-}
-.phone-status {
-  height: 39px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 19px;
-  font-size: 10px;
-  font-weight: 700;
-  color: #344034;
-  position: relative;
-}
-.phone-speaker {
-  position: absolute;
-  background: #28322e;
-  width: 60px;
-  height: 16px;
-  border-radius: 20px;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.phone-battery {
-  border: 1px solid #344034;
-  width: 15px;
-  height: 8px;
-  border-radius: 2px;
-  position: relative;
-}
-.phone-battery:before {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  background: #344034;
-  border-radius: 1px;
-}
-.phone-battery:after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: 2px;
-  width: 2px;
-  height: 3px;
-  background: #344034;
-}
-.customer-experience {
-  padding: 14px 19px 23px;
-}
-.customer-welcome .eyebrow {
-  font-size: 7px;
-  letter-spacing: 1.2px;
-  font-weight: 500;
-  color: #9ca28e;
-}
-.customer-welcome h2 {
-  font-size: 24px;
-  line-height: 1.2;
-  font-weight: 500;
-  letter-spacing: -0.8px;
-  margin-top: 8px;
-}
-.customer-welcome h2 > span {
-  color: #94ac6c;
-}
-.customer-welcome p {
-  font-size: 9px;
-  color: #a0a68f;
-  line-height: 1.8;
-  margin-top: 8px;
-}
-.loyalty-card {
-  border-radius: 15px;
-  background: #25382c;
-  color: #fff;
-  padding: 19px 18px 12px;
-  margin-top: 21px;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  box-shadow: 0 7px 20px #2b3c2412;
-  min-height: 263px;
-  --card-accent: #d3ed9c;
-}
-.card-orbit {
-  position: absolute;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  border: 1px solid var(--card-accent);
-  opacity: 0.11;
-  z-index: -1;
-  pointer-events: none;
-}
-.orbit-one {
-  right: -55px;
-  top: -65px;
-  box-shadow:
-    0 0 0 14px #ffffff03,
-    0 0 0 28px #ffffff03,
-    0 0 0 42px #ffffff03;
-}
-.orbit-two {
-  width: 130px;
-  height: 130px;
-  right: -90px;
-  bottom: -80px;
-  opacity: 0.1;
-}
-.card-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 10px;
-  font-weight: 500;
-  min-height: 28px;
-}
-.shop-monogram {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 26px;
-  width: 26px;
-  flex-shrink: 0;
-  background: var(--card-accent);
-  color: #2c3a2a;
-  font-family: "Manrope";
-  font-weight: 600;
-  font-size: 12px;
-  border-radius: 7px;
-}
-.card-brand > span:nth-child(2) {
-  flex: 1;
-  overflow-wrap: anywhere;
-}
-.card-brand small {
-  display: block;
-  font-size: 5px;
-  letter-spacing: 1.1px;
-  font-weight: 400;
-  opacity: 0.45;
-  margin-top: 3px;
-}
-.card-brand > svg {
-  color: var(--card-accent);
-  width: 18px;
-}
-.card-progress {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin: 20px 0 16px;
-}
-.card-progress > span {
-  font-size: 36px;
-  line-height: 1;
-  font-family: "Manrope";
-  font-weight: 500;
-  letter-spacing: -1px;
-  color: var(--card-accent);
-}
-.card-progress > div {
-  font-size: 9px;
-  font-weight: 500;
-}
-.card-progress small {
-  font-size: 7px;
-  opacity: 0.4;
-  display: block;
-  margin-top: 4px;
-  font-weight: 400;
-}
-.stamp-grid {
-  display: grid;
-  gap: 9px 19px;
-  max-width: 188px;
-  margin: auto;
-}
-.stamp {
-  height: 31px;
-  width: 31px;
-  border: 1px dashed #ffffff30;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  justify-self: center;
-  color: #ffffff38;
-}
-.stamp > span {
-  font-size: 9px;
-  font-weight: 400;
-}
-.stamp.filled {
-  background: var(--card-accent);
-  color: #34442f;
-  border: 1px solid var(--card-accent);
-}
-.stamp.filled svg {
-  width: 18px;
-  height: 18px;
-}
-.card-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-  align-items: center;
-  border-top: 1px solid #ffffff13;
-  padding-top: 10px;
-  margin-top: 17px;
-  font-size: 8px;
-}
-.card-bottom > span:last-child {
-  font-size: 5px;
-  letter-spacing: 1.2px;
-  opacity: 0.35;
-}
-.loyalty-card.light {
-  color: #2b3e2d;
-  background: #eef3e7;
-  border: 1px solid #dce5d2;
-}
-.light .card-brand small {
-  opacity: 0.6;
-}
-.light .card-progress > span {
-  color: #435b3b;
-}
-.light .card-progress small {
-  opacity: 0.6;
-}
-.light .stamp {
-  border-color: #9cae8c60;
-  color: #8b9b7c;
-}
-.light .card-bottom {
-  border-color: #24382e1c;
-}
-.light .card-orbit {
-  border-color: #556b43;
-  opacity: 0.09;
-}
-.reward-progress {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin: 16px 0 0;
-  padding: 13px 10px;
-  background: #f2f5eb;
-  border-radius: 9px;
-  color: #6c8150;
-}
-.reward-icon {
-  height: 29px;
-  width: 29px;
-  border: 1px solid #dce6cd;
-  background: #e9f0dd;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.reward-icon svg {
-  width: 15px;
-  height: 15px;
-}
-.reward-progress strong {
-  font-size: 9px;
-  font-weight: 600;
-  display: block;
-}
-.reward-progress p {
-  font-size: 8px;
-  color: #96a282;
-  margin-top: 4px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-.reward-progress.ready {
-  background: #e8f1d7;
-}
-.customer-qr {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 15px;
-  padding: 8px 0;
-}
-.customer-qr img {
-  width: 65px;
-  height: 65px;
-  image-rendering: pixelated;
-  flex-shrink: 0;
-}
-.customer-qr strong {
-  font-size: 9px;
-  font-weight: 500;
-  display: block;
-}
-.customer-qr p {
-  font-size: 8px;
-  color: #a1a78f;
-  line-height: 1.8;
-  margin-top: 5px;
-}
-.member-id {
-  font-size: 6px;
-  letter-spacing: 0.8px;
-  color: #b2b6a4;
-  display: block;
-  margin-top: 6px;
-}
-.consumer-disclaimer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  color: #b5baa8;
-  font-size: 6px;
-  letter-spacing: 0.1px;
-  border-top: 1px solid #f0f1eb;
-  padding-top: 13px;
-  margin-top: 13px;
-  line-height: 1.7;
-}
-.consumer-disclaimer svg {
-  height: 10px;
-  width: 10px;
+  background: #a4a7d0;
 }
 .page-footer {
   display: flex;
@@ -1217,15 +881,15 @@ textarea {
   border-top: 1px solid var(--line);
   padding: 22px 0 25px;
   margin-top: 32px;
-  color: #adb4a4;
+  color: #b0b0be;
   font-size: 9px;
 }
 .page-footer > span:last-child {
-  color: #9ca58f;
+  color: #9fa1b3;
 }
 .footer-separator {
   margin: 0 8px;
-  color: #cbd1c0;
+  color: #cdcedb;
 }
 .table-toolbar {
   padding: 0 22px 20px;
@@ -1237,13 +901,13 @@ textarea {
   display: flex;
   align-items: center;
   gap: 9px;
-  border: 1px solid #e3e7dd;
+  border: 1px solid #e5e5ed;
   border-radius: 8px;
-  background: #fafbf7;
+  background: #fafbfd;
   padding: 0 12px;
   flex: 1;
   min-width: 0;
-  color: #9ba38f;
+  color: #9e9fb0;
 }
 .search-field input {
   width: 100%;
@@ -1254,7 +918,7 @@ textarea {
   font-size: 12px;
 }
 .search-field input::placeholder {
-  color: #a1a897;
+  color: #a3a4b3;
 }
 .select-wrap {
   position: relative;
@@ -1263,10 +927,10 @@ textarea {
   appearance: none;
   display: block;
   background: #fff;
-  border: 1px solid #e3e7dd;
+  border: 1px solid #e5e5ed;
   border-radius: 8px;
   padding: 12px 31px 12px 11px;
-  color: #828d75;
+  color: #86889c;
   font-size: 11px;
   cursor: pointer;
   max-width: 100%;
@@ -1276,12 +940,12 @@ textarea {
   right: 10px;
   top: 14px;
   pointer-events: none;
-  color: #929e83;
+  color: #9799af;
 }
 .count-pill {
-  background: #f0f4e8;
+  background: #f1f2f9;
   font-size: 11px;
-  color: #829069;
+  color: #8688a8;
   padding: 3px 8px;
   border-radius: 5px;
   font-family: "DM Sans";
@@ -1291,14 +955,14 @@ textarea {
 .empty-state {
   text-align: center;
   padding: 60px 20px;
-  color: #a0aa91;
+  color: #a3a5b9;
 }
 .empty-state svg {
   margin-bottom: 15px;
 }
 .empty-state h3 {
   font-size: 16px;
-  color: #657358;
+  color: #6a6c8d;
 }
 .empty-state p {
   font-size: 13px;
@@ -1318,16 +982,16 @@ textarea {
   gap: 10px;
   font-size: 13px;
   font-weight: 600;
-  color: #5a6852;
+  color: #61627c;
   line-height: 1.5;
 }
 .field-label > input,
 .field-label > textarea {
   padding: 12px 13px;
-  border: 1px solid #dfe5d6;
+  border: 1px solid #e1e2ed;
   border-radius: 8px;
   background: #fff;
-  color: #35452c;
+  color: #3b3e5f;
   font-size: 14px;
   width: 100%;
   font-weight: 400;
@@ -1335,12 +999,12 @@ textarea {
 }
 .field-label > input::placeholder,
 .field-label > textarea::placeholder {
-  color: #a7ad9c;
+  color: #a8aab8;
 }
 .field-label > span:not(.optional) {
   font-size: 11px;
   font-weight: 400;
-  color: #929d84;
+  color: #9697ac;
   line-height: 1.7;
 }
 .target-options {
@@ -1351,52 +1015,52 @@ textarea {
 .target-options button {
   height: 40px;
   width: 45px;
-  background: #fafbf6;
-  border: 1px solid #e4e9dc;
+  background: #fafbfd;
+  border: 1px solid #e6e7f0;
   border-radius: 8px;
   font-size: 13px;
-  color: #8a9779;
+  color: #8f91a9;
 }
 .target-options button.chosen {
-  background: #e7f0d7;
-  border-color: #b4c98e;
-  color: #526b37;
-  box-shadow: 0 0 0 1px #b4c98e;
+  background: #ebebf8;
+  border-color: #bcbfe0;
+  color: #575cab;
+  box-shadow: 0 0 0 1px #bcbfe0;
 }
 .rules-note {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: #f5f7ef;
-  border: 1px solid #e5eadc;
+  background: #f5f6fa;
+  border: 1px solid #e7e8f1;
   padding: 17px;
   border-radius: 9px;
   margin: 0 24px 24px;
-  color: #8b9b76;
+  color: #9193b0;
 }
 .rules-note > svg {
   margin-top: 2px;
-  color: #94a77b;
+  color: #9c9fbf;
 }
 .rules-note strong {
   display: block;
   font-size: 12px;
   font-weight: 600;
-  color: #798968;
+  color: #7f829f;
   line-height: 1.6;
 }
 .rules-note p {
   font-size: 11px;
   line-height: 1.9;
   margin-top: 5px;
-  color: #96a086;
+  color: #999bb0;
 }
 .rules-note > p {
   margin-top: 0;
 }
 .form-footer {
   border-top: 1px solid var(--line);
-  background: #fcfdf9;
+  background: #fcfdfe;
   padding: 20px 24px;
   display: flex;
   justify-content: space-between;
@@ -1405,7 +1069,7 @@ textarea {
 }
 .form-footer > span {
   font-size: 10px;
-  color: #a2ab95;
+  color: #a5a7b9;
   line-height: 1.8;
   max-width: 180px;
 }
@@ -1429,7 +1093,7 @@ textarea {
 .operator-label {
   display: block;
   font-size: 10px;
-  color: #b0b8a4;
+  color: #b3b4c4;
   margin-top: 6px;
 }
 .correction-reason {
@@ -1451,17 +1115,17 @@ textarea {
 }
 .dialog {
   width: min(480px, calc(100% - 32px));
-  border: 1px solid #e0e6d7;
+  border: 1px solid #e2e3ee;
   border-radius: 18px;
-  box-shadow: 0 30px 100px #15221130;
+  box-shadow: 0 30px 100px #1b1c3730;
   padding: 28px;
   max-height: calc(100dvh - 40px);
   overflow: auto;
-  color: #34422e;
+  color: #3b3c56;
   background: #fff;
 }
 .dialog::backdrop {
-  background: #1c291f65;
+  background: #23243565;
   backdrop-filter: blur(4px);
 }
 .dialog-header {
@@ -1479,7 +1143,7 @@ textarea {
 }
 .dialog-intro {
   font-size: 13px;
-  color: #929c85;
+  color: #9697ab;
   line-height: 1.9;
   margin-bottom: 23px;
 }
@@ -1489,7 +1153,7 @@ textarea {
 }
 .optional {
   font-size: 10px;
-  color: #a4ad97;
+  color: #a7a8bb;
   font-weight: 400;
 }
 .dialog-actions {
@@ -1517,20 +1181,20 @@ textarea {
 }
 .redeem-celebration {
   text-align: center;
-  background: #f2f6e9;
+  background: #f3f4fa;
   border-radius: 13px;
   padding: 25px;
   margin: 20px 0;
-  color: #89a365;
+  color: #9598c1;
 }
 .redeem-celebration h3 {
   font-size: 21px;
-  color: #586e43;
+  color: #5e639f;
   margin-top: 11px;
   line-height: 1.5;
 }
 .redeem-celebration p {
-  color: #92a47d;
+  color: #999cb9;
   font-size: 12px;
   line-height: 1.8;
   margin-top: 8px;
@@ -1539,7 +1203,7 @@ textarea {
   display: flex;
   gap: 16px;
   margin: 24px 0;
-  color: #92a579;
+  color: #9a9dbd;
 }
 .help-step > svg {
   width: 23px;
@@ -1547,12 +1211,12 @@ textarea {
 }
 .help-step strong {
   font-size: 14px;
-  color: #667a54;
+  color: #6d709d;
 }
 .help-step p {
   font-size: 12px;
   line-height: 1.8;
-  color: #97a287;
+  color: #9b9db2;
   margin-top: 5px;
 }
 .dialog .rules-note {
@@ -1574,7 +1238,7 @@ textarea {
 }
 .customer-detail p {
   font-size: 13px;
-  color: #9aa58d;
+  color: #9ea0b3;
   margin: 9px 0 12px;
 }
 .customer-detail .badge {
@@ -1587,18 +1251,18 @@ textarea {
   gap: 10px;
   font-size: 14px;
   line-height: 1.7;
-  background: #f2f6e9;
+  background: #f3f4fa;
   border-radius: 9px;
   padding: 17px;
   margin-bottom: 20px;
-  color: #879d6c;
+  color: #9193b7;
 }
 .toast {
   position: fixed;
   left: calc(50% + 80px);
   bottom: 24px;
   transform: translateX(-50%);
-  background: #2c422f;
+  background: #383a57;
   color: #fff;
   padding: 14px 16px;
   border-radius: 11px;
@@ -1606,207 +1270,23 @@ textarea {
   align-items: center;
   gap: 11px;
   font-size: 13px;
-  box-shadow: 0 8px 35px #233c2c30;
+  box-shadow: 0 8px 35px #31335630;
   max-width: calc(100vw - 32px);
   width: max-content;
   z-index: 100;
   animation: toast-in 0.2s ease-out;
 }
 .toast > svg {
-  color: #d3ed9c;
+  color: #e0e2fa;
 }
 .toast .icon-btn {
-  color: #c4d3b8;
+  color: #cbcde0;
   height: 22px;
   min-width: 22px;
   width: 22px;
 }
 .toast .icon-btn:hover {
   background: #ffffff15;
-}
-.client-page {
-  min-height: 100dvh;
-  background: #f2f5ec;
-  padding: 25px 20px 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.client-demo-label {
-  font-size: 12px;
-  color: #98a28b;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 22px;
-}
-.standalone {
-  max-width: 410px;
-  width: 100%;
-  padding: 24px 28px;
-  background: #fff;
-  border-radius: 23px;
-  box-shadow: 0 20px 70px #283c2210;
-}
-.customer-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 32px;
-}
-.customer-topbar .brand {
-  font-size: 24px;
-}
-.customer-topbar .brand-symbol {
-  width: 28px;
-  height: 29px;
-  font-size: 26px;
-}
-.standalone .customer-welcome .eyebrow {
-  font-size: 10px;
-}
-.standalone .customer-welcome h2 {
-  font-size: 33px;
-}
-.standalone .customer-welcome p {
-  font-size: 12px;
-}
-.standalone .loyalty-card {
-  padding: 25px 24px 20px;
-  margin-top: 26px;
-  min-height: 330px;
-  border-radius: 18px;
-}
-.standalone .card-brand {
-  font-size: 14px;
-  gap: 10px;
-}
-.standalone .card-brand small {
-  font-size: 7px;
-}
-.standalone .shop-monogram {
-  width: 33px;
-  height: 33px;
-  font-size: 16px;
-}
-.standalone .card-progress {
-  margin: 24px 0 22px;
-}
-.standalone .card-progress > span {
-  font-size: 44px;
-}
-.standalone .card-progress > div {
-  font-size: 12px;
-}
-.standalone .card-progress small {
-  font-size: 9px;
-}
-.standalone .stamp-grid {
-  max-width: 260px;
-  gap: 13px 22px;
-}
-.standalone .stamp {
-  height: 40px;
-  width: 40px;
-}
-.standalone .stamp svg {
-  width: 23px;
-  height: 23px;
-}
-.standalone .stamp > span {
-  font-size: 12px;
-}
-.standalone .card-bottom {
-  font-size: 11px;
-  padding-top: 14px;
-  margin-top: 20px;
-}
-.standalone .card-bottom > span:last-child {
-  font-size: 7px;
-}
-.standalone .reward-progress {
-  padding: 16px 13px;
-  gap: 12px;
-  margin-top: 20px;
-}
-.standalone .reward-progress strong {
-  font-size: 12px;
-}
-.standalone .reward-progress p {
-  font-size: 11px;
-}
-.standalone .reward-icon {
-  width: 36px;
-  height: 36px;
-}
-.standalone .reward-icon svg {
-  width: 19px;
-  height: 19px;
-}
-.standalone .customer-qr {
-  gap: 17px;
-  margin-top: 22px;
-}
-.standalone .customer-qr img {
-  width: 100px;
-  height: 100px;
-}
-.standalone .customer-qr strong {
-  font-size: 12px;
-}
-.standalone .customer-qr p {
-  font-size: 11px;
-}
-.standalone .member-id {
-  font-size: 8px;
-}
-.standalone .consumer-disclaimer {
-  font-size: 9px;
-  padding-top: 18px;
-  margin-top: 22px;
-}
-.demo-device-note {
-  font-size: 10px;
-  line-height: 1.8;
-  color: #a3ad96;
-  text-align: center;
-  margin-top: 15px;
-}
-.client-powered {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 25px;
-  font-size: 11px;
-  color: #a5ae98;
-}
-.client-powered .brand {
-  font-size: 17px;
-  letter-spacing: -0.8px;
-  gap: 5px;
-}
-.client-powered .brand-symbol {
-  width: 20px;
-  height: 20px;
-  font-size: 20px;
-  border-radius: 5px;
-}
-.client-powered .brand-symbol > span {
-  width: 3px;
-  height: 3px;
-  right: 3px;
-  bottom: 4px;
-}
-.qr-loading {
-  height: 65px;
-  width: 65px;
-  display: grid;
-  place-items: center;
-  font-size: 8px;
-  color: #9faa92;
-  background: #f6f8f1;
-  text-align: center;
 }
 .sidebar-backdrop {
   display: none;
@@ -1834,30 +1314,6 @@ textarea {
   .workspace-grid {
     grid-template-columns: minmax(0, 1fr) 334px;
     gap: 34px;
-  }
-  .phone-frame .customer-experience {
-    padding: 18px 23px 26px;
-  }
-  .phone-frame .customer-welcome h2 {
-    font-size: 27px;
-  }
-  .phone-frame .loyalty-card {
-    padding: 21px 20px 15px;
-    min-height: 290px;
-  }
-  .phone-frame .stamp {
-    height: 36px;
-    width: 36px;
-  }
-  .phone-frame .stamp-grid {
-    max-width: 216px;
-    gap: 11px 20px;
-  }
-  .phone-frame .card-progress {
-    margin: 23px 0 20px;
-  }
-  .phone-frame .customer-welcome p {
-    font-size: 10px;
   }
   .stat-card {
     padding: 25px;
@@ -2077,25 +1533,6 @@ textarea {
   .campaign-panel p {
     font-size: 10px;
   }
-  .phone-frame {
-    border-width: 4px;
-    border-radius: 30px;
-  }
-  .phone-frame .customer-experience {
-    padding: 12px 15px 20px;
-  }
-  .phone-frame .customer-welcome h2 {
-    font-size: 23px;
-  }
-  .phone-frame .card-brand {
-    font-size: 9px;
-  }
-  .phone-frame .loyalty-card {
-    padding: 18px 15px 12px;
-  }
-  .phone-frame .customer-qr strong {
-    font-size: 8px;
-  }
   .page-footer {
     font-size: 8px;
   }
@@ -2135,35 +1572,6 @@ textarea {
   }
   .preview-heading {
     font-size: 10px;
-  }
-  .phone-frame .customer-experience {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-  .phone-frame .customer-welcome h2 {
-    font-size: 22px;
-  }
-  .phone-frame .customer-welcome p {
-    font-size: 8px;
-  }
-  .phone-frame .customer-qr img {
-    height: 58px;
-    width: 58px;
-  }
-  .phone-frame .customer-qr {
-    gap: 7px;
-  }
-  .phone-frame .customer-qr strong {
-    font-size: 7px;
-  }
-  .phone-frame .card-brand small {
-    font-size: 4px;
-  }
-  .phone-frame .reward-progress strong {
-    font-size: 8px;
-  }
-  .phone-frame .reward-progress p {
-    font-size: 7px;
   }
   .overview-bottom {
     grid-template-columns: 1fr;
@@ -2242,54 +1650,6 @@ textarea {
   }
   .preview-heading {
     font-size: 12px;
-  }
-  .phone-frame .customer-experience {
-    padding: 18px 24px 25px;
-  }
-  .phone-frame .customer-welcome h2 {
-    font-size: 27px;
-  }
-  .phone-frame .customer-welcome p {
-    font-size: 10px;
-  }
-  .phone-frame .card-brand {
-    font-size: 11px;
-  }
-  .phone-frame .loyalty-card {
-    padding: 22px 20px 15px;
-    min-height: 290px;
-  }
-  .phone-frame .card-progress {
-    margin: 24px 0 22px;
-  }
-  .phone-frame .stamp {
-    width: 36px;
-    height: 36px;
-  }
-  .phone-frame .stamp-grid {
-    max-width: 215px;
-    gap: 10px 20px;
-  }
-  .phone-frame .card-bottom {
-    margin-top: 18px;
-  }
-  .phone-frame .customer-qr strong {
-    font-size: 10px;
-  }
-  .phone-frame .customer-qr p {
-    font-size: 9px;
-  }
-  .phone-frame .reward-progress strong {
-    font-size: 11px;
-  }
-  .phone-frame .reward-progress p {
-    font-size: 9px;
-  }
-  .phone-frame .customer-welcome .eyebrow {
-    font-size: 8px;
-  }
-  .phone-frame .consumer-disclaimer {
-    font-size: 7px;
   }
   .topbar .demo-pill {
     font-size: 8px;
@@ -2412,14 +1772,14 @@ textarea {
     display: block;
     position: fixed;
     inset: 0;
-    background: #25351f70;
+    background: #2c2e4d70;
     backdrop-filter: blur(2px);
     z-index: 45;
   }
   .mobile-menu {
     display: inline-flex;
     margin-left: -5px;
-    color: #647854;
+    color: #6b6e9a;
   }
   .topbar {
     height: 68px;
@@ -2444,7 +1804,7 @@ textarea {
   }
   .topbar .outline-btn {
     padding: 8px;
-    border-color: #dfe6d6;
+    border-color: #e2e3ee;
   }
   .topbar .outline-btn > span {
     display: none;
@@ -2670,13 +2030,6 @@ textarea {
     font-size: 12px;
     margin-bottom: 15px;
   }
-  .phone-frame {
-    border-width: 5px;
-    border-radius: 32px;
-  }
-  .phone-frame .customer-experience {
-    padding: 18px 22px 25px;
-  }
   .page-footer {
     flex-direction: column;
     gap: 9px;
@@ -2815,48 +2168,6 @@ textarea {
   .toast > svg {
     width: 18px;
   }
-  .client-page {
-    padding: 20px 16px 25px;
-  }
-  .standalone {
-    padding: 23px 24px;
-    border-radius: 20px;
-  }
-  .standalone .customer-welcome h2 {
-    font-size: 31px;
-  }
-  .standalone .loyalty-card {
-    padding: 24px 20px 19px;
-  }
-  .standalone .card-brand {
-    font-size: 12px;
-  }
-  .standalone .card-brand small {
-    font-size: 6px;
-  }
-  .standalone .customer-qr {
-    gap: 13px;
-  }
-  .standalone .customer-qr img {
-    width: 90px;
-    height: 90px;
-  }
-  .standalone .customer-qr strong {
-    font-size: 11px;
-  }
-  .standalone .customer-qr p {
-    font-size: 10px;
-  }
-  .standalone .reward-progress strong {
-    font-size: 11px;
-  }
-  .standalone .reward-progress p {
-    font-size: 10px;
-  }
-  .client-powered {
-    font-size: 10px;
-    gap: 8px;
-  }
 }
 @media (max-width: 360px) {
   .topbar {
@@ -2910,26 +2221,6 @@ textarea {
   .dialog-actions {
     flex-wrap: wrap;
   }
-  .standalone {
-    padding: 20px;
-  }
-  .standalone .stamp {
-    width: 35px;
-    height: 35px;
-  }
-  .standalone .card-brand {
-    font-size: 11px;
-  }
-  .standalone .customer-qr {
-    gap: 9px;
-  }
-  .standalone .customer-qr img {
-    width: 79px;
-    height: 79px;
-  }
-  .standalone .customer-qr strong {
-    font-size: 10px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -2954,7 +2245,7 @@ textarea {
 .shop-selector small,
 .account small {
   font-size: 12px;
-  color: #70796d;
+  color: #757682;
 }
 .account > span:nth-child(2) {
   font-size: 14px;
@@ -2968,7 +2259,7 @@ textarea {
 }
 .stat-card > span:not(.stat-icon) {
   font-size: 14px;
-  color: #7b856f;
+  color: #7f8095;
   padding-right: 0;
 }
 .stat-icon {
@@ -2976,7 +2267,7 @@ textarea {
 }
 .stat-card > small {
   font-size: 12px;
-  color: #8d967f;
+  color: #9091a5;
   line-height: 1.6;
 }
 .section-heading h2 {
@@ -2984,7 +2275,7 @@ textarea {
 }
 .section-heading p {
   font-size: 14px;
-  color: #8a937d;
+  color: #8d8ea1;
 }
 .text-btn,
 .section-heading .text-btn {
@@ -2992,14 +2283,14 @@ textarea {
 }
 .customers-table th {
   font-size: 12px;
-  color: #879178;
+  color: #8a8ca1;
 }
 .customer-name {
   font-size: 14px;
 }
 .customer-name small {
   font-size: 12px;
-  color: #939b88;
+  color: #9697a8;
 }
 .mini-progress {
   font-size: 13px;
@@ -3013,7 +2304,7 @@ textarea {
 }
 .table-footer {
   font-size: 11px;
-  color: #929c83;
+  color: #9697ac;
   line-height: 1.7;
 }
 .campaign-panel .eyebrow,
@@ -3074,51 +2365,6 @@ textarea {
 }
 .help-step p {
   font-size: 14px;
-}
-.standalone .customer-welcome p {
-  font-size: 14px;
-}
-.standalone .card-brand {
-  font-size: 14px;
-}
-.standalone .card-progress > div {
-  font-size: 14px;
-}
-.standalone .card-progress small {
-  font-size: 12px;
-}
-.standalone .card-bottom {
-  font-size: 13px;
-}
-.standalone .reward-progress strong {
-  font-size: 14px;
-}
-.standalone .reward-progress p {
-  font-size: 14px;
-}
-.standalone .customer-qr strong {
-  font-size: 14px;
-}
-.standalone .customer-qr p {
-  font-size: 14px;
-}
-.standalone .customer-qr img {
-  width: 100px;
-  height: 100px;
-}
-.standalone .consumer-disclaimer,
-.demo-device-note {
-  font-size: 12px;
-}
-.missing-card h1 {
-  font-size: 27px;
-  margin: 30px 0 15px;
-}
-.missing-card p {
-  color: #7f8b71;
-  font-size: 16px;
-  line-height: 1.8;
-  margin-bottom: 25px;
 }
 @media (min-width: 901px) and (max-width: 1130px) {
   .stat-card > span:not(.stat-icon) {
@@ -3196,25 +2442,17 @@ textarea {
   .dialog-actions .primary-btn {
     font-size: 12px;
   }
-  .standalone .customer-qr {
-    flex-direction: column;
-    text-align: center;
-  }
-  .standalone .customer-qr img {
-    width: 120px;
-    height: 120px;
-  }
 }
 
 /* Keep secondary information legible on both neutral card styles. */
 .sidebar nav > button {
-  color: #687467;
+  color: #6f6f7d;
 }
 .sidebar nav > button.active {
-  color: #344a2a;
+  color: #3d406e;
 }
 .section-heading p {
-  color: #707c65;
+  color: #757690;
 }
 .customer-name small,
 .table-footer,
@@ -3222,40 +2460,23 @@ textarea {
 .activity-row time,
 .field-label > span:not(.optional),
 .form-footer > span {
-  color: #758267;
+  color: #7a7b97;
 }
 .customers-table th {
-  color: #6e7c5e;
+  color: #737596;
 }
 .badge {
-  color: #687659;
+  color: #6c6f92;
 }
 .badge-ready {
-  color: #52683b;
+  color: #575c9e;
 }
 .access-promotion p,
 .campaign-panel p {
-  color: #7a8768;
+  color: #7e809d;
 }
 .rules-note p {
-  color: #758365;
-}
-.standalone .customer-welcome p,
-.standalone .customer-welcome .eyebrow,
-.standalone .customer-qr p,
-.standalone .member-id,
-.standalone .consumer-disclaimer,
-.demo-device-note {
-  color: #758265;
-}
-.standalone .card-progress small {
-  opacity: 0.7;
-}
-.standalone .card-brand small {
-  opacity: 0.7;
-}
-.standalone .reward-progress p {
-  color: #71845b;
+  color: #7a7c9a;
 }
 
 @media (max-width: 650px) {
@@ -3269,7 +2490,7 @@ textarea {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     padding: 16px;
-    border-bottom: 1px solid #eef1e8;
+    border-bottom: 1px solid #eff0f6;
   }
   .customers-table tbody tr:last-child {
     border-bottom: 0;
@@ -3321,7 +2542,7 @@ textarea {
     min-width: 36px;
     width: 36px;
     height: 36px;
-    border: 1px solid #e6ebdf;
+    border: 1px solid #e8e8f1;
   }
   .small-btn {
     font-size: 13px;
