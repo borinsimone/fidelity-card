@@ -1,4 +1,5 @@
 import { demoPurchases } from "./demoPurchases.mjs";
+import { brand } from "./brand.mjs";
 import {
   createCommunications,
   isValidCommunications,
@@ -14,7 +15,7 @@ import {
 /** @typedef {{id:string,customerId:string,occurredAt:string,items:{name:string,sku:string,productId:string,quantity:number,unitPriceCents:number|null}[],totalCents:number|null,stampsAwarded:number,collectionId:string,note:string,source:{system:string,externalId:string}}} Purchase */
 /** @typedef {{version:1,purchases:Purchase[],demoContactsVersion?:number,demoPurchasesVersion?:number,settings:Settings,customers:Customer[],movements:Movement[],communications:import('./communications.mjs').Communications}} State */
 
-export const STORAGE_KEY = "fidelity-demo-v1";
+export const STORAGE_KEY = "fidelity-demo-v2";
 export const accents = ["#d3ed9c", "#aac9ff", "#e7b6f3", "#ffc49e"];
 const uid = () => globalThis.crypto.randomUUID();
 const now = () => new Date().toISOString();
@@ -37,12 +38,12 @@ function originalDemoPhone(customer) {
 /** @returns {State} */
 export function createDemo() {
   const settings = {
-    name: "La tua attività",
-    initials: "A",
+    name: brand.name,
+    initials: brand.initials,
     accent: accents[0],
     style: "dark",
-    reward: "Un regalo speciale",
-    target: 9,
+    reward: brand.reward,
+    target: brand.target,
   };
   const rows = [
     ["sofia", "Sofia Bianchi", "sofia@example.com", 7],
@@ -57,7 +58,7 @@ export function createDemo() {
     name: String(name),
     email: String(email),
     stamps: Number(stamps),
-    target: 9,
+    target: settings.target,
     reward: settings.reward,
     joined:
       i === 1
@@ -282,7 +283,7 @@ export function updateSettings(state, settings) {
     });
   return record(
     next,
-    "La tua attività",
+    next.settings.name,
     "settings",
     changedReward
       ? "Premio aggiornato per le nuove raccolte"

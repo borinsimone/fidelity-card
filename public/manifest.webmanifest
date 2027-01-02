@@ -1,14 +1,14 @@
 {
   "id": "./?view=access",
-  "name": "Fidelity — Carta fedeltà",
-  "short_name": "Fidelity",
+  "name": "Drip Lab Store — Carta fedeltà",
+  "short_name": "Drip Lab",
   "description": "La tua carta fedeltà digitale, sempre con te.",
   "lang": "it",
   "start_url": "./?view=access",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f2f5ec",
-  "theme_color": "#1f2925",
+  "background_color": "#0b0c22",
+  "theme_color": "#0b0c22",
   "icons": [
     {
       "src": "./icon-192.png",

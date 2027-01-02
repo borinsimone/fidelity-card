@@ -79,7 +79,7 @@ test("manual simulations store personalized snapshots and do not claim delivery"
   assert.equal(state.communications.history.length, 0);
   const row = next.communications.history.find((h) => h.customerId === "sofia");
   assert.equal(row.status, "simulated");
-  assert.equal(row.body, "Ciao Sofia, hai 7 timbri da La tua attività.");
+  assert.equal(row.body, "Ciao Sofia, hai 7 timbri da Drip Lab Store.");
   assert.equal(row.phone, state.customers[0].phone);
   next.customers[0].name = "Nome cambiato";
   next.settings.name = "Altro negozio";

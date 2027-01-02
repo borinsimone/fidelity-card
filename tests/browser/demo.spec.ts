@@ -76,7 +76,9 @@ test("reward changes preserve started cards and the card editor is removed", asy
   await page
     .getByRole("button", { name: "Apri la carta cliente a schermo intero" })
     .click();
-  await expect(page.locator(".standalone")).toContainText("Un regalo speciale");
+  await expect(page.locator(".standalone")).toContainText(
+    "Borraccia termica in omaggio",
+  );
   await expect(
     page.getByAltText("Codice QR dimostrativo della carta cliente"),
   ).toBeVisible();
